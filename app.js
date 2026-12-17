@@ -58,6 +58,12 @@ const P = {
   crown:'M4 19h16|M4.5 16 3 7l5 4 4-6 4 6 5-4-1.5 9z',
   trend:'M3 17l6-6 4 4 8-8|M15 7h6v6',
   flag:'M5 21V4|M5 4h11l-2 4 2 4H5',
+  thumb:'M7 10v10H4V10z|M7 10l4-7c1.5 0 2.5 1.2 2.2 2.7L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7',
+  share:'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7|M12 3v12|M8 7l4-4 4 4',
+  image:'M4 5h16v14H4z|M4 16l5-5 4 4 3-3 4 4|M15.5 9.5h.01',
+  send:'M4 12 20 4l-6 16-3-7z|M11 13l9-9',
+  help2:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M9.5 9.4a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.4v.7|M12 17h.01',
+  dots:'M5 12h.01|M12 12h.01|M19 12h.01',
   clipboard:'M9 3.5h6v3H9z|M9 5H6.5A1.5 1.5 0 0 0 5 6.5v13A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 17.5 5H15|M9 12h6|M9 16h4'
 };
 const ic = (n,s=18) => P[n] ? `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n].split('|').map(d=>`<path d="${d}"/>`).join('')}</svg>` : '';
@@ -153,6 +159,7 @@ ORDER.forEach(k => LEVELS[k].steps.forEach((s,i) => { s.id = `${k}-${i}`; s.lv =
    Al cargar se convierte en el conjunto de lecciones completadas de cada curso. */
 const STATE = {
   plan:'go', view:'home', level:null, course:null, lesson:0, filter:'todas', day:15,
+  feed:'todo', liked:new Set(), mine:[], extra:{}, postCat:'general',
   done:{
     go:{ 'blanco-0':5, 'blanco-1':9, 'blanco-2':8, 'blanco-3':3 },
     max:{ 'blanco-0':5, 'blanco-1':9, 'blanco-2':8, 'blanco-3':7, 'blanco-4':6,
@@ -238,6 +245,50 @@ const NEWS = [
   { i:'spark', t:'Nuevo beneficio de aliado para miembros CDI', k:'Beneficio' },
   { i:'mega',  t:'Nueva masterclass disponible', k:'Formación' }
 ];
+
+/* Muro de la comunidad — publicaciones ficticias de demostración */
+const FEED_CATS = [
+  { k:'todo',      n:'Todo',       i:'grid' },
+  { k:'anuncios',  n:'Anuncios',   i:'mega' },
+  { k:'logros',    n:'Logros',     i:'trophy' },
+  { k:'preguntas', n:'Preguntas',  i:'help2' },
+  { k:'logistica', n:'Logística',  i:'truck' }
+];
+const CAT_NAME = { anuncios:'Anuncios', logros:'Logros', preguntas:'Preguntas', logistica:'Logística', general:'Publicación' };
+const TEAM = { n:'Equipo CDI', team:true };
+const POSTS = [
+  { id:'p1', a:TEAM, cat:'anuncios', pin:true, t:'Fijado · 3 días',
+    x:'¡Bienvenido al Círculo! 👋 Antes de empezar, mira la primera lección de Mentalidad del importador: ahí te explicamos cómo usar la plataforma y cómo avanzar por los 4 niveles. Preséntate en los comentarios y cuéntanos qué quieres importar.',
+    card:{ k:'lesson', course:'blanco-0', n:1 }, r:148, rx:['👍','❤️','🔥'], c:36,
+    cm:[{ a:{n:'Sofía Ramírez', lv:'blanco'}, x:'¡Hola a todos! Quiero importar accesorios para mascotas 🐶', t:'2 d' },
+        { a:{n:'Julián Torres', lv:'blanco'}, x:'Hola, empiezo hoy. Me interesa la línea de hogar.', t:'1 d' }] },
+  { id:'p2', a:{n:'Laura Méndez', lv:'rojo'}, cat:'logros', t:'hace 2 h',
+    x:'¡Llegó mi primera importación! 🎉 Hace 3 meses no sabía ni qué era un proveedor. Gracias al Termómetro elegí bien el producto y esta semana ya vendí las primeras unidades. ¡Vamos por Dragón Rojo!',
+    card:{ k:'photo', i:'box', c:'rojo', cap:'Primera importación completada' }, r:86, rx:['🎉','❤️','👍'], c:24,
+    cm:[{ a:TEAM, x:'¡Felicitaciones, Laura! Este es exactamente el camino. 🐉', t:'1 h' },
+        { a:{n:'Andrés Pineda', lv:'blanco'}, x:'¡Qué crack! ¿Por qué canal estás vendiendo?', t:'45 min' }] },
+  { id:'p3', a:{n:'Andrés Pineda', lv:'blanco'}, cat:'preguntas', t:'hace 5 h',
+    x:'Pregunta: estoy en la lección de costos reales y la calculadora me da un costo por unidad muy alto para una carga pequeña. ¿A alguien más le pasó? ¿Qué revisaron primero?',
+    r:12, rx:['👍'], c:9,
+    cm:[{ a:{n:'Coach de Importación', coach:true}, x:'Buena pregunta, Andrés. Revisa la lección 4 de Costos reales: ahí comparamos los costos según el volumen. Lo vemos también en la clase en vivo del 15.', t:'4 h' }] },
+  { id:'p4', a:TEAM, cat:'logistica', t:'12 sep',
+    x:'📦 Nueva llegada del consolidado CDI. Las nuevas cargas ya están en bodega. Revisa las novedades logísticas de esta semana y, si tu carga venía en este consolidado, espera el mensaje del equipo de logística.',
+    card:{ k:'photo', i:'truck', c:'blanco', cap:'Consolidado CDI · Llegada a bodega' }, r:64, rx:['👍','🔥'], c:15, cm:[] },
+  { id:'p5', a:TEAM, cat:'anuncios', t:'10 sep',
+    x:'🔥 Nuevo taller disponible: validación de producto antes de negociar con proveedores. Agéndate a la próxima clase en vivo, es para todos los niveles.',
+    card:{ k:'live' }, r:41, rx:['👍','❤️'], c:7, cm:[] },
+  { id:'p6', a:{n:'Valentina Ruiz', lv:'dorado'}, cat:'logros', t:'9 sep',
+    x:'Hoy registramos nuestra propia marca 👑 Pasamos de importar productos genéricos a tener nuestra línea. Lo que más me ayudó fue la formación de Marca & Contenido.',
+    card:{ k:'photo', i:'crown', c:'dorado', cap:'Nueva marca creada' }, r:112, rx:['❤️','🎉','👍'], c:31, cm:[] },
+  { id:'p7', a:TEAM, cat:'anuncios', t:'8 sep',
+    x:'🛠️ Nuevo recurso: actualizamos la calculadora de costos de importación. Ya la tienes en Recursos.',
+    card:{ k:'link', href:'#/recursos', i:'calc', t:'Calculadoras de importación', s:'Recursos · Calcular' }, r:38, rx:['👍'], c:4, cm:[] }
+];
+/* Avatares: iniciales con un color por persona */
+const AV_COLORS = ['#E8541E','#2563EB','#16A34A','#C08A1E','#9333EA','#DB2777','#0891B2'];
+const initials = n => n.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+const avColor = n => AV_COLORS[[...n].reduce((a,c) => a + c.charCodeAt(0), 0) % AV_COLORS.length];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 
 const AGENTS = [
   { i:'target', n:'Agente de Oferta', d:'Construye una propuesta comercial más potente.' },
@@ -777,38 +828,133 @@ function viewRecursos(){
 /* --------------------------------------------------------------------------
    COMUNIDAD
    -------------------------------------------------------------------------- */
+function avatar(a, size=40){
+  if(a.team) return `<span class="av av-team" style="width:${size}px;height:${size}px"><img src="${ICON}" alt=""></span>`;
+  if(a.me) return `<span class="av" style="width:${size}px;height:${size}px;--av:#E8541E">CM</span>`;
+  return `<span class="av" style="width:${size}px;height:${size}px;--av:${a.coach ? '#1F1712' : avColor(a.n)}">${initials(a.n)}</span>`;
+}
+function authorTag(a){
+  if(a.team) return `<span class="who-tag admin">${ic('checkc',12)} Admin</span>`;
+  if(a.coach) return `<span class="who-tag coach">${ic('award',12)} Coach</span>`;
+  if(a.lv) return `<span class="who-tag" style="--c:${LEVELS[a.lv].color}">${ic(LEVELS[a.lv].i,12)} ${levelName(a.lv)}</span>`;
+  return '';
+}
+function postCard(p){
+  const c = p.card; if(!c) return '';
+  if(c.k === 'photo') return `<div class="post-photo" style="--c:${LEVELS[c.c].color}">
+      <span class="pp-ic">${ic(c.i,44)}</span><span class="pp-cap">${ic(LEVELS[c.c].i,13)} ${c.cap}</span></div>`;
+  if(c.k === 'lesson'){ const s = COURSES[c.course];
+    return `<a class="post-link" href="${href.leccion(s.id, c.n - 1)}"><span class="pl-media" style="--c:${LEVELS[s.lv].color}">${ic('play',22)}</span>
+      <span class="pl-tx"><small>${levelName(s.lv)} · Lección ${c.n}</small><b>${s.t}</b><span>Ver la lección</span></span>${ic('right',16)}</a>`; }
+  if(c.k === 'link') return `<a class="post-link" href="${c.href}"><span class="pl-media">${ic(c.i,22)}</span>
+      <span class="pl-tx"><small>${c.s}</small><b>${c.t}</b><span>Abrir</span></span>${ic('right',16)}</a>`;
+  if(c.k === 'live'){ const ses = SESSIONS.find(x => x.d >= TODAY && unlocked(x.lv)) || SESSIONS[0];
+    return `<div class="post-link"><div class="date-box"><b>${ses.d}</b><span>sep</span></div>
+      <span class="pl-tx"><small>Clase en vivo · ${ses.h}</small><b>${ses.t}</b><span>${ses.coach}</span></span>
+      <button class="btn btn-secondary btn-sm" data-toast="Clase agendada — demostración">${ic('calplus',15)} Agendar</button></div>`; }
+  return '';
+}
+function postHTML(p){
+  const liked = STATE.liked.has(p.id);
+  const added = STATE.extra[p.id] || [];
+  const comments = [...p.cm, ...added];
+  const nC = p.c + added.length;
+  const nR = p.r + (liked ? 1 : 0);
+  return `<article class="card post" id="post-${p.id}">
+    <header class="post-head">
+      ${avatar(p.a)}
+      <div class="ph-tx"><b>${esc(p.a.n)}</b>${authorTag(p.a)}
+        <span class="ph-meta">${p.pin ? ic('pin',12) : ''}${p.t} · ${CAT_NAME[p.cat]}</span></div>
+      <button class="icon-btn" data-toast="Opciones de la publicación — demostración" aria-label="Opciones">${ic('dots',20)}</button>
+    </header>
+    <p class="post-tx">${esc(p.x)}</p>
+    ${postCard(p)}
+    ${(nR || nC) ? `<div class="post-stats">
+      ${nR ? `<span class="rx"><span class="rx-e">${(liked && !p.rx.includes('👍') ? ['👍', ...p.rx] : p.rx).slice(0,3).map(e => `<i>${e}</i>`).join('')}</span>${liked ? (nR > 1 ? `Tú y ${nR - 1} más` : 'Tú') : nR}</span>` : '<span></span>'}
+      ${nC ? `<button class="link-q" data-focus-comment="${p.id}">${nC} ${nC === 1 ? 'comentario' : 'comentarios'}</button>` : ''}
+    </div>` : ''}
+    <div class="post-actions">
+      <button class="pa ${liked ? 'on' : ''}" data-like="${p.id}" aria-pressed="${liked}">${ic('thumb',18)} Me gusta</button>
+      <button class="pa" data-focus-comment="${p.id}">${ic('chat',18)} Comentar</button>
+      <button class="pa" data-toast="Enlace de la publicación copiado — demostración">${ic('share',18)} Compartir</button>
+    </div>
+    <div class="comments">
+      ${comments.length < nC ? `<button class="link-q more" data-toast="Más comentarios — demostración">Ver comentarios anteriores</button>` : ''}
+      ${comments.map(m => `<div class="cmt">${avatar(m.a,32)}<div><div class="cmt-bubble"><b>${esc(m.a.n)}</b>${m.a.team || m.a.coach ? authorTag(m.a) : ''}<p>${esc(m.x)}</p></div>
+        <span class="cmt-meta">${m.t} · <button data-toast="Te gusta este comentario — demostración">Me gusta</button> · <button data-focus-comment="${p.id}">Responder</button></span></div></div>`).join('')}
+      <form class="cmt-new" data-comment="${p.id}">${avatar({me:true},32)}
+        <input name="c" placeholder="Escribe un comentario…" aria-label="Escribe un comentario" autocomplete="off">
+        <button class="send" aria-label="Enviar comentario">${ic('send',17)}</button></form>
+    </div>
+  </article>`;
+}
 function viewComunidad(){
-  return `<div class="view">
-    ${ph('users', 'Comunidad CDI', 'Lo que está pasando dentro del Círculo.', demoTag('Contenido de demostración'))}
+  const all = [...STATE.mine, ...POSTS];
+  const posts = STATE.feed === 'todo' ? all : all.filter(p => p.cat === STATE.feed);
+  const ses = SESSIONS.find(x => x.d >= TODAY && unlocked(x.lv)) || SESSIONS[0];
+  const people = ['Laura Méndez','Andrés Pineda','Valentina Ruiz','Sofía Ramírez','Julián Torres','Camila Ortiz','Mateo Gómez'];
+  return `<div class="view wall">
+    <div class="wall-main">
+      <div class="wall-title"><h1 tabindex="-1">Comunidad CDI</h1>${demoTag('Publicaciones de demostración')}</div>
 
-    <section class="block first">
-      ${bh('flame', 'Esta semana en CDI')}
-      <div class="card feed">
-        ${WEEK.map(w => `<article class="feed-item">
-          <span class="li-ic">${ic(w.i,18)}</span>
-          <div class="feed-tx"><h4>${w.t}</h4><p>${w.x}</p></div>
-          <span class="feed-date">${ic('cal',13)} ${w.d} sep</span>
-        </article>`).join('')}
-      </div>
-    </section>
+      <form class="card composer" data-compose>
+        <div class="cp-row">${avatar({me:true},42)}
+          <textarea name="t" rows="1" placeholder="¿Qué quieres compartir, Carlos?" aria-label="Escribe una publicación"></textarea></div>
+        <div class="cp-foot">
+          ${[['general','image','Publicación'],['preguntas','help2','Pregunta'],['logros','trophy','Logro']].map(([k,i,n]) =>
+            `<button type="button" class="cp-type ${STATE.postCat === k ? 'on' : ''}" data-post-cat="${k}">${ic(i,17)} ${n}</button>`).join('')}
+          <button class="btn btn-primary btn-sm cp-send">Publicar</button>
+        </div>
+      </form>
 
-    <section class="block">
-      ${bh('trophy', 'Logros de la comunidad')}
-      <div class="wins">
-        ${WINS.map(w => `<div class="card win" style="--c:${LEVELS[w.lv].color}">
-          <span class="win-ic">${ic(w.i || 'trophy',19)}</span>
-          <div><b>${w.t}</b><span>${ic('user',12)} ${w.w} · ${levelName(w.lv)}</span></div>
-        </div>`).join('')}
+      <div class="feed-filters" role="tablist" aria-label="Filtrar publicaciones">
+        ${FEED_CATS.map(f => `<button class="filter ${STATE.feed === f.k ? 'on' : ''}" data-feed="${f.k}" role="tab" aria-selected="${STATE.feed === f.k}">${ic(f.i,15)} ${f.n}</button>`).join('')}
       </div>
-    </section>
 
-    <section class="block">
-      ${bh('spark', 'Novedades del ecosistema')}
-      <div class="list-card">
-        ${NEWS.map(n => `<button class="li" data-toast="Novedad de demostración"><span class="li-ic">${ic(n.i,17)}</span>
-          <span class="li-tx"><b>${n.t}</b><span>${n.k}</span></span>${ic('right',16)}</button>`).join('')}
+      <div class="posts">${posts.length ? posts.map(postHTML).join('') : `<div class="card empty-feed">${ic('chat',22)}<b>Aún no hay publicaciones aquí</b><span>Sé el primero en publicar.</span></div>`}</div>
+    </div>
+
+    <aside class="wall-side">
+      <div class="card side-card">
+        <div class="sc-cover"><img src="${ICON}" alt="" width="56" height="56"></div>
+        <div class="sc-body">
+          <b>Comunidad CDI</b>
+          <span class="sc-sub">El espacio para preguntar, compartir avances y celebrar logros con otros importadores.</span>
+          <div class="sc-stats">
+            <div><b>1.240</b><span>Miembros</span></div>
+            <div><b>38</b><span>En línea</span></div>
+            <div><b>12</b><span>Coaches</span></div>
+          </div>
+          <div class="faces">${people.map(n => avatar({n},30)).join('')}</div>
+          <span class="muted">Cifras de demostración</span>
+        </div>
       </div>
-    </section>
+
+      <section>
+        ${bh('cal', 'Próxima clase en vivo', `<a class="link" href="${navHref('sesiones')}">Ver todas ${ic('right',14)}</a>`)}
+        <div class="card live">
+          <div class="date-box"><b>${ses.d}</b><span>sep</span></div>
+          <div class="live-tx"><span class="lv-tag" style="--c:${LEVELS[ses.lv].color}">${ic(LEVELS[ses.lv].i,13)} ${levelName(ses.lv)}</span><h4>${ses.t}</h4></div>
+          <div class="facts sm">${fact('clock', ses.h)}${fact('user', ses.coach)}</div>
+        </div>
+      </section>
+
+      <section>
+        ${bh('trophy', 'Logros de la semana')}
+        <div class="list-card">
+          ${WINS.map(w => `<div class="li" style="--c:${LEVELS[w.lv].color}"><span class="win-ic sm">${ic(w.i,16)}</span>
+            <span class="li-tx"><b>${w.t}</b><span>${w.w} · ${levelName(w.lv)}</span></span></div>`).join('')}
+        </div>
+      </section>
+
+      <section>
+        ${bh('spark', 'Novedades del ecosistema')}
+        <div class="list-card">
+          ${NEWS.map(n => `<button class="li" data-toast="Novedad de demostración"><span class="li-ic">${ic(n.i,16)}</span>
+            <span class="li-tx"><b>${n.t}</b><span>${n.k}</span></span></button>`).join('')}
+        </div>
+      </section>
+    </aside>
   </div>`;
 }
 
@@ -938,6 +1084,14 @@ document.addEventListener('click', e => {
   if(h('[data-modal]')){ show('ovl'); return; }
   const cm = h('[data-complete]');
   if(cm){ toggleComplete(+cm.dataset.complete); return; }
+  const lkb = h('[data-like]');
+  if(lkb){ const id = lkb.dataset.like; STATE.liked.has(id) ? STATE.liked.delete(id) : STATE.liked.add(id); render(); return; }
+  const fc = h('[data-focus-comment]');
+  if(fc){ const i = document.querySelector(`[data-comment="${fc.dataset.focusComment}"] input`); if(i){ i.focus(); i.scrollIntoView({ block:'center', behavior:'smooth' }); } return; }
+  const fd = h('[data-feed]');
+  if(fd){ STATE.feed = fd.dataset.feed; render(); return; }
+  const pc = h('[data-post-cat]');
+  if(pc){ STATE.postCat = pc.dataset.postCat; const t = document.querySelector('[data-compose] textarea').value; render(); const ta = document.querySelector('[data-compose] textarea'); ta.value = t; ta.focus(); return; }
   const f = h('[data-filter]');
   if(f){ STATE.filter = f.dataset.filter; render(); return; }
   const dy = h('[data-day]');
@@ -946,6 +1100,28 @@ document.addEventListener('click', e => {
   if(lk){ goTo(lk.dataset.href); return; }
   const ts = h('[data-toast]');
   if(ts){ toast(ts.dataset.toast); return; }
+});
+/* Publicar y comentar en el muro (solo en este navegador: es un prototipo) */
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if(f.matches('[data-compose]')){
+    const t = f.t.value.trim();
+    if(!t){ f.t.focus(); toast('Escribe algo para publicar'); return; }
+    STATE.mine.unshift({ id:'m' + Date.now(), a:{ n:'Carlos Mejía', me:true, lv:currentCourse().lv }, cat:STATE.postCat, t:'Ahora', x:t, r:0, rx:['👍'], c:0, cm:[] });
+    STATE.feed = 'todo'; STATE.postCat = 'general'; render(); toast('Publicación compartida con la comunidad');
+    return;
+  }
+  if(f.matches('[data-comment]')){
+    const x = f.c.value.trim(); if(!x){ f.c.focus(); return; }
+    const id = f.dataset.comment;
+    (STATE.extra[id] = STATE.extra[id] || []).push({ a:{ n:'Carlos Mejía', me:true }, x, t:'Ahora' });
+    render();
+    const i = document.querySelector(`[data-comment="${id}"] input`); if(i) i.focus({ preventScroll:true });
+  }
+});
+document.addEventListener('input', e => {
+  if(e.target.matches('[data-compose] textarea')){ e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; }
 });
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){ hide('ovl'); hide('ovl-ia'); }

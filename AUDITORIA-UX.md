@@ -108,6 +108,17 @@ Comentario recibido: "el negro con naranja es muy pesado, se ve muy cargado". Re
 - **Logo para fondo claro** (`marca/cdi-logo-claro.png`).
 - Sin cambios de funciones: cursos, lecciones, recursos, clases, modales y el cambio GO/MAX siguen igual.
 
+## v8.1 — Comunidad como muro (tipo Facebook)
+
+Comentario recibido: la comunidad debe verse como el muro de Facebook.
+
+- **Cuadro para publicar** arriba ("¿Qué quieres compartir, Carlos?") con tipo de publicación: Publicación, Pregunta o Logro.
+- **Filtros del muro:** Todo · Anuncios · Logros · Preguntas · Logística.
+- **Publicaciones** con foto de perfil, nombre, nivel del miembro (o Admin / Coach), fecha y tema; texto, imagen o tarjeta enlazada (lección, recurso o clase en vivo con "Agendar").
+- **Reacciones y comentarios:** Me gusta, Comentar y Compartir; burbujas de comentarios y campo para responder.
+- **Columna lateral:** tarjeta de la comunidad, próxima clase en vivo, logros de la semana y novedades del ecosistema (el contenido que antes tenía la página).
+- En el prototipo, publicar, comentar y dar Me gusta funcionan solo en el navegador y se borran al recargar. Las personas y publicaciones son ficticias.
+
 ## Qué es de demostración
 
 - Sesiones, comunidad y videos son de demostración (igual que en v6).
