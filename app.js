@@ -166,7 +166,8 @@ ORDER.forEach(k => LEVELS[k].steps.forEach((s,i) => { s.id = `${k}-${i}`; s.lv =
    Al cargar se convierte en el conjunto de lecciones completadas de cada curso. */
 const STATE = {
   plan:'go', view:'home', level:null, course:null, lesson:0, filter:'todas', day:15,
-  feed:'todo', liked:new Set(), mine:[], extra:{}, postCat:'general',
+  feed:'todo', liked:new Set(), mine:[], extra:{}, postCat:null, draft:'',
+  onb:{ video:false, cls:false, hidden:false }, survey:{},
   theme:'light', photo:null, chat:[], aiOpen:false,
   done:{
     go:{ 'blanco-0':5, 'blanco-1':9, 'blanco-2':8, 'blanco-3':3 },
@@ -222,8 +223,11 @@ function after(s, j){
 /* Sesiones — datos ficticios de demostración */
 const SESSIONS = [
   { d:8,  lv:'blanco', t:'Costeo real de tu primera importación', coach:'Coach de Importación', h:'7:00 p.m.', past:true },
+  { d:9,  lv:'blanco', t:'Sesión de preguntas: costeo de importación', coach:'Coach de Importación', h:'12:00 m.', past:true, q:true },
   { d:15, lv:'blanco', t:'Cómo validar un producto antes de importar', coach:'Coach de Importación', h:'7:00 p.m.' },
+  { d:16, lv:'blanco', t:'Sesión de preguntas: validación de producto', coach:'Coach de Importación', h:'12:00 m.', q:true },
   { d:18, lv:'rojo',   t:'Cómo convertir inventario en ventas por WhatsApp', coach:'Coach E-commerce', h:'7:00 p.m.' },
+  { d:19, lv:'rojo',   t:'Sesión de preguntas: ventas por WhatsApp', coach:'Coach E-commerce', h:'12:00 m.', q:true },
   { d:22, lv:'blanco', t:'Negociación con proveedores en 1688', coach:'Agente de compras en China', h:'7:00 p.m.' },
   { d:24, lv:'verde',  t:'Automatización de seguimiento con IA', coach:'Coach IA', h:'7:00 p.m.' },
   { d:29, lv:'rojo',   t:'Campañas con presupuesto corto', coach:'Coach E-commerce', h:'6:30 p.m.' },
@@ -256,20 +260,41 @@ const NEWS = [
 
 /* Muro de la comunidad — publicaciones ficticias de demostración */
 const FEED_CATS = [
-  { k:'todo',      n:'Todo',       i:'grid' },
-  { k:'anuncios',  n:'Anuncios',   i:'mega' },
-  { k:'logros',    n:'Logros',     i:'trophy' },
-  { k:'preguntas', n:'Preguntas',  i:'help2' },
-  { k:'logistica', n:'Logística',  i:'truck' }
+  { k:'todo',           n:'Todo',           i:'grid' },
+  { k:'anuncios',       n:'Anuncios',       i:'mega' },
+  { k:'presentaciones', n:'Presentaciones', i:'user' },
+  { k:'preguntas',      n:'Preguntas',      i:'help2' },
+  { k:'logros',         n:'Logros',         i:'trophy' },
+  { k:'networking',     n:'Networking',     i:'users' },
+  { k:'clases',         n:'Clases en vivo', i:'cal' },
+  { k:'logistica',      n:'Logística',      i:'truck' }
 ];
-const CAT_NAME = { anuncios:'Anuncios', logros:'Logros', preguntas:'Preguntas', logistica:'Logística', general:'Publicación' };
+const CAT_NAME = { anuncios:'Anuncios', presentaciones:'Presentaciones', preguntas:'Preguntas', logros:'Logros', networking:'Networking',
+  clases:'Clases en vivo', logistica:'Logística', general:'Publicación' };
+/* Al publicar, el miembro elige una categoría (así el muro se puede filtrar) */
+const POST_CATS = [
+  { k:'presentaciones', n:'Presentación', i:'user',   c:'#E8541E' },
+  { k:'preguntas',      n:'Pregunta',     i:'help2',  c:'#2563EB' },
+  { k:'logros',         n:'Logro',        i:'trophy', c:'#C08A1E' },
+  { k:'networking',     n:'Networking',   i:'users',  c:'#16A34A' }
+];
+const NEXT_CLASS = SESSIONS.find(x => x.d >= TODAY && !x.q);
 const TEAM = { n:'Equipo CDI', team:true };
 const POSTS = [
   { id:'p1', a:TEAM, cat:'anuncios', pin:true, t:'Fijado · 3 días',
-    x:'¡Bienvenido al Círculo! 👋 Antes de empezar, mira la primera lección de Mentalidad del importador: ahí te explicamos cómo usar la plataforma y cómo avanzar por los 4 niveles. Preséntate en los comentarios y cuéntanos qué quieres importar.',
-    card:{ k:'lesson', course:'blanco-0', n:1 }, r:148, rx:['👍','❤️','🔥'], c:36,
+    x:'¡Bienvenido al Círculo! 👋 En este video te mostramos cómo funciona la plataforma y cómo sacarle el máximo provecho. Tu primera tarea: preséntate con una publicación en la categoría Presentaciones y cuéntanos quién eres y qué quieres importar.',
+    card:{ k:'video' }, r:148, rx:['👍','❤️','🔥'], c:36,
     cm:[{ a:{n:'Sofía Ramírez', lv:'blanco'}, x:'¡Hola a todos! Quiero importar accesorios para mascotas 🐶', t:'2 d' },
         { a:{n:'Julián Torres', lv:'blanco'}, x:'Hola, empiezo hoy. Me interesa la línea de hogar.', t:'1 d' }] },
+  { id:'pq', a:TEAM, cat:'clases', pin:true, open:true, t:'Fijado · hoy',
+    x:`📝 Preguntas para la próxima clase en vivo: «${NEXT_CLASS.t}» (${NEXT_CLASS.d} sep, ${NEXT_CLASS.h}). Déjanos tu pregunta en los comentarios. Las respondemos en vivo y, si no alcanzamos, las respondemos aquí mismo.`,
+    card:{ k:'live' }, r:23, rx:['👍'], c:14,
+    cm:[{ a:{n:'Andrés Pineda', lv:'blanco'}, x:'¿Qué es lo primero que miran para saber si un producto sí se vende?', t:'3 h' },
+        { a:{n:'Sofía Ramírez', lv:'blanco'}, x:'¿Cuántas unidades recomiendan para una primera prueba?', t:'1 h' }] },
+  { id:'p8', a:{n:'Camila Ortiz', lv:'blanco'}, cat:'presentaciones', t:'hace 40 min',
+    x:'¡Hola, Círculo! 👋 Soy Camila, tengo una tienda online de accesorios y quiero empezar a importar directamente para mejorar mis márgenes. ¡Feliz de estar aquí y de aprender con ustedes!',
+    r:31, rx:['👋','❤️'], c:12,
+    cm:[{ a:TEAM, x:'¡Bienvenida, Camila! Empieza por Mentalidad del importador y nos vemos en la clase en vivo. 🐉', t:'20 min' }] },
   { id:'p2', a:{n:'Laura Méndez', lv:'rojo'}, cat:'logros', t:'hace 2 h',
     x:'¡Llegó mi primera importación! 🎉 Hace 3 meses no sabía ni qué era un proveedor. Gracias al Termómetro elegí bien el producto y esta semana ya vendí las primeras unidades. ¡Vamos por Dragón Rojo!',
     card:{ k:'photo', i:'box', c:'rojo', cap:'Primera importación completada' }, r:86, rx:['🎉','❤️','👍'], c:24,
@@ -279,12 +304,15 @@ const POSTS = [
     x:'Pregunta: estoy en la lección de costos reales y la calculadora me da un costo por unidad muy alto para una carga pequeña. ¿A alguien más le pasó? ¿Qué revisaron primero?',
     r:12, rx:['👍'], c:9,
     cm:[{ a:{n:'Coach de Importación', coach:true}, x:'Buena pregunta, Andrés. Revisa la lección 4 de Costos reales: ahí comparamos los costos según el volumen. Lo vemos también en la clase en vivo del 15.', t:'4 h' }] },
+  { id:'p9', a:{n:'Mateo Gómez', lv:'rojo'}, cat:'networking', t:'hace 6 h',
+    x:'¿Alguien en Bogotá que quiera compartir el envío de una carga pequeña? Busco con quién consolidar para bajar el costo del flete. Escríbanme por aquí 🙌',
+    r:9, rx:['👍'], c:5, cm:[] },
   { id:'p4', a:TEAM, cat:'logistica', t:'12 sep',
     x:'📦 Nueva llegada del consolidado CDI. Las nuevas cargas ya están en bodega. Revisa las novedades logísticas de esta semana y, si tu carga venía en este consolidado, espera el mensaje del equipo de logística.',
     card:{ k:'photo', i:'truck', c:'blanco', cap:'Consolidado CDI · Llegada a bodega' }, r:64, rx:['👍','🔥'], c:15, cm:[] },
   { id:'p5', a:TEAM, cat:'anuncios', t:'10 sep',
     x:'🔥 Nuevo taller disponible: validación de producto antes de negociar con proveedores. Agéndate a la próxima clase en vivo, es para todos los niveles.',
-    card:{ k:'live' }, r:41, rx:['👍','❤️'], c:7, cm:[] },
+    card:{ k:'link', href:'#/en-vivo', i:'cal', t:'Ver el calendario de clases', s:'Clases en vivo' }, r:41, rx:['👍','❤️'], c:7, cm:[] },
   { id:'p6', a:{n:'Valentina Ruiz', lv:'dorado'}, cat:'logros', t:'9 sep',
     x:'Hoy registramos nuestra propia marca 👑 Pasamos de importar productos genéricos a tener nuestra línea. Lo que más me ayudó fue la formación de Marca & Contenido.',
     card:{ k:'photo', i:'crown', c:'dorado', cap:'Nueva marca creada' }, r:112, rx:['❤️','🎉','👍'], c:31, cm:[] },
@@ -292,6 +320,12 @@ const POSTS = [
     x:'🛠️ Nuevo recurso: actualizamos la calculadora de costos de importación. Ya la tienes en Recursos.',
     card:{ k:'link', href:'#/recursos', i:'calc', t:'Calculadoras de importación', s:'Recursos · Calcular' }, r:38, rx:['👍'], c:4, cm:[] }
 ];
+/* Clasificación por participación (30 días) — puntos de demostración */
+const BOARD = [
+  { n:'Laura Méndez', lv:'rojo', p:312 }, { n:'Valentina Ruiz', lv:'dorado', p:287 }, { n:'Andrés Pineda', lv:'blanco', p:198 },
+  { n:'Sofía Ramírez', lv:'blanco', p:143 }, { n:'Mateo Gómez', lv:'rojo', p:96 }, { n:'Julián Torres', lv:'blanco', p:61 }
+];
+const PTS = { post:10, comment:3, step:5 };
 /* Avatares: iniciales con un color por persona */
 const AV_COLORS = ['#E8541E','#2563EB','#16A34A','#C08A1E','#9333EA','#DB2777','#0891B2'];
 const initials = n => n.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
@@ -542,7 +576,7 @@ function viewHome(){
   </aside>`;
 
   return `<div class="view home">
-    <div class="home-main">${hello}${resume}${route}${max}${quick}</div>
+    <div class="home-main">${hello}${onbHTML(true)}${resume}${route}${max}${quick}</div>
     ${side}
   </div>`;
 }
@@ -730,6 +764,7 @@ function viewLeccion(){
           <p>${s.d || s.desc}</p>
         </section>
         ${materialsHTML(s)}
+        ${j === T - 1 ? surveyHTML(s) : ''}
       </div>
 
       <aside class="lesson-side card">
@@ -741,6 +776,25 @@ function viewLeccion(){
       </aside>
     </div>
   </div>`;
+}
+
+/* Formulario al terminar cada curso: ayuda a mejorar el contenido */
+function surveyHTML(s){
+  const sv = STATE.survey[s.id];
+  if(sv) return `<section class="block"><div class="card survey done">${ic('checkc',22)}<div><b>¡Gracias por tu respuesta!</b>
+    <span>Calificaste este curso con ${sv.r} de 5. Tu opinión nos ayuda a mejorar el contenido.</span></div></div></section>`;
+  return `<section class="block">
+    ${bh('clipboard', 'Formulario del curso')}
+    <form class="card survey" data-survey="${s.id}">
+      <p>Terminaste ${esc(s.t)}. Cuéntanos cómo te fue: tus respuestas nos ayudan a mejorar el contenido.</p>
+      <fieldset class="stars"><legend>¿Qué tan útil fue este curso?</legend>
+        ${[5,4,3,2,1].map(n => `<input type="radio" name="r" id="r-${n}" value="${n}"><label for="r-${n}" title="${n} de 5">★</label>`).join('')}
+      </fieldset>
+      <label class="sv-lb">¿Qué te faltó o qué mejorarías? <span>(opcional)</span>
+        <textarea name="t" rows="3" placeholder="Escribe aquí…"></textarea></label>
+      <div class="sv-foot"><button class="btn btn-primary btn-sm">Enviar respuesta</button><span class="note">Prototipo: no se envía</span></div>
+    </form>
+  </section>`;
 }
 
 /* --------------------------------------------------------------------------
@@ -780,6 +834,11 @@ function viewSesiones(){
   return `<div class="view">
     ${ph('cal', 'Clases en vivo', 'Sesiones de acompañamiento con los coaches. Cada clase pertenece a un nivel de tu ruta.',
       demoTag('Calendario de demostración · no es la programación real de CDI'))}
+    <ol class="how card" aria-label="Cómo funcionan las clases">
+      <li><span class="how-ic">${ic('video',18)}</span><div><b>1. Clase en vivo</b><span>Un coach enseña un tema de tu nivel.</span></div></li>
+      <li><span class="how-ic">${ic('zap',18)}</span><div><b>2. Implementa</b><span>Aplica lo visto en tu negocio.</span></div></li>
+      <li><span class="how-ic">${ic('help2',18)}</span><div><b>3. Sesión de preguntas</b><span>Al día siguiente resolvemos tus dudas. También puedes dejarlas en la comunidad.</span></div></li>
+    </ol>
     ${filters}
     <div class="live-layout">
       <section>
@@ -798,7 +857,7 @@ function sessRow(s, compact, primary){
   return `<div class="sess-row ${s.past ? 'past' : ''} ${compact ? 'compact' : ''}">
     ${compact ? '' : `<div class="date-box"><b>${s.d}</b><span>sep</span></div>`}
     <div class="tx">
-      <span class="lv-tag" style="--c:${L.color}">${ic(L.i,13)}${levelName(s.lv)}</span>
+      <span class="lv-tag" style="--c:${L.color}">${ic(L.i,13)}${levelName(s.lv)}</span>${s.q ? `<span class="q-tag">${ic('help2',12)} Preguntas</span>` : ''}
       <h4>${s.t}</h4>
       <div class="facts sm">${fact('clock', s.h)}${fact('user', s.coach)}</div>
     </div>
@@ -864,6 +923,60 @@ function viewRecursos(){
 /* --------------------------------------------------------------------------
    COMUNIDAD
    -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   PRIMEROS PASOS — el onboarding dentro de la plataforma
+   -------------------------------------------------------------------------- */
+function onbSteps(){
+  const c = currentCourse(), j = nextLesson(c);
+  return [
+    { k:'video', i:'play',    t:'Mira el video de bienvenida', d:'Cómo funciona la plataforma y cómo empezar.', done:STATE.onb.video, btn:`<button class="btn btn-secondary btn-sm" data-onb-video>${ic('play',14)} Ver video</button>` },
+    { k:'intro', i:'user',    t:'Preséntate en la comunidad', d:'Publica en Presentaciones: quién eres y qué quieres importar.', done:STATE.mine.some(p => p.cat === 'presentaciones'), btn:`<button class="btn btn-primary btn-sm" data-onb-intro>${ic('user',14)} Presentarme</button>` },
+    { k:'photo', i:'camera',  t:'Sube tu foto de perfil', d:'Así la comunidad te reconoce.', done:!!STATE.photo, btn:`<button class="btn btn-secondary btn-sm" data-photo>${ic('camera',14)} Subir foto</button>` },
+    { k:'class', i:'calplus', t:'Agenda tu próxima clase en vivo', d:`${NEXT_CLASS.t} · ${NEXT_CLASS.d} sep, ${NEXT_CLASS.h}`, done:STATE.onb.cls, btn:`<button class="btn btn-secondary btn-sm" data-onb-class>${ic('calplus',14)} Agendar</button>` },
+    { k:'lesson', i:'book',   t:'Empieza tu ruta de aprendizaje', d:`${c.t} · ${Unit(c)} ${j + 1}`, done:learnable().some(s => done(s) > 0), btn:`<a class="btn btn-secondary btn-sm" href="${href.leccion(c.id, j)}">${ic('play',14)} Ir a la lección</a>` }
+  ];
+}
+function onbHTML(compact){
+  if(STATE.onb.hidden) return '';
+  const st = onbSteps(), n = st.filter(x => x.done).length, all = n === st.length;
+  if(compact && all) return '';
+  const next = st.find(x => !x.done);
+  if(compact) return `<a class="card onb-mini" href="#/comunidad">
+      <span class="onb-ring" style="--p:${n / st.length * 100}">${n}/${st.length}</span>
+      <span class="li-tx"><b>Primeros pasos en el Círculo</b><span>Siguiente: ${next.t}</span></span>${ic('right',16)}</a>`;
+  return `<section class="card onb" aria-label="Primeros pasos">
+    <div class="onb-head">
+      <span class="onb-ring" style="--p:${n / st.length * 100}">${n}/${st.length}</span>
+      <div><b>${all ? '¡Listo! Ya conoces el Círculo 🎉' : 'Primeros pasos en el Círculo'}</b>
+        <span>${all ? 'Completaste tu bienvenida. Nos vemos en la comunidad y en las clases.' : `Completa estos pasos para empezar con todo · +${PTS.step} puntos cada uno`}</span></div>
+      <button class="link-q" data-onb-hide>${all ? 'Cerrar' : 'Ocultar'}</button>
+    </div>
+    ${all ? '' : `<ol class="onb-list">${st.map(x => `<li class="onb-it ${x.done ? 'done' : ''} ${x === next ? 'next' : ''}">
+        <span class="onb-check">${x.done ? ic('check',14) : ic(x.i,15)}</span>
+        <span class="li-tx"><b>${x.t}</b><span>${esc(x.d)}</span></span>
+        ${x.done ? `<span class="chip chip-done">${ic('check',12)} Hecho</span>` : x.btn}
+      </li>`).join('')}</ol>`}
+  </section>`;
+}
+const myPoints = () => 40 + STATE.mine.length * PTS.post + Object.values(STATE.extra).flat().length * PTS.comment
+  + onbSteps().filter(x => x.done).length * PTS.step;
+function boardHTML(){
+  const me = { n:'Carlos Mejía', me:true, lv:currentCourse().lv, p:myPoints() };
+  const rows = [...BOARD, me].sort((a, b) => b.p - a.p);
+  const pos = rows.indexOf(me) + 1;
+  const top = rows.slice(0, 5);
+  return `<section>
+    ${bh('trophy', 'Clasificación · 30 días')}
+    <div class="card board">
+      <ol>${top.map((r, i) => `<li class="${r.me ? 'me' : ''}"><span class="rk rk-${i + 1}">${i + 1}</span>${avatar(r.me ? { me:true } : { n:r.n }, 30)}
+        <span class="li-tx"><b>${r.me ? 'Tú' : esc(r.n)}</b><span>${levelName(r.lv)}</span></span><span class="pts">${r.p}</span></li>`).join('')}</ol>
+      ${pos > 5 ? `<div class="board-me"><span class="rk">${pos}</span>${avatar({ me:true }, 30)}<span class="li-tx"><b>Tú</b><span>Puesto ${pos}</span></span><span class="pts">${me.p}</span></div>` : ''}
+      <p class="board-note">Suma puntos participando: publica (+${PTS.post}), comenta (+${PTS.comment}) y completa tus primeros pasos (+${PTS.step}). Puntos de demostración.</p>
+    </div>
+  </section>`;
+}
+const untilTxt = d => d - TODAY === 0 ? 'Hoy' : d - TODAY === 1 ? 'Mañana' : `En ${d - TODAY} días`;
+
 function avatar(a, size=40){
   if(a.team) return `<span class="av av-team" style="width:${size}px;height:${size}px"><img src="${ICON}" alt=""></span>`;
   if(a.me) return meAv(size);
@@ -877,6 +990,10 @@ function authorTag(a){
 }
 function postCard(p){
   const c = p.card; if(!c) return '';
+  if(c.k === 'video') return `<button class="post-video" data-onb-video aria-label="Reproducir video de bienvenida">
+      <span class="pv-tag">${ic('video',13)} Video de demostración</span>
+      <span class="play-big" aria-hidden="true">${ic('play',28)}</span>
+      <span class="pv-cap"><b>Bienvenida al Círculo</b><span>Cómo funciona la plataforma y cómo empezar</span></span></button>`;
   if(c.k === 'photo') return `<div class="post-photo" style="--c:${LEVELS[c.c].color}">
       <span class="pp-ic">${ic(c.i,44)}</span><span class="pp-cap">${ic(LEVELS[c.c].i,13)} ${c.cap}</span></div>`;
   if(c.k === 'lesson'){ const s = COURSES[c.course];
@@ -901,6 +1018,7 @@ function postHTML(p){
       ${avatar(p.a)}
       <div class="ph-tx"><b>${esc(p.a.n)}</b>${authorTag(p.a)}
         <span class="ph-meta">${p.pin ? ic('pin',12) : ''}${p.t} · ${CAT_NAME[p.cat]}</span></div>
+      ${p.open ? `<span class="chip chip-done">${ic('chat',12)} Preguntas abiertas</span>` : ''}
       <button class="icon-btn" data-toast="Opciones de la publicación — demostración" aria-label="Opciones">${ic('dots',20)}</button>
     </header>
     <p class="post-tx">${esc(p.x)}</p>
@@ -927,18 +1045,20 @@ function postHTML(p){
 function viewComunidad(){
   const all = [...STATE.mine, ...POSTS];
   const posts = STATE.feed === 'todo' ? all : all.filter(p => p.cat === STATE.feed);
-  const ses = SESSIONS.find(x => x.d >= TODAY && unlocked(x.lv)) || SESSIONS[0];
+  const ses = NEXT_CLASS;
   const people = ['Laura Méndez','Andrés Pineda','Valentina Ruiz','Sofía Ramírez','Julián Torres','Camila Ortiz','Mateo Gómez'];
   return `<div class="view wall">
     <div class="wall-main">
       <div class="wall-title"><h1 tabindex="-1">Comunidad CDI</h1>${demoTag('Publicaciones de demostración')}</div>
 
+      ${onbHTML(false)}
+
       <form class="card composer" data-compose>
         <div class="cp-row">${avatar({me:true},42)}
-          <textarea name="t" rows="1" placeholder="¿Qué quieres compartir, Carlos?" aria-label="Escribe una publicación"></textarea></div>
+          <textarea name="t" rows="${STATE.draft ? 3 : 1}" placeholder="¿Qué quieres compartir, Carlos?" aria-label="Escribe una publicación">${esc(STATE.draft)}</textarea></div>
         <div class="cp-foot">
-          ${[['general','image','Publicación'],['preguntas','help2','Pregunta'],['logros','trophy','Logro']].map(([k,i,n]) =>
-            `<button type="button" class="cp-type ${STATE.postCat === k ? 'on' : ''}" data-post-cat="${k}">${ic(i,17)} ${n}</button>`).join('')}
+          <span class="cp-lb">Categoría</span>
+          ${POST_CATS.map(x => `<button type="button" class="cp-type ${STATE.postCat === x.k ? 'on' : ''}" data-post-cat="${x.k}" style="--cc:${x.c}" aria-pressed="${STATE.postCat === x.k}">${ic(x.i,16)} ${x.n}</button>`).join('')}
           <button class="btn btn-primary btn-sm cp-send">Publicar</button>
         </div>
       </form>
@@ -969,11 +1089,18 @@ function viewComunidad(){
       <section>
         ${bh('cal', 'Próxima clase en vivo', `<a class="link" href="${navHref('sesiones')}">Ver todas ${ic('right',14)}</a>`)}
         <div class="card live">
+          <span class="when">${ic('clock',13)} ${untilTxt(ses.d)}</span>
           <div class="date-box"><b>${ses.d}</b><span>sep</span></div>
           <div class="live-tx"><span class="lv-tag" style="--c:${LEVELS[ses.lv].color}">${ic(LEVELS[ses.lv].i,13)} ${levelName(ses.lv)}</span><h4>${ses.t}</h4></div>
           <div class="facts sm">${fact('clock', ses.h)}${fact('user', ses.coach)}</div>
+          <div class="live-btns">
+            ${STATE.onb.cls ? `<span class="chip chip-done">${ic('check',12)} Agendada</span>` : `<button class="btn btn-secondary btn-sm" data-onb-class>${ic('calplus',14)} Agendar</button>`}
+            <button class="btn btn-secondary btn-sm" data-focus-comment="pq">${ic('chat',14)} Dejar mi pregunta</button>
+          </div>
         </div>
       </section>
+
+      ${boardHTML()}
 
       <section>
         ${bh('trophy', 'Logros de la semana')}
@@ -1146,6 +1273,9 @@ function aiReply(q){
   const course = id => ({ t:COURSES[id].t, h:href.curso(id), i:'book' });
   const has = re => re.test(n);
   if(has(/^(hola|buenas|hey|que tal)/)) return { x:'¡Hola, Carlos! 👋 Pregúntame lo que necesites sobre tu ruta, tus cursos o tu importación.' };
+  if(has(/(como funciona|primeros pasos|presentar|presento|puntos|clasificacion|categoria|publicar)/))
+    return { x:'Así funciona el Círculo: 1) mira el video de bienvenida, 2) preséntate en la comunidad con la categoría Presentaciones, 3) agenda tu clase en vivo y deja tus preguntas en la publicación fijada, 4) avanza en tu ruta. Al publicar elige siempre una categoría (Presentación, Pregunta, Logro o Networking). Participar te suma puntos en la clasificación.',
+      links:[{ t:'Ver mis primeros pasos', h:'#/comunidad', i:'flag' }, { t:'Ver clases en vivo', h:navHref('sesiones'), i:'cal' }] };
   if(has(/(que hago|que sigo|siguiente|continuar|donde quede|por donde|empiezo|empezar)/))
     return { x:`Vas en <b>${esc(c.t)}</b> (${levelName(c.lv)}). Tu siguiente paso es la ${Unit(c).toLowerCase()} ${j + 1}: termínala y sigue en orden, cada curso prepara el siguiente.`,
       links:[{ t:`Ir a la ${Unit(c).toLowerCase()} ${j + 1}`, h:href.leccion(c.id, j), i:'play' }, { t:'Ver mi ruta', h:href.cursos(), i:'route' }] };
@@ -1354,7 +1484,17 @@ document.addEventListener('click', e => {
   const fd = h('[data-feed]');
   if(fd){ STATE.feed = fd.dataset.feed; render(); return; }
   const pc = h('[data-post-cat]');
-  if(pc){ STATE.postCat = pc.dataset.postCat; const t = document.querySelector('[data-compose] textarea').value; render(); const ta = document.querySelector('[data-compose] textarea'); ta.value = t; ta.focus(); return; }
+  if(pc){ STATE.postCat = pc.dataset.postCat; STATE.draft = document.querySelector('[data-compose] textarea').value; render(); document.querySelector('[data-compose] textarea').focus(); return; }
+  if(h('[data-onb-video]')){ STATE.onb.video = true; render(); toast('Aquí se reproduce el video de bienvenida'); return; }
+  if(h('[data-onb-class]')){ STATE.onb.cls = true; render(); toast('Clase agendada · te recordaremos antes de empezar'); return; }
+  if(h('[data-onb-hide]')){ STATE.onb.hidden = true; render(); return; }
+  if(h('[data-onb-intro]')){
+    STATE.postCat = 'presentaciones';
+    STATE.draft = STATE.draft || '¡Hola, Círculo! 👋 Soy Carlos. Me dedico a … y quiero importar … Mi meta con el CDI es …';
+    const go = () => { const ta = document.querySelector('[data-compose] textarea'); if(!ta) return; ta.scrollIntoView({ block:'center', behavior:'smooth' }); ta.focus(); ta.setSelectionRange(ta.value.indexOf('…'), ta.value.indexOf('…') + 1); };
+    if(STATE.view === 'comunidad'){ render(); go(); } else { goTo('#/comunidad'); setTimeout(go, 60); }
+    return;
+  }
   const f = h('[data-filter]');
   if(f){ STATE.filter = f.dataset.filter; render(); return; }
   const dy = h('[data-day]');
@@ -1362,7 +1502,7 @@ document.addEventListener('click', e => {
   const lk = h('[data-href]');
   if(lk){ goTo(lk.dataset.href); return; }
   const ts = h('[data-toast]');
-  if(ts){ toast(ts.dataset.toast); return; }
+  if(ts){ if(/^Clase agendada/.test(ts.dataset.toast) && !STATE.onb.cls){ STATE.onb.cls = true; render(); } toast(ts.dataset.toast); return; }
 });
 /* Publicar y comentar en el muro (solo en este navegador: es un prototipo) */
 document.addEventListener('submit', e => {
@@ -1380,8 +1520,17 @@ document.addEventListener('submit', e => {
   if(f.matches('[data-compose]')){
     const t = f.t.value.trim();
     if(!t){ f.t.focus(); toast('Escribe algo para publicar'); return; }
+    if(!STATE.postCat){ STATE.draft = t; toast('Elige una categoría para tu publicación'); document.querySelector('.cp-foot').classList.add('need'); return; }
+    const intro = STATE.postCat === 'presentaciones';
     STATE.mine.unshift({ id:'m' + Date.now(), a:{ n:'Carlos Mejía', me:true, lv:currentCourse().lv }, cat:STATE.postCat, t:'Ahora', x:t, r:0, rx:['👍'], c:0, cm:[] });
-    STATE.feed = 'todo'; STATE.postCat = 'general'; render(); toast('Publicación compartida con la comunidad');
+    STATE.feed = 'todo'; STATE.postCat = null; STATE.draft = ''; render();
+    toast(intro ? `¡Bienvenido! Tu presentación ya está en el muro · +${PTS.post} puntos` : `Publicación compartida · +${PTS.post} puntos`);
+    return;
+  }
+  if(f.matches('[data-survey]')){
+    const r = f.querySelector('input[name="r"]:checked');
+    if(!r){ toast('Elige de 1 a 5 estrellas'); return; }
+    STATE.survey[f.dataset.survey] = { r:+r.value, t:f.t.value.trim() }; render(); toast('¡Gracias! Tu respuesta nos ayuda a mejorar');
     return;
   }
   if(f.matches('[data-comment]')){

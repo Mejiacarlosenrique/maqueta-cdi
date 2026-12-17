@@ -130,6 +130,19 @@ Comentarios recibidos: falta un botón de IA dentro de la plataforma, falta un b
 - **Tema oscuro** con la paleta de la plataforma CDI. El naranja se sigue usando con la misma medida que en el tema claro.
 - En el prototipo: las respuestas de la IA son de demostración (armadas con el contenido de la plataforma), la contraseña no se guarda y la foto y el tema se guardan solo en este navegador.
 
+## v8.3 — Onboarding dentro de la plataforma
+
+Referencia recibida: el video de onboarding de una comunidad en Skool. Se tomó la **mecánica** del recorrido, adaptada al CDI. No se copió su marca, su contenido ni sus políticas.
+
+- **Primeros pasos** (arriba en Comunidad, con recordatorio en Inicio): mirar el video de bienvenida, presentarse en la comunidad, subir la foto de perfil, agendar la próxima clase y empezar la ruta. Muestra el avance (1/5…) y cada paso se marca solo al hacerlo.
+- **Video de bienvenida** en la publicación fijada del Equipo CDI.
+- **Categoría obligatoria al publicar:** Presentación, Pregunta, Logro o Networking. "Presentarme" abre la publicación con la categoría y un texto guía. Nuevos filtros: Presentaciones, Networking y Clases en vivo.
+- **Puntos y clasificación (30 días):** publicar, comentar y completar los primeros pasos suma puntos; la tabla muestra el top 5 y tu puesto.
+- **Preguntas para la clase:** publicación fijada antes de cada clase en vivo para dejar preguntas en los comentarios. En la tarjeta de la próxima clase: cuánto falta, Agendar y "Dejar mi pregunta".
+- **Clases en vivo:** explicación de cómo funcionan (clase → implementa → sesión de preguntas al día siguiente) y sesiones de preguntas marcadas en el calendario.
+- **Formulario al terminar cada curso:** en la última lección, calificación de 1 a 5 y comentario opcional para mejorar el contenido.
+- **Pendiente de definir con el negocio** (no se inventó): programa de afiliados, garantía y políticas, renovación de la suscripción, premios a los más activos, cuánto tiempo quedan disponibles las repeticiones, miembros y mapa.
+
 ## Qué es de demostración
 
 - Sesiones, comunidad y videos son de demostración (igual que en v6).
