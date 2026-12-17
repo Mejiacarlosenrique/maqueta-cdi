@@ -1,17 +1,18 @@
 /* ==========================================================================
-   CDI · Plataforma v6 — refinamiento de jerarquía, consistencia y diferencia GO/MAX
-   Navegación (sin cambios): Inicio · Mi Ruta · Sesiones · Herramientas ·
-   Comunidad · Soporte — idéntica en GO y en MAX.
-   Novedad v4: tres tipos de activo dentro de la ruta (contenido · herramienta ·
-   formación premium), aceleradores MAX en Inicio, calendario y comunidad.
-   Datos del estudiante: ninguno inventado. Sesiones y comunidad: demostración.
+   CDI · Plataforma v7 — rediseño UX/UI
+   Navegación: Inicio · Mis cursos · Clases en vivo · Recursos · Comunidad · Soporte
+   Recorrido principal: Inicio → Continuar → Lección (video, completar, siguiente).
+   Cada pantalla tiene su dirección (#/...), así el botón Atrás del navegador funciona.
+   Datos del estudiante: ninguno inventado. Sesiones, comunidad y videos: demostración.
    ========================================================================== */
 
 const P = {
   home:'M3 10.2 12 3l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
   route:'M5 19h8a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h6|M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0|M17 3m0 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+  book:'M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z|M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3',
   cal:'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z|M8 2v4|M16 2v4|M4 10h16',
   tools:'M14.5 5.5a3.5 3.5 0 0 0 4.6 4.6L21 12l-8 8-4-4 8-8z|M7 13 3.5 16.5a2.1 2.1 0 0 0 3 3L10 16',
+  grid:'M4 4h7v7H4z|M13 4h7v7h-7z|M4 13h7v7H4z|M13 13h7v7h-7z',
   users:'M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19|M10 10.5m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0|M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4|M15.5 7.6a3.2 3.2 0 0 1 0 5.8',
   help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M9.5 9.4a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.4v.4|M12 17h.01',
   zap:'M13 3 5 14h6l-1 7 8-11h-6z',
@@ -33,43 +34,59 @@ const P = {
   flame:'M12 21c3.3 0 6-2.5 6-5.7 0-3.9-3.2-5.6-3.2-9.3-2.1.8-3.3 2.5-3.3 4.3 0 .9-.7 1.2-1.2.6-.6-.8-.9-1.7-.9-2.6C7.4 9.4 6 11.8 6 15.3 6 18.5 8.7 21 12 21z',
   wrench:'M14.5 5.5a3.5 3.5 0 0 0 4.6 4.6L21 12l-8 8-4-4 8-8z|M7 13 3.5 16.5a2.1 2.1 0 0 0 3 3L10 16',
   x:'M6 6l12 12|M18 6L6 18',
-  panel:'M4 5h16v14H4z|M10 5v14',
   info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M12 11v5|M12 7.8h.01',
-  arrowur:'M7 17 17 7|M8 7h9v9'
+  arrowur:'M7 17 17 7|M8 7h9v9',
+  lock:'M6 11h12v9H6z|M8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  chat:'M4 5h16v11H9.5L5 20v-4H4z',
+  calc:'M6 3h12v18H6z|M9 7h6|M9 11.5h.01|M12 11.5h.01|M15 11.5h.01|M9 15h.01|M12 15h.01|M15 15h.01|M9 18h.01|M12 18h.01|M15 18h.01',
+  file:'M7 3h7l5 5v13H7z|M14 3v5h5|M10 13h6|M10 17h4',
+  globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M3 12h18|M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z',
+  chart:'M4 20h16|M6 16l4-4.5 3 3L19 8',
+  building:'M4 21V8l8-5 8 5v13|M9.5 21v-5h5v5|M9 10.5h.01|M15 10.5h.01|M12 10.5h.01'
 };
-const ic = (n,s=18) => P[n] ? `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n].split('|').map(d=>`<path d="${d}"/>`).join('')}</svg>` : '';
+const ic = (n,s=18) => P[n] ? `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n].split('|').map(d=>`<path d="${d}"/>`).join('')}</svg>` : '';
 
 /* --------------------------------------------------------------------------
    MODELO
    Cada paso de la ruta tiene un tipo:
-     k:'c' contenido · k:'t' herramienta · k:'p' formación premium
+     k:'c' curso de contenido (lecciones) · k:'p' formación premium (módulos) · k:'t' herramienta IA
    -------------------------------------------------------------------------- */
 const LEVELS = {
-  blanco:{ n:'Blanco', verb:'Importa', color:'var(--dg-blanco)', plan:'go',
+  blanco:{ num:1, n:'Blanco', verb:'Importa', color:'var(--dg-blanco)', plan:'go',
     short:'Producto, proveedor, costos y primera importación',
     obj:'Elegir un producto con criterio, encontrar proveedor, entender los costos reales y ejecutar tu primera importación.',
     mision:'Valida dos productos con el Termómetro del Importador.',
     misionNota:'El Termómetro puntúa cada idea antes de que comprometas capital.',
     steps:[
-      { k:'c', n:'Mentalidad', t:'Mentalidad del importador', l:5 },
-      { k:'c', n:'Producto', t:'Producto redondo y validación', l:9 },
-      { k:'c', n:'Proveedor', t:'Búsqueda y negociación con proveedores', l:8 },
-      { k:'c', n:'Costos', t:'Costos reales de tu importación', l:7 },
-      { k:'c', n:'Logística', t:'Ruta logística y llegada de la mercancía', l:6 }
+      { k:'c', i:'target', n:'Mentalidad', t:'Mentalidad del importador', l:5,
+        d:'Cómo piensa y decide un importador antes de invertir.', res:['Guía de primeros pasos','GPS del Importador'] },
+      { k:'c', i:'box', n:'Producto', t:'Producto redondo y validación', l:9,
+        d:'Elige un producto con criterio y valídalo antes de comprar.', res:['Termómetro del Importador','Catálogo y tendencias'] },
+      { k:'c', i:'users', n:'Proveedor', t:'Búsqueda y negociación con proveedores', l:8,
+        d:'Encuentra proveedores confiables y negocia mejores condiciones.', res:['Lista de proveedores','Plantillas de proveedores'] },
+      { k:'c', i:'calc', n:'Costos', t:'Costos reales de tu importación', l:7,
+        d:'Calcula cuánto te cuesta de verdad traer tu mercancía.', res:['Calculadoras de importación','Calculadora aérea y marítima'] },
+      { k:'c', i:'truck', n:'Logística', t:'Ruta logística y llegada de la mercancía', l:6,
+        d:'Cómo viaja tu mercancía desde China hasta tu bodega.', res:['Calculadora aérea y marítima','Glosario'] }
     ] },
-  rojo:{ n:'Rojo', verb:'Vende', color:'var(--dg-rojo)', plan:'go',
+  rojo:{ num:2, n:'Rojo', verb:'Vende', color:'var(--dg-rojo)', plan:'go',
     short:'Activos digitales, campañas, WhatsApp y entregas',
     obj:'Convertir la mercancía en ventas: activos digitales, campañas, WhatsApp, pedidos y entregas.',
     mision:'Publica tu primer activo digital de venta.',
     misionNota:'Una página lista para recibir tráfico antes de encender la primera campaña.',
     steps:[
-      { k:'c', n:'Activos digitales', t:'Tus activos digitales de venta', l:6 },
-      { k:'c', n:'Campañas', t:'Campañas que traen pedidos', l:8 },
-      { k:'c', n:'WhatsApp', t:'Venta y cierre por WhatsApp', l:5 },
-      { k:'c', n:'Pedidos', t:'Gestión de pedidos', l:6 },
-      { k:'c', n:'Entregas', t:'Entregas y devoluciones', l:5 }
+      { k:'c', i:'globe', n:'Activos digitales', t:'Tus activos digitales de venta', l:6,
+        d:'Prepara las páginas y perfiles donde vas a vender.' },
+      { k:'c', i:'mega', n:'Campañas', t:'Campañas que traen pedidos', l:8,
+        d:'Lanza campañas que generen pedidos reales.' },
+      { k:'c', i:'chat', n:'WhatsApp', t:'Venta y cierre por WhatsApp', l:5,
+        d:'Atiende, responde objeciones y cierra ventas por WhatsApp.' },
+      { k:'c', i:'box', n:'Pedidos', t:'Gestión de pedidos', l:6,
+        d:'Organiza cada pedido para no perder ventas.', res:['Flujo de caja'] },
+      { k:'c', i:'truck', n:'Entregas', t:'Entregas y devoluciones', l:5,
+        d:'Despacha a tiempo y maneja devoluciones sin pérdidas.' }
     ] },
-  verde:{ n:'Verde', verb:'Escala', color:'var(--dg-verde)', plan:'max',
+  verde:{ num:3, n:'Verde', verb:'Escala', color:'var(--dg-verde)', plan:'max',
     short:'Automatización, IA aplicada, Fluxi y control operativo',
     etapa:'Aquí empieza la segunda etapa del negocio',
     etapaSub:'Pasas de ejecutar manualmente a construir sistemas para crecer.',
@@ -77,16 +94,19 @@ const LEVELS = {
     mision:'Conecta el Agente de Ventas a tu seguimiento de WhatsApp.',
     misionNota:'Toma tus conversaciones reales y devuelve guiones de seguimiento y cierre.',
     steps:[
-      { k:'c', n:'Automatización', t:'Automatización de la operación', l:6 },
-      { k:'c', n:'IA aplicada', t:'IA aplicada al negocio', l:7 },
+      { k:'c', i:'zap', n:'Automatización', t:'Automatización de la operación', l:6,
+        d:'Automatiza las tareas repetitivas de tu operación.' },
+      { k:'c', i:'spark', n:'IA aplicada', t:'IA aplicada al negocio', l:7,
+        d:'Usa la inteligencia artificial en el día a día del negocio.' },
       { k:'p', n:'Fluxi', t:'Fluxi completo', sub:'Infraestructura de e-commerce',
         desc:'Páginas de venta, embudos, pedidos y operación. La formación práctica para poner el producto a vender.',
-        mods:9, prog:42, cover:'linear-gradient(140deg,#0B3143,#08151D)', coverT:'Fluxi', coverS:'Curso completo' },
+        mods:9, cover:'linear-gradient(140deg,#0B3143,#08151D)', coverT:'Fluxi', coverS:'Curso completo' },
       { k:'t', n:'Agente de Ventas', t:'Agente de Ventas', act:'Mejorar mi sistema comercial',
         desc:'Guiones, seguimiento, recuperación de prospectos y cierre.' },
-      { k:'c', n:'Control operativo', t:'Control operativo de la operación', l:5 }
+      { k:'c', i:'chart', n:'Control operativo', t:'Control operativo de la operación', l:5,
+        d:'Mide tu operación para crecer con orden.', res:['Flujo de caja'] }
     ] },
-  dorado:{ n:'Dorado', verb:'Construye empresa', color:'var(--dg-dorado)', plan:'max',
+  dorado:{ num:4, n:'Dorado', verb:'Construye empresa', color:'var(--dg-dorado)', plan:'max',
     short:'Oferta, marca, contenido y estructura de empresa',
     etapa:'Aquí construyes empresa',
     etapaSub:'Oferta, marca, contenido y estructura para dejar de operar solo como importador.',
@@ -94,37 +114,79 @@ const LEVELS = {
     mision:'Define el posicionamiento de tu marca con el Agente de Marca.',
     misionNota:'Cliente ideal, concepto y lineamientos de comunicación en un solo documento.',
     steps:[
-      { k:'c', n:'Oferta', t:'Oferta irresistible', l:6 },
+      { k:'c', i:'target', n:'Oferta', t:'Oferta irresistible', l:6,
+        d:'Construye una oferta difícil de rechazar.' },
       { k:'t', n:'Agente de Oferta', t:'Agente de Oferta', act:'Trabajar mi oferta',
         desc:'Promesa, beneficios, bonos, precio, garantía y objeciones.' },
-      { k:'c', n:'Marca', t:'Marca y posicionamiento', l:7 },
+      { k:'c', i:'award', n:'Marca', t:'Marca y posicionamiento', l:7,
+        d:'Posiciona tu marca y diferénciate de la competencia.' },
       { k:'t', n:'Agente de Marca', t:'Agente de Marca', act:'Construir mi marca',
         desc:'Cliente ideal, concepto, diferenciación, mensaje y voz.' },
       { k:'p', n:'Marca & Contenido', t:'Marca & Contenido', by:'con Julián Otálora',
         desc:'Construye contenido que ayude a posicionar, comunicar y vender tu marca.',
-        mods:14, prog:0, cover:'linear-gradient(140deg,#4A3510,#1A1208)', coverT:'Marca &\nContenido', coverS:'Julián Otálora' },
-      { k:'c', n:'Estructura', t:'Estrategia y estructura empresarial', l:6 }
+        mods:14, cover:'linear-gradient(140deg,#4A3510,#1A1208)', coverT:'Marca &\nContenido', coverS:'Julián Otálora' },
+      { k:'c', i:'building', n:'Estructura', t:'Estrategia y estructura empresarial', l:6,
+        d:'Pasa de operar solo a dirigir una empresa.' }
     ] }
 };
 const ORDER = ['blanco','rojo','verde','dorado'];
+const COURSES = {};
+ORDER.forEach(k => LEVELS[k].steps.forEach((s,i) => { s.id = `${k}-${i}`; s.lv = k; s.ix = i; COURSES[s.id] = s; }));
 
+/* Avance: cuántas lecciones lleva cada curso al empezar (mismo punto de partida que v6).
+   Al cargar se convierte en el conjunto de lecciones completadas de cada curso. */
 const STATE = {
-  plan:'go', view:'home', drawer:false, resOpen:false, filter:'todas', day:15,
-  progress:{ go:{ blanco:62, rojo:0, verde:0, dorado:0 }, max:{ blanco:100, rojo:100, verde:48, dorado:0 } }
+  plan:'go', view:'home', level:null, course:null, lesson:0, filter:'todas', day:15,
+  done:{
+    go:{ 'blanco-0':5, 'blanco-1':9, 'blanco-2':8, 'blanco-3':3 },
+    max:{ 'blanco-0':5, 'blanco-1':9, 'blanco-2':8, 'blanco-3':7, 'blanco-4':6,
+          'rojo-0':6, 'rojo-1':8, 'rojo-2':5, 'rojo-3':6, 'rojo-4':5,
+          'verde-0':6, 'verde-1':7, 'verde-2':3 }
+  }
 };
+Object.values(STATE.done).forEach(m => Object.keys(m).forEach(id => { m[id] = new Set(Array.from({ length:m[id] }, (_, j) => j)); }));
 const isMax = () => STATE.plan === 'max';
-const pg = k => STATE.progress[STATE.plan][k];
 const unlocked = k => isMax() || LEVELS[k].plan === 'go';
-const currentLevel = () => (isMax() ? ORDER : ['blanco','rojo']).find(k => pg(k) < 100) || (isMax() ? 'dorado' : 'rojo');
+const available = () => ORDER.filter(unlocked);
+
+const total = s => s.k === 'p' ? s.mods : (s.l || 0);
+const doneSet = s => STATE.done[STATE.plan][s.id] || (STATE.done[STATE.plan][s.id] = new Set());
+const done = s => doneSet(s).size;
+const pct = (a,b) => b ? Math.round(a / b * 100) : 0;
+const coursePct = s => pct(done(s), total(s));
+const Unit = s => s.k === 'p' ? 'Módulo' : 'Lección';
+const units = (s,n) => s.k === 'p' ? (n === 1 ? 'módulo' : 'módulos') : (n === 1 ? 'lección' : 'lecciones');
+const levelSum = k => LEVELS[k].steps.reduce((a,s) => [a[0] + done(s), a[1] + total(s)], [0,0]);
+const levelPct = k => pct(...levelSum(k));
+const overallPct = () => { const t = available().map(levelSum).reduce((a,b) => [a[0]+b[0], a[1]+b[1]], [0,0]); return pct(...t); };
+const learnable = () => available().flatMap(k => LEVELS[k].steps).filter(s => total(s) > 0);
+const currentCourse = () => { const all = learnable(); return all.find(s => done(s) < total(s)) || all[all.length - 1]; };
+const currentLevel = () => currentCourse().lv;
+/* Primera lección sin completar del curso (o la última, si ya terminó) */
+const nextLesson = s => { for(let j = 0; j < total(s); j++) if(!doneSet(s).has(j)) return j; return total(s) - 1; };
+
 function levelState(k){
   if(!unlocked(k)) return 'locked';
-  if(pg(k) >= 100) return 'done';
+  if(levelPct(k) >= 100) return 'done';
   if(k === currentLevel()) return 'now';
   return 'next';
 }
-const ROW_LABEL = { done:'Completado', now:'En curso', next:'Siguiente', locked:'Disponible en MAX' };
-const stepIndex = k => Math.min(LEVELS[k].steps.length - 1, Math.floor(pg(k) / 100 * LEVELS[k].steps.length));
-const stepState = (k,i) => { const c = stepIndex(k); return pg(k) >= 100 ? 'done' : (i < c ? 'done' : (i === c ? 'now' : 'todo')); };
+function courseState(s){
+  if(s.k === 't') return 'tool';
+  if(done(s) >= total(s)) return 'done';
+  if(done(s) > 0 || s === currentCourse()) return 'now';
+  return 'todo';
+}
+const lessonState = (s,j) => doneSet(s).has(j) ? 'done' : (j === nextLesson(s) ? 'now' : 'todo');
+const STATE_LABEL = { done:'Completado', now:'En curso', todo:'Sin empezar', next:'Siguiente', locked:'Incluido en MAX' };
+
+/* Después de la lección j del curso s, ¿a dónde va el estudiante? */
+function after(s, j){
+  if(j + 1 < total(s)) return { s, j:j + 1 };
+  const all = learnable(), i = all.indexOf(s);
+  const n = all[i + 1];
+  return n ? { s:n, j:0 } : null;
+}
 
 /* Sesiones — datos ficticios de demostración */
 const SESSIONS = [
@@ -167,407 +229,499 @@ const AGENTS = [
   { i:'bot',    n:'Agente de Ventas', d:'Mejora seguimiento, objeciones y cierre.' }
 ];
 
+const RESOURCES = [
+  { g:'Validar',  i:'target', d:'Antes de comprar', items:['Termómetro del Importador','Lista de proveedores','Catálogo y tendencias'] },
+  { g:'Calcular', i:'calc',   d:'Antes de pagar',   items:['Calculadoras de importación','Calculadora aérea y marítima','Flujo de caja'] },
+  { g:'Ejecutar', i:'file',   d:'Durante la operación', items:['GPS del Importador','Guía de primeros pasos','Plantillas de proveedores','Glosario'] }
+];
+const resIcon = name => (RESOURCES.find(r => r.items.includes(name)) || RESOURCES[2]).i;
+
 /* --------------------------------------------------------------------------
-   NAVEGACIÓN
+   NAVEGACIÓN — rutas con #
    -------------------------------------------------------------------------- */
 const NAV = [
-  { v:'home', n:'Inicio', i:'home' },
-  { v:'ruta', n:'Mi Ruta', i:'route' },
-  { v:'sesiones', n:'Sesiones', i:'cal' },
-  { v:'herramientas', n:'Herramientas', i:'tools' },
-  { v:'comunidad', n:'Comunidad', i:'users' },
-  { v:'soporte', n:'Soporte', i:'help' }
+  { v:'home', h:'inicio', n:'Inicio', m:'Inicio', i:'home' },
+  { v:'cursos', h:'cursos', n:'Mis cursos', m:'Cursos', i:'book' },
+  { v:'sesiones', h:'en-vivo', n:'Clases en vivo', m:'En vivo', i:'cal' },
+  { v:'recursos', h:'recursos', n:'Recursos', m:'Recursos', i:'grid' },
+  { v:'comunidad', h:'comunidad', n:'Comunidad', m:'Comunidad', i:'users' },
+  { v:'soporte', h:'soporte', n:'Soporte', m:'Ayuda', i:'help' }
 ];
-const TITLES = { home:'Inicio', ruta:'Mi Ruta', sesiones:'Sesiones', herramientas:'Herramientas', comunidad:'Comunidad', soporte:'Soporte' };
+const SECTION = { curso:'cursos', leccion:'cursos' };
+const href = {
+  home:() => '#/inicio',
+  cursos:k => k ? `#/cursos/${k}` : '#/cursos',
+  curso:id => `#/curso/${id}`,
+  leccion:(id,j) => `#/leccion/${id}/${j + 1}`
+};
+const navHref = v => '#/' + NAV.find(n => n.v === v).h;
+
+function readRoute(){
+  const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const byHash = NAV.find(n => n.h === p[0]);
+  STATE.level = null;
+  if(p[0] === 'cursos'){ STATE.view = 'cursos'; STATE.level = LEVELS[p[1]] ? p[1] : null; }
+  else if(p[0] === 'curso' && COURSES[p[1]] && total(COURSES[p[1]])){ STATE.view = 'curso'; STATE.course = p[1]; }
+  else if(p[0] === 'leccion' && COURSES[p[1]] && total(COURSES[p[1]])){
+    STATE.view = 'leccion'; STATE.course = p[1];
+    STATE.lesson = Math.max(0, Math.min(total(COURSES[p[1]]) - 1, (parseInt(p[2], 10) || 1) - 1));
+  }
+  else STATE.view = byHash ? byHash.v : 'home';
+
+  /* Un curso de un nivel bloqueado lleva a ese nivel, donde se explica cómo desbloquearlo */
+  if((STATE.view === 'curso' || STATE.view === 'leccion') && !unlocked(COURSES[STATE.course].lv)){
+    STATE.level = COURSES[STATE.course].lv; STATE.view = 'cursos';
+  }
+}
+const goTo = h => { if(location.hash === h) { readRoute(); render(true); } else location.hash = h; };
 
 function sidebarHTML(){
+  const sec = SECTION[STATE.view] || STATE.view;
   return `<aside class="sidebar">
-    <div class="sb-head"><div class="logo"><span class="logo-mark"><i></i></span>
-      <span><b>CÍRCULO</b><s>DE IMPORTADORES</s></span></div></div>
-    <nav class="sb-nav">
-      ${NAV.map(it=>`<button class="sb-item ${STATE.view===it.v?'on':''}" data-nav="${it.v}">${ic(it.i,18)}<span>${it.n}</span></button>`).join('')}
+    <a class="brand" href="#/inicio" aria-label="Inicio">${logoHTML()}</a>
+    <nav class="nav" aria-label="Principal">
+      ${NAV.map(it => `<a class="nav-item ${sec === it.v ? 'on' : ''}" href="${navHref(it.v)}" ${sec === it.v ? 'aria-current="page"' : ''}>${ic(it.i,19)}<span>${it.n}</span></a>`).join('')}
     </nav>
-    <div class="sb-foot">
-      <div class="eyebrow">Vista de prototipo</div>
-      <div class="seg">
-        <button data-plan="go" class="${!isMax()?'on':''}">CDI GO</button>
-        <button data-plan="max" class="${isMax()?'on':''}">CDI MAX</button>
-      </div>
+    <div class="proto">
+      <div class="proto-lb">Vista de prototipo</div>
+      ${segHTML()}
     </div>
   </aside>`;
 }
+const logoHTML = () => `<span class="logo-mark"><i></i></span><span class="logo-tx"><b>CÍRCULO</b><s>DE IMPORTADORES</s></span>`;
+const segHTML = () => `<div class="seg" role="group" aria-label="Cambiar plan del prototipo">
+  <button data-plan="go" class="${!isMax() ? 'on' : ''}">GO</button>
+  <button data-plan="max" class="${isMax() ? 'on' : ''}">MAX</button></div>`;
+
 function topbarHTML(){
   return `<header class="topbar">
-    <button class="mobile-menu" data-drawer>${ic('panel',18)}</button>
-    <div class="who">
-      <div class="nm"><b>Carlos Mejía</b>
-        <span class="plan"><b>CDI ${isMax()?'MAX':'GO'}</b><i></i><span>${isMax()?'Ecosistema completo':'Importar + vender'}</span></span>
-      </div>
-      <span class="avatar">CM</span>
+    <a class="brand brand-m" href="#/inicio" aria-label="Inicio">${logoHTML()}</a>
+    <div class="tb-right">
+      <div class="proto-m">${segHTML()}</div>
+      <span class="plan-badge ${isMax() ? 'max' : ''}">CDI ${isMax() ? 'MAX' : 'GO'}</span>
+      <div class="who"><b>Carlos Mejía</b><span class="avatar">CM</span></div>
     </div>
   </header>`;
 }
-const demoTag = txt => `<div class="demo-tag">${ic('info',12)} ${txt}</div>`;
+function tabbarHTML(){
+  const sec = SECTION[STATE.view] || STATE.view;
+  return `<nav class="tabbar" aria-label="Principal">
+    ${NAV.map(it => `<a class="tab ${sec === it.v ? 'on' : ''}" href="${navHref(it.v)}" ${sec === it.v ? 'aria-current="page"' : ''}>${ic(it.i,21)}<span>${it.m}</span></a>`).join('')}
+  </nav>`;
+}
 
 /* --------------------------------------------------------------------------
-   INICIO
+   PIEZAS COMPARTIDAS
+   -------------------------------------------------------------------------- */
+const bar = (v, c) => `<div class="bar" role="progressbar" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100" ${c ? `style="--c:${c}"` : ''}><i style="width:${v}%"></i></div>`;
+const demoTag = txt => `<div class="demo-tag">${ic('info',13)} ${txt}</div>`;
+const levelName = k => `Dragón ${LEVELS[k].n}`;
+const levelLabel = k => `Nivel ${LEVELS[k].num} · ${LEVELS[k].verb}`;
+const chip = st => `<span class="chip chip-${st}">${st === 'done' ? ic('check',12) : ''}${STATE_LABEL[st]}</span>`;
+
+/* Portada de curso: premium usa su propia portada; contenido usa el color del nivel */
+function coverHTML(s, size){
+  if(s.k === 'p'){
+    return `<span class="cover cover-p ${size || ''}" style="background:${s.cover}">
+      <span class="cv-badge">${ic('spark',11)} MAX</span>
+      <span class="cv-t">${(s.coverT || s.t).replace('\n','<br>')}</span>
+      <span class="cv-s">${s.coverS || s.by || ''}</span></span>`;
+  }
+  return `<span class="cover ${size || ''}" style="--c:${LEVELS[s.lv].color}">
+    <span class="cv-ic">${ic(s.i,20)}</span>
+    <span class="cv-n">${String(s.ix + 1).padStart(2,'0')}</span></span>`;
+}
+/* Ruta de ubicación; en el celular se reduce a un solo enlace para volver un nivel */
+const crumbs = items => `<nav class="crumbs" aria-label="Ubicación">${items.map((x,i) =>
+  i < items.length - 1
+    ? `<a href="${x[1]}" class="${i === items.length - 2 ? 'up' : ''}"><span class="back-ic">${ic('left',15)}</span>${x[0]}</a>${ic('right',13)}`
+    : `<span aria-current="page">${x[0]}</span>`).join('')}</nav>`;
+
+/* --------------------------------------------------------------------------
+   INICIO — en 5 segundos: dónde estoy, cuánto llevo, qué sigue
    -------------------------------------------------------------------------- */
 function viewHome(){
-  const k = currentLevel(), L = LEVELS[k], v = pg(k), i = stepIndex(k), s = L.steps[i];
-  const up = visibleSessions().filter(x=>!x.past);
-  const ses = up.find(x=>x.lv === k) || up[0], SL = LEVELS[ses.lv];
+  const c = currentCourse(), L = LEVELS[c.lv], j = nextLesson(c), T = total(c);
+  const all = overallPct(), fresh = all === 0, finished = all >= 100;
+  const up = visibleSessions().filter(x => !x.past);
+  const ses = up.find(x => x.lv === c.lv) || up[0];
 
-  const where = s.k === 'p'
-    ? `<b>Módulo ${Math.max(1,Math.round(s.mods*(s.prog/100)))} de ${s.mods}</b><span class="sep"></span><span class="badge badge-max">Exclusivo MAX</span>`
-    : (s.k === 't'
-        ? `<b>Herramienta activa</b><span class="sep"></span><span class="badge badge-max">Equipo IA</span>`
-        : `<b>Lección ${Math.max(1,Math.round((s.l||0)*0.55))} de ${s.l}</b>`);
+  const hello = `<header class="hello">
+    <h1>Hola, Carlos</h1>
+    <p>${fresh ? 'Bienvenido al Círculo. Tu primera lección te está esperando.'
+      : `Vas en el <b>Nivel ${L.num} · ${levelName(c.lv)}</b> y llevas el <b>${all}%</b> de tu ruta.`}</p>
+  </header>`;
 
-  const accel = isMax() ? `
-    <section class="eco">
-      <div class="eco-head">
-        <div>
-          <div class="eyebrow">Desbloqueado en tu plan</div>
-          <h2>Ecosistema MAX</h2>
-          <p>Todo lo que desbloqueas para construir, automatizar y escalar.</p>
-        </div>
-        <span class="seal">${ic('spark',12)} 4 activos desbloqueados</span>
-      </div>
-      <div class="eco-grid">
-        <div class="eco-cell">
-          <span class="ico">${ic('layers',18)}</span>
-          <h3>Fluxi completo</h3>
-          <div class="sub">Infraestructura e-commerce</div>
-          <p>Páginas, embudos, pedidos y automatización de tu operación de ventas.</p>
-          <div class="foot"><button class="go" data-nav="herramientas">Abrir Fluxi ${ic('right',14)}</button></div>
-        </div>
-        <div class="eco-cell">
-          <span class="ico">${ic('mega',18)}</span>
-          <h3>Julián Otálora</h3>
-          <div class="sub">Marca &amp; Contenido</div>
-          <p>Formación especializada para posicionar, comunicar y vender mejor tu marca.</p>
-          <div class="foot"><button class="go" data-goto="dorado">Ver formación ${ic('right',14)}</button></div>
-        </div>
-        <div class="eco-cell">
-          <span class="ico">${ic('bot',18)}</span>
-          <h3>Equipo IA CDI</h3>
-          <div class="sub">Oferta · Marca · Ventas</div>
-          <div class="eco-agents">
-            ${AGENTS.map(a=>`<div class="eco-agent"><span class="chip-ia">${ic(a.i,15)}</span>
-              <div><b>${a.n}</b><span>${a.d}</span></div></div>`).join('')}
-          </div>
-          <div class="foot"><button class="go" data-agents>Abrir Equipo IA ${ic('right',14)}</button></div>
-        </div>
-        <div class="eco-cell">
-          <span class="ico">${ic('route',18)}</span>
-          <h3>Verde + Dorado</h3>
-          <div class="sub">Escala + construye empresa</div>
-          <p>IA, automatización, marca y estructura para crecer sin romper la operación.</p>
-          <div class="foot"><button class="go" data-nav="ruta">Ver ruta avanzada ${ic('right',14)}</button></div>
-        </div>
-      </div>
-    </section>` : '';
+  const resume = `<section class="resume" aria-label="Continuar aprendiendo">
+    <a class="resume-media" href="${href.leccion(c.id, j)}" aria-label="Reproducir ${Unit(c).toLowerCase()} ${j + 1}">
+      ${coverHTML(c, 'lg')}<span class="play-btn">${ic('play',24)}</span>
+    </a>
+    <div class="resume-body">
+      <div class="kicker">${finished ? 'Completaste tu ruta' : (fresh ? 'Empieza aquí' : 'Continúa donde quedaste')}</div>
+      <h2>${c.t}</h2>
+      <div class="meta">${Unit(c)} ${j + 1} de ${T} <span class="dot-sep"></span> ${levelName(c.lv)}</div>
+      ${fresh ? '' : `<div class="progress">${bar(coursePct(c))}<span>${coursePct(c)}% del curso</span></div>`}
+      <a class="btn btn-primary btn-lg" href="${href.leccion(c.id, j)}">${ic('play',18)} ${finished ? 'Repasar' : (fresh ? 'Empezar' : 'Continuar')} ${Unit(c).toLowerCase()} ${j + 1}</a>
+    </div>
+  </section>`;
 
-  return `<div class="view">
-    <section class="resume" style="--c:${L.color}">
-      <div class="eyebrow">Continúa donde quedaste</div>
-      <div class="lvl" style="margin-top:14px"><i></i><span>Dragón ${L.n}</span></div>
-      <h2>${s.t || s.n}</h2>
-      <div class="where">${where}<span class="sep"></span><span>Paso ${i+1} de ${L.steps.length} del nivel</span></div>
-      <div class="prog"><div class="bar"><i style="width:${v}%"></i></div><b class="num">${v}%</b></div>
-      <div class="cta">
-        <button class="btn btn-primary" data-toast="Continuar — demostración">${ic('play',19)} Continuar</button>
-        <button class="btn btn-quiet" data-nav="ruta">Ver mi ruta ${ic('right',14)}</button>
-      </div>
-    </section>
+  const route = `<section class="block">
+    <div class="block-head"><h3>Tu ruta de aprendizaje</h3><a class="link" href="${href.cursos()}">Ver todos los cursos ${ic('right',14)}</a></div>
+    ${routeHTML()}
+  </section>`;
 
-    ${accel}
+  const max = isMax() ? `<section class="block">
+    <div class="block-head"><h3>Incluido en tu plan MAX</h3></div>
+    <div class="list-card">
+      <a class="li" href="${href.curso('verde-2')}"><span class="li-ic gold">${ic('layers',18)}</span>
+        <span class="li-tx"><b>Fluxi completo</b><span>Infraestructura e-commerce · ${coursePct(COURSES['verde-2'])}%</span></span>${ic('right',16)}</a>
+      <a class="li" href="${href.curso('dorado-4')}"><span class="li-ic gold">${ic('mega',18)}</span>
+        <span class="li-tx"><b>Marca &amp; Contenido</b><span>Formación con Julián Otálora</span></span>${ic('right',16)}</a>
+      <button class="li" data-agents><span class="li-ic gold">${ic('bot',18)}</span>
+        <span class="li-tx"><b>Equipo IA CDI</b><span>Agentes de Oferta, Marca y Ventas</span></span>${ic('right',16)}</button>
+    </div>
+  </section>` : '';
 
-    <section class="sec">
-      <div class="mission">
-        <div class="tx">
-          <div class="eyebrow">Siguiente misión</div>
-          <h4>${L.mision}</h4>
-          <p>${L.misionNota}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-title row">Próxima sesión
-        <button class="more" data-nav="sesiones">Ver calendario ${ic('right',12)}</button></div>
-      <div class="sess">
-        <div class="date"><b>${ses.d}</b><span>sep</span></div>
-        <div class="tx">
-          <div class="top">
-            <span class="tag" style="color:${SL.color};border-color:${SL.color}44">Dragón ${SL.n}</span>
-            <span class="tag tag-live"><i></i>En vivo</span>
-          </div>
+  const live = ses ? `<div class="col">
+      <div class="block-head"><h3>Próxima clase en vivo</h3><a class="link" href="${navHref('sesiones')}">Ver calendario ${ic('right',14)}</a></div>
+      <div class="card live">
+        <div class="date-box"><b>${ses.d}</b><span>sep</span></div>
+        <div class="live-tx">
+          <span class="lv-tag" style="--c:${LEVELS[ses.lv].color}"><i></i>${levelName(ses.lv)}</span>
           <h4>${ses.t}</h4>
           <div class="meta">${ses.h} · ${ses.coach}</div>
         </div>
-        <button class="btn btn-ghost" data-toast="Sesión agendada">Agendar</button>
+        <button class="btn btn-secondary" data-toast="Clase agendada — demostración">Agendar</button>
       </div>
-    </section>
+    </div>` : '';
 
-    <section class="sec">
-      <div class="sec-title">Acceso rápido</div>
-      <div class="quick">
-        <button class="qitem" data-nav="herramientas">${ic('tools',20)}<b>Herramientas</b><span>ImportTools, Fluxi y recursos para ejecutar.</span></button>
-        <button class="qitem" data-nav="comunidad">${ic('users',20)}<b>Comunidad</b><span>Lo que está pasando dentro del Círculo.</span></button>
-        <button class="qitem" data-nav="soporte">${ic('help',20)}<b>Soporte</b><span>Ayuda del programa y de la plataforma.</span></button>
+  const quick = `<div class="col">
+      <div class="block-head"><h3>Herramientas a la mano</h3><a class="link" href="${navHref('recursos')}">Ver recursos ${ic('right',14)}</a></div>
+      <div class="list-card">
+        <button class="li" data-toast="ImportTools — demostración"><span class="li-ic">${ic('zap',18)}</span>
+          <span class="li-tx"><b>ImportTools</b><span>Valida, calcula y sigue tu importación</span></span>${ic('arrowur',16)}</button>
+        <button class="li" data-toast="Calculadoras de importación — recurso de demostración"><span class="li-ic">${ic('calc',18)}</span>
+          <span class="li-tx"><b>Calculadoras de importación</b><span>Costo real antes de pagar</span></span>${ic('arrowur',16)}</button>
+        <button class="li" data-toast="Termómetro del Importador — recurso de demostración"><span class="li-ic">${ic('target',18)}</span>
+          <span class="li-tx"><b>Termómetro del Importador</b><span>Puntúa tu idea de producto</span></span>${ic('arrowur',16)}</button>
       </div>
-    </section>
-  </div>`;
+    </div>`;
+
+  return `<div class="view">${hello}${resume}${route}${max}<section class="block two">${live}${quick}</section></div>`;
+}
+
+/* Los 4 niveles en orden: se usa en Inicio y en Mis cursos */
+function routeHTML(selected){
+  return `<ol class="route">${ORDER.map(k => {
+    const L = LEVELS[k], st = levelState(k), p = levelPct(k);
+    const mark = st === 'done' ? ic('check',14) : (st === 'locked' ? ic('lock',13) : L.num);
+    const status = st === 'now' ? (p ? `En curso · ${p}%` : 'Empieza aquí') : STATE_LABEL[st];
+    return `<li><a class="rstep is-${st} ${selected === k ? 'sel' : ''}" style="--c:${L.color}" href="${href.cursos(k)}" ${selected === k ? 'aria-current="true"' : ''}>
+      <span class="rs-mark">${mark}</span>
+      <span class="rs-tx"><b>${levelName(k)}</b><span class="rs-verb">${L.verb}</span>
+        <span class="rs-st">${status}</span></span>
+    </a></li>`;
+  }).join('')}</ol>`;
 }
 
 /* --------------------------------------------------------------------------
-   MI RUTA — tres tipos de activo
+   MIS CURSOS — la ruta completa: niveles en orden y sus cursos
    -------------------------------------------------------------------------- */
-function stepHTML(lk, s, i, st){
-  if(s.k === 'p'){
-    return `<div class="premium">
-      <span class="cover" style="background:${s.cover}">
-        <span class="t">${(s.coverT||s.t).replace('\n','<br>')}</span>
-        <span class="s">${s.coverS || s.by || ''}</span>
-      </span>
-      <div class="tx">
-        <span class="badge">${ic('spark',11)} Formación incluida en MAX</span>
-        <h4>${s.t}</h4>
-        ${s.by ? `<div class="by">${s.by}</div>` : ''}
-        <p>${s.desc}</p>
-        <div class="pr"><div class="bar" style="--c:var(--gold)"><i style="width:${s.prog}%"></i></div>
-          <span>${s.prog}% · ${s.mods} módulos</span></div>
-      </div>
-      <div class="side">
-        <button class="btn btn-gold" data-toast="${s.t} — demostración">${s.prog > 0 ? 'Continuar' : 'Empezar'}</button>
-        <span class="kind">Paso ${i+1}</span>
-      </div>
-    </div>`;
-  }
-  if(s.k === 't'){
-    return `<div class="step is-tool ${st}">
-      <span class="ix"><span class="chip-ia">${ic('bot',16)}</span></span>
-      <span class="no">Paso ${i+1}</span>
-      <span class="nm">${s.t}<span style="display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:2px">${s.desc}</span></span>
-      <span class="kind">Herramienta</span>
-      <button class="act" data-toast="${s.n} — asistente de demostración">${s.act} ${ic('right',13)}</button>
-    </div>`;
-  }
-  return `<div class="step ${st}">
-    <span class="ix">${ic(st==='done'?'checkc':(st==='now'?'playc':'circle'),19)}</span>
-    <span class="no">Paso ${i+1}</span>
-    <span class="nm">${s.n}</span>
-    <span class="kind c">Contenido</span>
-    <span class="lessons">${s.l} lecciones</span>
-  </div>`;
-}
+function viewCursos(){
+  const k = STATE.level || currentLevel(), L = LEVELS[k], st = levelState(k), locked = st === 'locked';
+  const [d, t] = levelSum(k);
+  /* El nivel en curso siempre ofrece seguir desde aquí */
+  const c = currentCourse(), j = nextLesson(c);
+  const cta = !locked && c.lv === k && st !== 'done'
+    ? `<a class="btn btn-primary" href="${href.leccion(c.id, j)}">${ic('play',17)} Continuar: ${c.n} · ${Unit(c).toLowerCase()} ${j + 1}</a>` : '';
 
-function viewRuta(){
-  const cur = currentLevel(), L = LEVELS[cur], v = pg(cur), ci = stepIndex(cur);
-
-  const map = `<div class="map">${ORDER.map((k,i)=>{
-    const l = LEVELS[k], st = levelState(k);
-    const link = i ? `<span class="maplink ${st==='locked'?'off':''}"></span>` : '';
-    return `${link}<button class="mapnode ${st==='locked'||st==='next'?'off':''} ${st==='now'?'now':''}"
-      style="--c:${l.color}" data-goto="${k}">
-      <span class="dot"></span>
-      <span class="lb"><b>${l.n}</b><span>${ROW_LABEL[st]}</span></span></button>`;
-  }).join('')}</div>`;
-
-  const steps = L.steps.map((s,i)=> stepHTML(cur, s, i, stepState(cur,i))).join('');
-
-  const others = ORDER.filter(k=>k!==cur).map(k=>{
-    const l = LEVELS[k], st = levelState(k);
-    const extra = l.steps.filter(s=>s.k!=='c').length;
-    return `<button class="row ${st==='locked'||st==='next'?'off':''}" style="--c:${l.color}" data-goto="${k}">
-      <span class="dot"></span><span class="nm">${l.n}</span>
-      <span class="ob">${l.short}${extra ? ` · <b style="color:var(--gold);font-weight:600">${extra} activos premium</b>` : ''}</span>
-      <span class="st">${ROW_LABEL[st]}</span></button>`;
-  }).join('');
-
-  const evo = !isMax() ? `
-    <section class="evo">
-      <div class="eyebrow">Tu siguiente evolución</div>
-      <h3>Escalar + construir empresa</h3>
-      <p>Cuando completes Blanco y Rojo, el camino continúa hacia Verde y Dorado.</p>
-      <div class="items">
-        <span>${ic('check',14)}Dragón Verde</span>
-        <span>${ic('check',14)}Dragón Dorado</span>
-        <span>${ic('check',14)}Fluxi completo</span>
-        <span>${ic('check',14)}Julián Otálora</span>
-        <span>${ic('check',14)}Equipo IA</span>
-      </div>
-      <button class="btn btn-gold" data-modal>Conocer MAX</button>
-    </section>` : '';
-
-  const cta = L.steps[ci].k === 'p' ? `Continuar con ${L.steps[ci].n}`
-           : (L.steps[ci].k === 't' ? `Abrir ${L.steps[ci].n}` : `Continuar con ${L.steps[ci].n}`);
-
-  return `<div class="view view-wide">
-    <div class="page-head">
-      <h1>Tu camino</h1>
-      <p>Cuatro niveles, una secuencia. Los cursos, las herramientas y las formaciones viven dentro del nivel al que pertenecen.</p>
+  const head = `<section class="level-head" style="--c:${L.color}">
+    <div class="lh-main">
+      <div class="kicker">${levelLabel(k)}</div>
+      <h2>${levelName(k)}</h2>
+      <p>${L.obj}</p>
+      ${L.etapa ? `<p class="stage"><b>${L.etapa}.</b> ${L.etapaSub}</p>` : ''}
     </div>
-    <section class="sec" style="border-top:none;padding-top:26px">${map}</section>
+    ${locked ? `<div class="lh-side locked">
+        <span class="lock-ic">${ic('lock',18)}</span>
+        <b>Este nivel está incluido en CDI MAX</b>
+        <span>Cuando completes Blanco y Rojo, el camino continúa aquí.</span>
+        <button class="btn btn-gold" data-modal>Conocer CDI MAX</button>
+      </div>`
+      : `<div class="lh-side">
+        <div class="lh-pct"><b>${pct(d,t)}%</b><span>${d} de ${t} lecciones</span></div>
+        ${bar(pct(d,t), L.color)}
+        ${cta}
+      </div>`}
+    ${locked ? '' : `<div class="mission"><span>Misión del nivel</span><b>${L.mision}</b><small>${L.misionNota}</small></div>`}
+  </section>`;
 
-    <section class="level" style="--c:${L.color}">
-      <div class="top">
-        <div><h2>Dragón ${L.n}</h2><div class="verb">${L.verb}</div></div>
-        <div class="pct"><b class="num">${v}%</b><div class="bar"><i style="width:${v}%"></i></div></div>
-      </div>
-      <p class="obj">${L.obj}</p>
-      ${L.etapa ? `<div class="stage-note"><h5>${L.etapa}</h5><p>${L.etapaSub}</p></div>` : ''}
-      ${mixHTML(cur)}
-      <div class="steps" style="margin-top:22px">${steps}</div>
-      <div class="cta"><button class="btn btn-primary" data-toast="Continuar — demostración">${ic('play',19)} ${cta}</button></div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-title">Los demás niveles</div>
-      <div class="rows">${others}</div>
-    </section>
-    ${evo}
-  </div>`;
-}
-
-/* --------------------------------------------------------------------------
-   HERRAMIENTAS
-   -------------------------------------------------------------------------- */
-const RESOURCES = [
-  { g:'Validar', items:['Termómetro del Importador','Lista de proveedores','Catálogo y tendencias'] },
-  { g:'Calcular', items:['Calculadoras de importación','Calculadora aérea y marítima','Flujo de caja'] },
-  { g:'Ejecutar', items:['GPS del Importador','Guía de primeros pasos','Plantillas de proveedores','Glosario'] }
-];
-function viewHerramientas(){
-  const max = isMax();
   return `<div class="view">
     <div class="page-head">
-      <h1>Herramientas</h1>
-      <p>Todo lo que necesitas para ejecutar.</p>
+      <h1>Mis cursos</h1>
+      <p>Tu ruta tiene 4 niveles. Avanza en orden: cada nivel te prepara para el siguiente.</p>
     </div>
+    ${routeHTML(k)}
+    ${head}
+    <div class="course-grid ${locked ? 'is-locked' : ''}">${L.steps.map(s => courseCard(s, locked)).join('')}</div>
+  </div>`;
+}
 
-    <section class="tool" style="border-top:none;padding-top:30px">
-      <span class="mark">${ic('zap',26)}</span>
-      <div class="tx">
-        <div class="kind">Importación</div>
-        <h3>ImportTools</h3>
-        <p>Tecnología para validar, calcular y acompañar tu importación.</p>
-        <div class="feat"><span>Validación</span><span>Costos</span><span>Trazabilidad</span><span>Información de la operación</span></div>
+function courseCard(s, locked){
+  const n = s.ix + 1;
+  if(s.k === 't'){
+    return `<div class="ccard ccard-tool">
+      <span class="tool-ic">${ic('bot',22)}</span>
+      <div class="cc-body">
+        <div class="cc-kick">Paso ${n} · Herramienta IA</div>
+        <h4>${s.t}</h4>
+        <p>${s.desc}</p>
+        ${locked ? '' : `<button class="link gold" data-toast="${s.n} — asistente de demostración">${s.act} ${ic('right',14)}</button>`}
       </div>
-      <div class="side">
-        <button class="btn btn-primary btn-md" data-toast="ImportTools — demostración">Abrir ImportTools</button>
-        <span class="note">Incluido en tu plan · ${max?'9':'6'} meses</span>
+    </div>`;
+  }
+  const st = courseState(s), T = total(s), p = coursePct(s);
+  const tag = locked ? `<span class="chip chip-locked">${ic('lock',11)} MAX</span>` : chip(st);
+  const attrs = locked ? 'data-modal' : `data-href="${href.curso(s.id)}"`;
+  return `<button class="ccard ${'is-' + st}" ${attrs}>
+    ${coverHTML(s)}
+    <div class="cc-body">
+      <div class="cc-kick">Paso ${n}${s.k === 'p' ? ' · <span class="gold">Formación premium</span>' : ''}</div>
+      <h4>${s.t}</h4>
+      ${s.by ? `<div class="by">${s.by}</div>` : ''}
+      <p>${s.d || s.desc}</p>
+      <div class="cc-foot">
+        <span class="cc-meta">${T} ${units(s,T)}</span>${tag}
+      </div>
+      ${!locked && st !== 'todo' ? `<div class="cc-bar">${bar(p, st === 'done' ? 'var(--green)' : '')}</div>` : ''}
+    </div>
+  </button>`;
+}
+
+/* --------------------------------------------------------------------------
+   CURSO — portada, avance y lista de lecciones
+   -------------------------------------------------------------------------- */
+function viewCurso(){
+  const s = COURSES[STATE.course], L = LEVELS[s.lv], T = total(s), d = done(s), j = nextLesson(s), st = courseState(s);
+  const cta = st === 'done' ? `Repasar desde el inicio` : (d === 0 ? `Empezar ${Unit(s).toLowerCase()} 1` : `Continuar ${Unit(s).toLowerCase()} ${j + 1}`);
+  const target = st === 'done' ? 0 : j;
+
+  return `<div class="view">
+    ${crumbs([['Mis cursos', href.cursos()], [levelName(s.lv), href.cursos(s.lv)], [s.t]])}
+    <section class="course-head">
+      ${coverHTML(s, 'lg')}
+      <div class="ch-body">
+        <div class="kicker">${levelLabel(s.lv)} · Paso ${s.ix + 1}</div>
+        <h1>${s.t}</h1>
+        ${s.by ? `<div class="by">${s.by}</div>` : ''}
+        <p>${s.d || s.desc}</p>
+        <div class="progress">${bar(pct(d,T), st === 'done' ? 'var(--green)' : '')}<span>${d} de ${T} ${units(s,T)} completad${s.k === 'p' ? 'os' : 'as'}</span></div>
+        <a class="btn btn-primary btn-lg" href="${href.leccion(s.id, target)}">${ic('play',18)} ${cta}</a>
       </div>
     </section>
 
-    <section class="tool ${max?'is-max':''}">
-      <span class="mark ${max?'gold':'blue'}">${ic('layers',26)}</span>
-      <div class="tx">
-        <div class="kindrow">
-          <span class="kind" style="margin:0">Ventas</span>
-          <span class="badge ${max?'badge-max':'badge-go'}">${max?'Exclusivo MAX':'Beneficio CDI'}</span>
+    <section class="block">
+      <div class="block-head"><h3>Contenido del curso</h3><span class="muted">${T} ${units(s,T)}</span></div>
+      <ol class="lessons card">${lessonsHTML(s, -1)}</ol>
+    </section>
+    ${materialsHTML(s)}
+  </div>`;
+}
+
+function lessonsHTML(s, current){
+  return Array.from({ length: total(s) }, (_, j) => {
+    const st = lessonState(s, j), on = j === current;
+    const icon = st === 'done' ? 'checkc' : (st === 'now' ? 'playc' : 'circle');
+    const note = on ? 'Viendo ahora' : (st === 'done' ? 'Completada' : (st === 'now' ? 'Siguiente' : ''));
+    return `<li><a class="lesson is-${st} ${on ? 'on' : ''}" href="${href.leccion(s.id, j)}" ${on ? 'aria-current="true"' : ''}>
+      <span class="ls-ic">${ic(icon,20)}</span>
+      <span class="ls-nm">${Unit(s)} ${j + 1}</span>
+      <span class="ls-st">${note}</span>
+    </a></li>`;
+  }).join('');
+}
+
+function materialsHTML(s){
+  if(!s.res || !s.res.length) return '';
+  return `<section class="block">
+    <div class="block-head"><h3>Material complementario</h3></div>
+    <div class="list-card">
+      ${s.res.map(r => `<button class="li" data-toast="${r} — recurso de demostración"><span class="li-ic">${ic(resIcon(r),18)}</span>
+        <span class="li-tx"><b>${r}</b><span>Recurso del curso</span></span>${ic('arrowur',16)}</button>`).join('')}
+    </div>
+  </section>`;
+}
+
+/* --------------------------------------------------------------------------
+   LECCIÓN — el video manda; debajo, la siguiente acción; al lado, el temario
+   -------------------------------------------------------------------------- */
+function viewLeccion(){
+  const s = COURSES[STATE.course], j = STATE.lesson, T = total(s), U = Unit(s);
+  const isDone = doneSet(s).has(j), nx = after(s, j);
+  const prev = j > 0 ? href.leccion(s.id, j - 1) : null;
+  const nextLabel = !nx ? 'Volver a Mis cursos' : (nx.s === s ? `Siguiente ${U.toLowerCase()}` : `Siguiente curso: ${nx.s.n}`);
+  const nextHref = nx ? href.leccion(nx.s.id, nx.j) : href.cursos();
+
+  const actions = isDone
+    ? `<button class="btn btn-done" data-complete="${j}" aria-pressed="true" title="Toca para desmarcar">${ic('check',17)} Completada</button>
+       <a class="btn btn-primary" href="${nextHref}">${nextLabel} ${ic('right',17)}</a>`
+    : `<button class="btn btn-primary" data-complete="${j}" aria-pressed="false">${ic('check',17)} Marcar como completada</button>
+       <a class="btn btn-secondary" href="${nextHref}">${nextLabel} ${ic('right',17)}</a>`;
+
+  return `<div class="view view-lesson">
+    ${crumbs([['Mis cursos', href.cursos()], [levelName(s.lv), href.cursos(s.lv)], [s.t, href.curso(s.id)], [`${U} ${j + 1}`]])}
+    <div class="lesson-layout">
+      <div class="lesson-main">
+        <div class="player" style="${s.k === 'p' ? `background:${s.cover}` : `--c:${LEVELS[s.lv].color}`}">
+          <span class="player-tag">${ic('info',12)} Video de demostración</span>
+          <button class="play-big" data-toast="Aquí se reproduce el video de la ${U.toLowerCase()}" aria-label="Reproducir video">${ic('play',30)}</button>
         </div>
-        <h3>${max?'Fluxi completo':'Fluxi'}</h3>
-        ${max
-          ? `<p>Infraestructura para poner el producto a vender, con la formación práctica completa dentro de CDI.</p>
-             <div class="feat"><span>Curso completo</span><span>Formación práctica</span><span>Infraestructura e-commerce</span><span>Páginas y embudos</span><span>Automatización comercial</span></div>
-             <div class="pr"><div class="bar" style="--c:var(--gold)"><i style="width:42%"></i></div><span>42% · 9 módulos</span></div>`
-          : `<p>Infraestructura para poner el producto a vender.</p>
-             <div class="feat"><span>Beneficio CDI</span><span>Introducción incluida</span><span>Condición especial para miembros</span></div>`}
-      </div>
-      <div class="side">
-        ${max
-          ? `<button class="btn btn-gold" data-toast="Fluxi — demostración">Continuar Fluxi</button>
-             <span class="note">Curso completo incluido en CDI MAX</span>`
-          : `<button class="btn btn-ghost" data-toast="Beneficio Fluxi — demostración">Ver beneficio Fluxi</button>
-             <span class="note">Accede al beneficio especial CDI y conoce cómo Fluxi se integra a tu etapa de ventas.</span>`}
-      </div>
-    </section>
 
-    <section class="tool">
-      <span class="mark">${ic('box',26)}</span>
-      <div class="tx">
-        <div class="kind">Apoyo operativo</div>
-        <h3>Recursos</h3>
-        <p>Guías, calculadoras y plantillas para resolver cada paso del proceso.</p>
-        ${STATE.resOpen ? `<div class="res-groups">${RESOURCES.map(r=>`
-          <div class="res-col"><h5>${r.g}</h5><ul>
-            ${r.items.map(x=>`<li><button data-toast="${x} — recurso de demostración">${ic('arrowur',14)}${x}</button></li>`).join('')}
-          </ul></div>`).join('')}</div>` : ''}
+        <div class="lesson-head">
+          <div class="kicker">${U} ${j + 1} de ${T} · ${levelName(s.lv)}</div>
+          <h1>${s.t}</h1>
+        </div>
+        <div class="lesson-actions">
+          ${actions}
+          ${prev ? `<a class="link prev" href="${prev}">${ic('left',14)} ${U} anterior</a>` : ''}
+        </div>
+
+        <section class="lesson-about">
+          <h3>Sobre este curso</h3>
+          <p>${s.d || s.desc}</p>
+        </section>
+        ${materialsHTML(s)}
       </div>
-      <div class="side">
-        <button class="btn btn-ghost" data-res>${STATE.resOpen?'Ocultar recursos':'Ver recursos'}</button>
-        <span class="note">10 recursos · incluidos en GO y en MAX</span>
-      </div>
-    </section>
+
+      <aside class="lesson-side card">
+        <div class="side-head">
+          <b>Contenido del curso</b>
+          <div class="progress sm">${bar(coursePct(s), coursePct(s) >= 100 ? 'var(--green)' : '')}<span>${done(s)}/${T}</span></div>
+        </div>
+        <ol class="lessons">${lessonsHTML(s, j)}</ol>
+      </aside>
+    </div>
   </div>`;
 }
 
 /* --------------------------------------------------------------------------
-   SESIONES — calendario + próximas
+   CLASES EN VIVO — próximas primero, calendario al lado
    -------------------------------------------------------------------------- */
 function viewSesiones(){
   const list = visibleSessions();
-  const levels = isMax() ? ORDER : ['blanco','rojo'];
-  const filters = `<div class="filters">
-    <button class="filter ${STATE.filter==='todas'?'on':''}" data-filter="todas" ${STATE.filter==='todas'?'style="color:var(--text)"':''}>Todas</button>
-    ${levels.map(k=>`<button class="filter ${STATE.filter===k?'on':''}" data-filter="${k}" style="color:${STATE.filter===k?LEVELS[k].color:''}">
-      <i style="color:${LEVELS[k].color}"></i>${LEVELS[k].n}</button>`).join('')}
+  const levels = available();
+  const filters = `<div class="filters" role="group" aria-label="Filtrar por nivel">
+    <button class="filter ${STATE.filter === 'todas' ? 'on' : ''}" data-filter="todas">Todas</button>
+    ${levels.map(k => `<button class="filter ${STATE.filter === k ? 'on' : ''}" data-filter="${k}" style="--c:${LEVELS[k].color}"><i></i>${LEVELS[k].n}</button>`).join('')}
   </div>`;
 
-  const cal = `<div class="calendar">
+  const cal = `<div class="calendar card">
     <div class="cal-head"><h3>Septiembre 2026</h3>
-      <div class="nav"><button data-toast="Mes anterior — demostración">${ic('left',15)}</button>
-        <button data-toast="Mes siguiente — demostración">${ic('right',15)}</button></div></div>
+      <div class="cal-nav"><button data-toast="Mes anterior — demostración" aria-label="Mes anterior">${ic('left',15)}</button>
+        <button data-toast="Mes siguiente — demostración" aria-label="Mes siguiente">${ic('right',15)}</button></div></div>
     <div class="cal-grid">
-      ${['L','M','X','J','V','S','D'].map(d=>`<div class="cal-dow">${d}</div>`).join('')}
-      ${MONTH_GRID.flat().map(d=>{
+      ${['L','M','X','J','V','S','D'].map(d => `<div class="cal-dow">${d}</div>`).join('')}
+      ${MONTH_GRID.flat().map(d => {
         if(!d) return `<div class="cal-day empty"></div>`;
-        const on = list.filter(s=>s.d===d);
-        return `<button class="cal-day ${on.length?'has':''} ${d===TODAY?'today':''} ${STATE.day===d?'sel':''} ${d<TODAY?'past':''}" data-day="${d}">
+        const on = list.filter(s => s.d === d);
+        return `<button class="cal-day ${on.length ? 'has' : ''} ${d === TODAY ? 'today' : ''} ${STATE.day === d ? 'sel' : ''} ${d < TODAY ? 'past' : ''}" data-day="${d}" aria-label="${d} de septiembre${on.length ? `, ${on.length} clase` : ''}">
           <span>${d}</span>
-          <span class="cal-dots">${on.map(s=>`<i style="--c:${LEVELS[s.lv].color}"></i>`).join('')}</span>
+          <span class="cal-dots">${on.map(s => `<i style="--c:${LEVELS[s.lv].color}"></i>`).join('')}</span>
         </button>`;
       }).join('')}
     </div>
+    <div class="day-panel">
+      <div class="day-title">${STATE.day} de septiembre</div>
+      ${(() => { const dl = list.filter(s => s.d === STATE.day);
+        return dl.length ? dl.map(s => sessRow(s, true)).join('') : '<p class="empty-day">No hay clases este día.</p>'; })()}
+    </div>
   </div>`;
 
-  const dayList = list.filter(s=>s.d===STATE.day);
-  const day = `<div class="day-panel">
-    <div class="eyebrow">${STATE.day} de septiembre</div>
-    ${dayList.length ? dayList.map(s=>sessRow(s,true)).join('') : '<p class="empty-day">No hay sesiones programadas este día.</p>'}
-  </div>`;
-
-  const next = list.filter(s=>!s.past);
-  return `<div class="view view-wide">
+  const next = list.filter(s => !s.past);
+  return `<div class="view">
     <div class="page-head">
-      <h1>Sesiones</h1>
-      <p>Cuándo tienes acompañamiento en vivo. Cada sesión pertenece a un nivel del Camino del Dragón.</p>
+      <h1>Clases en vivo</h1>
+      <p>Sesiones de acompañamiento con los coaches. Cada clase pertenece a un nivel de tu ruta.</p>
       ${demoTag('Calendario de demostración · no es la programación real de CDI')}
     </div>
-    <section class="sec" style="border-top:none;padding-top:28px">
-      ${filters}
-      <div class="cal-layout">${cal}${day}</div>
-    </section>
-    <section class="sec">
-      <div class="sec-title">Próximas sesiones</div>
-      ${next.map((s,i)=>sessRow(s,false,i===0)).join('')}
-    </section>
+    ${filters}
+    <div class="live-layout">
+      <section>
+        <div class="block-head"><h3>Próximas clases</h3><span class="muted">${next.length}</span></div>
+        <div class="card sess-list">${next.length ? next.map((s,i) => sessRow(s, false, i === 0)).join('') : '<p class="empty-day">No hay clases próximas para este nivel.</p>'}</div>
+      </section>
+      <section>
+        <div class="block-head"><h3>Calendario</h3></div>
+        ${cal}
+      </section>
+    </div>
   </div>`;
 }
 function sessRow(s, compact, primary){
   const L = LEVELS[s.lv];
-  return `<div class="sess-row ${s.past?'locked':''}">
-    <div class="when"><b>${s.d}</b><span>sep</span></div>
+  return `<div class="sess-row ${s.past ? 'past' : ''} ${compact ? 'compact' : ''}">
+    ${compact ? '' : `<div class="date-box"><b>${s.d}</b><span>sep</span></div>`}
     <div class="tx">
-      <span class="tag" style="color:${L.color};border-color:${L.color}44">Dragón ${L.n}</span>
+      <span class="lv-tag" style="--c:${L.color}"><i></i>${levelName(s.lv)}</span>
       <h4>${s.t}</h4>
-      <div class="meta">${s.coach} · ${s.h}</div>
+      <div class="meta">${s.h} · ${s.coach}</div>
     </div>
     ${s.past
-      ? `<span class="act kind" style="color:var(--dim)">Re-play</span>`
-      : `<button class="btn ${primary?'btn-primary btn-md':'btn-ghost'} act" data-toast="Sesión agendada">Agendar</button>`}
+      ? `<button class="btn btn-secondary btn-sm" data-toast="Repetición de la clase — demostración">Ver repetición</button>`
+      : `<button class="btn ${primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-toast="Clase agendada — demostración">Agendar</button>`}
+  </div>`;
+}
+
+/* --------------------------------------------------------------------------
+   RECURSOS — plataformas y recursos, todo visible
+   -------------------------------------------------------------------------- */
+function viewRecursos(){
+  const max = isMax(), fx = COURSES['verde-2'];
+  return `<div class="view">
+    <div class="page-head">
+      <h1>Recursos y herramientas</h1>
+      <p>Todo lo que necesitas para ejecutar cada paso de tu importación.</p>
+    </div>
+
+    <section class="block first">
+      <div class="block-head"><h3>Plataformas</h3></div>
+      <div class="platforms">
+        <div class="card platform">
+          <span class="pf-ic">${ic('zap',24)}</span>
+          <div class="pf-kick">Importación</div>
+          <h3>ImportTools</h3>
+          <p>Tecnología para validar, calcular y acompañar tu importación.</p>
+          <div class="feat"><span>Validación</span><span>Costos</span><span>Trazabilidad</span></div>
+          <div class="pf-foot">
+            <button class="btn btn-primary" data-toast="ImportTools — demostración">Abrir ImportTools</button>
+            <span class="note">Incluido en tu plan · ${max ? '9' : '6'} meses</span>
+          </div>
+        </div>
+        <div class="card platform ${max ? 'is-max' : ''}">
+          <span class="pf-ic ${max ? 'gold' : 'blue'}">${ic('layers',24)}</span>
+          <div class="pf-kick">Ventas <span class="badge ${max ? 'badge-max' : 'badge-go'}">${max ? 'Exclusivo MAX' : 'Beneficio CDI'}</span></div>
+          <h3>${max ? 'Fluxi completo' : 'Fluxi'}</h3>
+          ${max
+            ? `<p>Infraestructura para poner el producto a vender, con la formación práctica completa dentro de CDI.</p>
+               <div class="progress sm">${bar(coursePct(fx), 'var(--gold)')}<span>${coursePct(fx)}% · ${fx.mods} módulos</span></div>
+               <div class="pf-foot"><a class="btn btn-gold" href="${href.curso(fx.id)}">Continuar Fluxi</a>
+                 <span class="note">Curso completo incluido en CDI MAX</span></div>`
+            : `<p>Infraestructura para poner el producto a vender. Introducción incluida y condición especial para miembros.</p>
+               <div class="pf-foot"><button class="btn btn-secondary" data-toast="Beneficio Fluxi — demostración">Ver beneficio Fluxi</button>
+                 <span class="note">Se integra a tu etapa de ventas</span></div>`}
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h3>Recursos</h3><span class="muted">10 recursos · incluidos en GO y en MAX</span></div>
+      <div class="res-groups">
+        ${RESOURCES.map(r => `<div class="card res-group">
+          <div class="rg-head"><span class="li-ic">${ic(r.i,18)}</span><div><b>${r.g}</b><span>${r.d}</span></div></div>
+          <ul>${r.items.map(x => `<li><button data-toast="${x} — recurso de demostración"><span>${x}</span>${ic('arrowur',15)}</button></li>`).join('')}</ul>
+        </div>`).join('')}
+      </div>
+    </section>
   </div>`;
 }
 
@@ -582,56 +736,45 @@ function viewComunidad(){
       ${demoTag('Contenido de demostración')}
     </div>
 
-    <section class="sec" style="border-top:none;padding-top:28px">
-      <div class="sec-title">Esta semana en CDI</div>
-      <div class="feed">
-        ${WEEK.map(w=>`<article class="feed-item">
-          <div class="feed-date"><b>${w.d}</b><span>sep</span></div>
-          <span class="feed-ic">${ic(w.i,18)}</span>
+    <section class="block first">
+      <div class="block-head"><h3>Esta semana en CDI</h3></div>
+      <div class="card feed">
+        ${WEEK.map(w => `<article class="feed-item">
+          <span class="li-ic">${ic(w.i,18)}</span>
           <div class="feed-tx"><h4>${w.t}</h4><p>${w.x}</p></div>
+          <span class="feed-date">${w.d} sep</span>
         </article>`).join('')}
       </div>
     </section>
 
-    <section class="sec">
-      <div class="sec-title">Logros de la comunidad</div>
+    <section class="block">
+      <div class="block-head"><h3>Logros de la comunidad</h3></div>
       <div class="wins">
-        ${WINS.map(w=>`<div class="win" style="--c:${LEVELS[w.lv].color}">
-          <span class="dot"></span>
-          <div class="tx"><b>${w.t}</b><span>${w.w} · Dragón ${LEVELS[w.lv].n}</span></div>
+        ${WINS.map(w => `<div class="card win" style="--c:${LEVELS[w.lv].color}">
+          <span class="win-mark"></span>
+          <div><b>${w.t}</b><span>${w.w} · ${levelName(w.lv)}</span></div>
         </div>`).join('')}
       </div>
     </section>
 
-    <section class="sec">
-      <div class="sec-title row">Novedades del ecosistema<span class="more" style="pointer-events:none">Actualizaciones del programa y de la plataforma</span></div>
-      <div class="news">
-        ${NEWS.map(n=>`<button class="news-row" data-toast="Novedad de demostración">
-          ${ic(n.i,17)}<b>${n.t}</b><span class="k">${n.k}</span>${ic('right',15)}
-        </button>`).join('')}
+    <section class="block">
+      <div class="block-head"><h3>Novedades del ecosistema</h3></div>
+      <div class="list-card">
+        ${NEWS.map(n => `<button class="li" data-toast="Novedad de demostración"><span class="li-ic">${ic(n.i,17)}</span>
+          <span class="li-tx"><b>${n.t}</b><span>${n.k}</span></span>${ic('right',16)}</button>`).join('')}
       </div>
     </section>
   </div>`;
-}
-
-/* Composición del nivel: cuántos activos de cada tipo contiene */
-function mixHTML(k){
-  const s = LEVELS[k].steps;
-  const c = s.filter(x=>x.k==='c').length, t = s.filter(x=>x.k==='t').length, p = s.filter(x=>x.k==='p').length;
-  const parts = [`<span class="m"><i></i>${c} contenido${c===1?'':'s'}</span>`];
-  if(p) parts.push(`<span class="m gold"><i></i>${p} formación${p===1?'':'es'} premium</span>`);
-  if(t) parts.push(`<span class="m gold"><i></i>${t} herramienta${t===1?'':'s'} IA</span>`);
-  return `<div class="mix">${parts.join('<span class="dv"></span>')}</div>`;
 }
 
 /* --------------------------------------------------------------------------
    SOPORTE — cuatro canales, sin formularios
    -------------------------------------------------------------------------- */
 const SUPPORT = [
-  { i:'help', n:'Soporte CDI', for:'Para temas de',
+  { i:'help', n:'Soporte CDI', for:'Escríbenos por',
     items:['Acceso al programa','Contenido','Sesiones','Comunidad','Experiencia CDI'],
     cta:'Contactar Soporte CDI', primary:true },
-  { i:'zap', n:'Soporte ImportTools', for:'Para temas de', blue:true,
+  { i:'zap', n:'Soporte ImportTools', for:'Escríbenos por', blue:true,
     items:['Acceso a ImportTools','Plataforma','Herramientas','Operación','Incidencias técnicas'],
     cta:'Contactar Soporte ImportTools' },
   { i:'users', n:'ImportTools Colombia', desc:'Canal operativo para usuarios en Colombia.', cta:'Abrir canal Colombia' },
@@ -641,33 +784,17 @@ function viewSoporte(){
   return `<div class="view">
     <div class="page-head">
       <h1>Soporte</h1>
-      <p>¿Dónde necesitas ayuda?</p>
+      <p>¿Dónde necesitas ayuda? Elige el canal según tu tema.</p>
     </div>
-    <section class="sec" style="border-top:none;padding-top:28px">
-      <div class="sup">
-        ${SUPPORT.map(s=>`<div class="sup-cell">
-          <span class="ico ${s.blue?'b':''}">${ic(s.i,19)}</span>
-          <h3>${s.n}</h3>
-          ${s.items ? `<div class="for">${s.for}</div><ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul>`
-                    : `<p>${s.desc}</p>`}
-          <div class="foot"><button class="btn ${s.primary?'btn-primary btn-md':'btn-ghost'}"
-            data-toast="${s.n} — canal de demostración">${s.cta}</button></div>
-        </div>`).join('')}
-      </div>
-    </section>
+    <div class="sup">
+      ${SUPPORT.map(s => `<div class="card sup-cell">
+        <span class="li-ic ${s.blue ? 'blue' : ''}">${ic(s.i,19)}</span>
+        <h3>${s.n}</h3>
+        ${s.items ? `<div class="for">${s.for}</div><ul>${s.items.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${s.desc}</p>`}
+        <div class="foot"><button class="btn ${s.primary ? 'btn-primary' : 'btn-secondary'}" data-toast="${s.n} — canal de demostración">${s.cta}</button></div>
+      </div>`).join('')}
+    </div>
   </div>`;
-}
-
-/* --------------------------------------------------------------------------
-   Pendiente
-   -------------------------------------------------------------------------- */
-function viewSoon(){
-  return `<div class="view"><div class="soon">
-    <div class="eyebrow">Soporte</div>
-    <h2>¿Dónde pido ayuda?</h2>
-    <p>Esta pantalla se diseña en la siguiente entrega. En esta versión están listas Inicio, Mi Ruta, Sesiones, Herramientas y Comunidad, en GO y en MAX.</p>
-    <button class="btn btn-ghost" data-nav="home">Volver a Inicio</button>
-  </div></div>`;
 }
 
 /* --------------------------------------------------------------------------
@@ -675,44 +802,40 @@ function viewSoon(){
    -------------------------------------------------------------------------- */
 function modalHTML(){
   return `<div class="ovl" id="ovl"><div class="modal" role="dialog" aria-modal="true" aria-label="Conocer CDI MAX">
-    <div class="modal-in">
-      <button class="modal-x" data-close>${ic('x',16)}</button>
-      <div class="eyebrow">Tu siguiente evolución</div>
-      <h2>CDI MAX</h2>
-      <p>La misma plataforma, dos niveles más de camino. Verde y Dorado agregan escalamiento, marca y los activos que trabajan sobre tu operación.</p>
-      <ul class="m-list">
-        <li>${ic('check',15)}<span>Dragón Verde — escala</span></li>
-        <li>${ic('check',15)}<span>Dragón Dorado — construye empresa</span></li>
-        <li>${ic('check',15)}<span>Fluxi completo</span></li>
-        <li>${ic('check',15)}<span>Marca &amp; Contenido con Julián Otálora</span></li>
-        <li>${ic('check',15)}<span>Equipo IA: oferta, marca y ventas</span></li>
-      </ul>
-      <div class="modal-foot">
-        <button class="btn btn-gold" data-toast="Abre la conversación con tu asesor">Hablar con mi asesor</button>
-        <button class="btn btn-quiet" data-demo="max">Ver como MAX ${ic('right',14)}</button>
-        <span class="note">Prototipo</span>
-      </div>
+    <button class="modal-x" data-close aria-label="Cerrar">${ic('x',16)}</button>
+    <div class="kicker gold">Tu siguiente evolución</div>
+    <h2>CDI MAX</h2>
+    <p>La misma plataforma, dos niveles más de camino. Verde y Dorado agregan escalamiento, marca y los activos que trabajan sobre tu operación.</p>
+    <ul class="m-list">
+      <li>${ic('check',15)}<span>Dragón Verde — escala</span></li>
+      <li>${ic('check',15)}<span>Dragón Dorado — construye empresa</span></li>
+      <li>${ic('check',15)}<span>Fluxi completo</span></li>
+      <li>${ic('check',15)}<span>Marca &amp; Contenido con Julián Otálora</span></li>
+      <li>${ic('check',15)}<span>Equipo IA: oferta, marca y ventas</span></li>
+    </ul>
+    <div class="modal-foot">
+      <button class="btn btn-gold" data-toast="Abre la conversación con tu asesor">Hablar con mi asesor</button>
+      <button class="link" data-demo="max">Ver como MAX ${ic('right',14)}</button>
+      <span class="note">Prototipo</span>
     </div>
   </div></div>`;
 }
 function agentsHTML(){
   return `<div class="ovl" id="ovl-ia"><div class="modal" role="dialog" aria-modal="true" aria-label="Equipo IA CDI">
-    <div class="modal-in">
-      <button class="modal-x" data-close-ia>${ic('x',16)}</button>
-      <div class="eyebrow">Incluido en CDI MAX</div>
-      <h2>Equipo IA CDI</h2>
-      <p>Tres asistentes que trabajan sobre tu negocio real. Viven dentro de Dragón Verde y Dragón Dorado, y se abren desde aquí cuando los necesitas.</p>
-      <div class="agents">
-        ${AGENTS.map(a=>`<div class="agent">
-          <span class="chip-ia">${ic(a.i,18)}</span>
-          <div class="tx"><b>${a.n}</b><span>${a.d}</span></div>
-          <button class="btn btn-ghost" data-toast="${a.n} — asistente de demostración">Abrir</button>
-        </div>`).join('')}
-      </div>
-      <div class="modal-foot">
-        <button class="btn btn-quiet" data-close-ia data-nav="ruta">Ver dentro de mi ruta ${ic('right',14)}</button>
-        <span class="note">Prototipo</span>
-      </div>
+    <button class="modal-x" data-close-ia aria-label="Cerrar">${ic('x',16)}</button>
+    <div class="kicker gold">Incluido en CDI MAX</div>
+    <h2>Equipo IA CDI</h2>
+    <p>Tres asistentes que trabajan sobre tu negocio real. Viven dentro de Dragón Verde y Dragón Dorado, y se abren desde aquí cuando los necesitas.</p>
+    <div class="agents">
+      ${AGENTS.map(a => `<div class="agent">
+        <span class="li-ic gold">${ic(a.i,18)}</span>
+        <div class="tx"><b>${a.n}</b><span>${a.d}</span></div>
+        <button class="btn btn-secondary btn-sm" data-toast="${a.n} — asistente de demostración">Abrir</button>
+      </div>`).join('')}
+    </div>
+    <div class="modal-foot">
+      <button class="link" data-close-ia data-href="${href.cursos('verde')}">Ver dentro de mi ruta ${ic('right',14)}</button>
+      <span class="note">Prototipo</span>
     </div>
   </div></div>`;
 }
@@ -720,29 +843,46 @@ function agentsHTML(){
 /* --------------------------------------------------------------------------
    Render y eventos
    -------------------------------------------------------------------------- */
-const VIEWS = { home:viewHome, ruta:viewRuta, herramientas:viewHerramientas, sesiones:viewSesiones, comunidad:viewComunidad, soporte:viewSoporte };
-function render(){
+const VIEWS = { home:viewHome, cursos:viewCursos, curso:viewCurso, leccion:viewLeccion,
+  sesiones:viewSesiones, recursos:viewRecursos, comunidad:viewComunidad, soporte:viewSoporte };
+const TITLES = { home:'Inicio', cursos:'Mis cursos', curso:'Curso', leccion:'Lección', sesiones:'Clases en vivo',
+  recursos:'Recursos', comunidad:'Comunidad', soporte:'Soporte' };
+
+function render(newPage){
   document.body.dataset.plan = STATE.plan;
-  document.body.classList.toggle('drawer', STATE.drawer);
-  const fn = VIEWS[STATE.view] || viewSoon;
+  const fn = VIEWS[STATE.view] || viewHome;
   document.getElementById('app').innerHTML =
-    `<div class="app">${sidebarHTML()}<div class="main"><div class="ember"></div>${topbarHTML()}${fn()}</div></div>`;
+    `<div class="app">${sidebarHTML()}<div class="main">${topbarHTML()}<main id="main">${fn()}</main></div></div>${tabbarHTML()}`;
+  const name = STATE.view === 'curso' || STATE.view === 'leccion' ? COURSES[STATE.course].t : TITLES[STATE.view];
+  document.title = `${name} · Círculo de Importadores`;
+  if(newPage){
+    document.querySelector('#main > .view').classList.add('enter');
+    window.scrollTo({ top:0 });
+    const h = document.querySelector('#main h1');
+    if(h){ h.setAttribute('tabindex','-1'); h.focus({ preventScroll:true }); }
+  }
 }
-function go(v){ STATE.view = v; STATE.drawer = false; window.scrollTo({top:0}); render(); }
 function setPlan(p){
   if(STATE.plan === p) return;
   STATE.plan = p;
   if(!isMax() && (STATE.filter === 'verde' || STATE.filter === 'dorado')) STATE.filter = 'todas';
+  readRoute();
   render();
-  toast(p==='max' ? 'Viendo la plataforma como CDI MAX' : 'Viendo la plataforma como CDI GO');
+  toast(p === 'max' ? 'Viendo la plataforma como CDI MAX' : 'Viendo la plataforma como CDI GO');
 }
-const show = id => { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; };
-const hide = id => { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; };
+function toggleComplete(j){
+  const s = COURSES[STATE.course], set = doneSet(s);
+  if(set.has(j)){ set.delete(j); toast(`${Unit(s)} ${j + 1} marcada como pendiente`); }
+  else { set.add(j); toast(done(s) >= total(s) ? `¡Curso completado! ${s.t}` : `${Unit(s)} ${j + 1} completada`); }
+  render();
+}
+const show = id => { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; document.querySelector(`#${id} .modal-x`).focus(); };
+const hide = id => { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; };
 let tt;
 function toast(m){
   const t = document.getElementById('toast');
   t.innerHTML = `${ic('info',15)}<span>${m}</span>`;
-  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('show'), 2400);
+  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400);
 }
 
 document.addEventListener('click', e => {
@@ -751,37 +891,30 @@ document.addEventListener('click', e => {
   if(plan){ setPlan(plan.dataset.plan); return; }
   const demo = h('[data-demo]');
   if(demo){ hide('ovl'); setPlan(demo.dataset.demo); return; }
-  if(h('[data-close-ia]')){ hide('ovl-ia'); const n = h('[data-nav]'); if(n) go(n.dataset.nav); return; }
+  if(h('[data-close-ia]')){ hide('ovl-ia'); const n = h('[data-href]'); if(n) goTo(n.dataset.href); return; }
   if(h('[data-close]') || e.target.id === 'ovl'){ hide('ovl'); return; }
   if(e.target.id === 'ovl-ia'){ hide('ovl-ia'); return; }
   if(h('[data-agents]')){ show('ovl-ia'); return; }
   if(h('[data-modal]')){ show('ovl'); return; }
-  if(h('[data-drawer]')){ STATE.drawer = !STATE.drawer; render(); return; }
-  if(h('[data-res]')){ STATE.resOpen = !STATE.resOpen; render(); return; }
+  const cm = h('[data-complete]');
+  if(cm){ toggleComplete(+cm.dataset.complete); return; }
   const f = h('[data-filter]');
   if(f){ STATE.filter = f.dataset.filter; render(); return; }
   const dy = h('[data-day]');
   if(dy){ STATE.day = +dy.dataset.day; render(); return; }
-  const gt = h('[data-goto]');
-  if(gt){
-    const k = gt.dataset.goto;
-    if(!unlocked(k)){ show('ovl'); return; }
-    if(STATE.view !== 'ruta') go('ruta');
-    else toast(`Dragón ${LEVELS[k].n} · ${ROW_LABEL[levelState(k)]}`);
-    return;
-  }
-  const nav = h('[data-nav]');
-  if(nav){ go(nav.dataset.nav); return; }
+  const lk = h('[data-href]');
+  if(lk){ goTo(lk.dataset.href); return; }
   const ts = h('[data-toast]');
   if(ts){ toast(ts.dataset.toast); return; }
-  if(document.body.classList.contains('drawer') && !h('.sidebar')){ STATE.drawer = false; render(); }
 });
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){ hide('ovl'); hide('ovl-ia'); }
-  if(e.key === 'g' && document.activeElement === document.body) setPlan(isMax() ? 'go' : 'max');
+  if(e.key === 'g' && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) setPlan(isMax() ? 'go' : 'max');
 });
+window.addEventListener('hashchange', () => { readRoute(); render(true); });
 
 document.body.insertAdjacentHTML('beforeend', modalHTML());
 document.body.insertAdjacentHTML('beforeend', agentsHTML());
-document.body.insertAdjacentHTML('beforeend', '<div class="toast" id="toast"></div>');
+document.body.insertAdjacentHTML('beforeend', '<div class="toast" id="toast" role="status" aria-live="polite"></div>');
+readRoute();
 render();

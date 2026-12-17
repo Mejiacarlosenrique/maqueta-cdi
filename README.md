@@ -1,6 +1,8 @@
-# Maqueta CDI — Plataforma v6
+# Maqueta CDI — Plataforma v7
 
 Prototipo navegable de la plataforma del Círculo de Importadores (vistas CDI GO y CDI MAX).
+
+v7 es un rediseño UX/UI centrado en que el estudiante sepa qué hacer: Inicio → Continuar → clase con video. La auditoría y las decisiones están en `AUDITORIA-UX.md`.
 
 ## Archivos
 
@@ -11,4 +13,4 @@ Prototipo navegable de la plataforma del Círculo de Importadores (vistas CDI GO
 
 Abre `maqueta-cdi.html` (o `index.html`) en el navegador. En la barra lateral puedes cambiar entre **CDI GO** y **CDI MAX**.
 
-> Las sesiones, la comunidad y el progreso son datos de demostración.
+> Las clases en vivo, la comunidad, los videos y el progreso son de demostración. El avance que marques se guarda solo mientras la página está abierta.

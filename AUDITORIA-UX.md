@@ -1,0 +1,86 @@
+# Auditoría UX/UI — Plataforma CDI (v6 → v7)
+
+Revisión del prototipo `maqueta-cdi.html` (v6) antes del rediseño, desde la mirada de un estudiante que entra por primera vez.
+
+## Qué existe hoy (y se conserva)
+
+| Área | Qué hace en v6 |
+|---|---|
+| Planes | Interruptor de prototipo **CDI GO / CDI MAX** (también con la tecla `g`). MAX desbloquea Verde y Dorado. |
+| Ruta | 4 niveles (Dragón Blanco, Rojo, Verde, Dorado) con 22 pasos de 3 tipos: contenido, herramienta IA y formación premium (Fluxi, Marca & Contenido). |
+| Inicio | "Continúa donde quedaste", misión del nivel, próxima sesión, accesos rápidos y, en MAX, el bloque Ecosistema MAX. |
+| Sesiones | Calendario de septiembre con filtros por nivel, panel del día y lista de próximas sesiones con "Agendar". |
+| Herramientas | ImportTools, Fluxi (versión GO y MAX) y 10 recursos en 3 grupos. |
+| Comunidad | Esta semana, logros y novedades. |
+| Soporte | 4 canales (CDI, ImportTools, Colombia, México). |
+| Modales | "Conocer CDI MAX" y "Equipo IA CDI" (3 agentes). |
+
+## Problemas encontrados
+
+### 1. Navegación
+- **El botón principal no lleva a ninguna parte.** "Continuar" solo muestra un aviso: no existe una pantalla de clase. Es el problema más grave: el estudiante no puede ver su clase.
+- **Los cursos no se pueden abrir.** En Mi Ruta los pasos son filas de texto; tocarlos no hace nada. Tocar otro nivel tampoco lo muestra.
+- **No hay "atrás".** Todo pasa en una sola dirección; el botón Atrás del navegador saca al estudiante de la plataforma.
+- **En el celular el menú está escondido** detrás de un ícono sin texto.
+
+### 2. Jerarquía visual
+- **Tres medidas de avance en la misma línea** ("Lección 4 de 7 · Paso 4 de 5 del nivel · 62%") sin decir a qué corresponde cada una.
+- **Títulos en mayúsculas condensadas (Anton) en todas partes**: impactan, pero cuestan leer en frases largas y todo parece igual de importante.
+- **Textos de apoyo muy pequeños y de bajo contraste** (10 px con mucho espaciado en gris oscuro).
+- **En MAX, el bloque Ecosistema** (4 celdas, 4 botones) compite con "Continuar".
+
+### 3. Elementos que confunden
+- **Jerga sin explicar**: "Dragón Blanco", "misión", "activos premium", "Ecosistema", "Verde + Dorado". Un estudiante nuevo no sabe que Dragón Blanco = nivel 1, importar.
+- **"Sesiones"** no dice qué son: son clases en vivo.
+- **Los recursos están ocultos** detrás del botón "Ver recursos".
+- **El interruptor del prototipo** (GO/MAX) aparece como si fuera parte del producto.
+
+### 4. Información que sobra en Inicio
+- Misión, sesión, accesos rápidos y ecosistema tienen el mismo peso que la acción principal.
+- La pantalla no responde "¿cuánto llevo en total?": solo muestra el avance del nivel.
+
+## Decisiones del rediseño (v7)
+
+1. **Recorrido principal en un toque.** Inicio → **Continuar lección** → pantalla de clase con video, "Marcar como completada" y "Siguiente lección".
+2. **Navegación con nombres claros:** Inicio · **Mis cursos** · **Clases en vivo** · **Recursos** · Comunidad · Soporte.
+   - No se crea una sección "Mi ruta" aparte de "Mis cursos": serían el mismo contenido en dos lugares. La ruta (4 niveles en orden) vive dentro de Mis cursos y en Inicio.
+3. **Cada nivel explica qué es:** "Nivel 1 · Dragón Blanco — Importa".
+4. **Un solo número de avance por contexto:** ruta total en el saludo, avance del curso en la tarjeta y avance del nivel en Mis cursos, cada uno con su etiqueta.
+5. **Cursos con portada,** descripción corta, número de lecciones, estado y progreso. Al abrirlos se ven sus lecciones y su material.
+6. **Pantalla de clase:** el video manda; debajo, la acción siguiente; al lado (o abajo en el celular), el temario del curso.
+7. **Recursos visibles de entrada,** agrupados (Validar · Calcular · Ejecutar). Cada curso enlaza el material que usa.
+8. **Celular:** barra inferior fija con las secciones y acceso a Ayuda arriba.
+9. **El botón Atrás funciona** (rutas con `#`), así cada pantalla tiene su dirección.
+10. **Tipografía Inter** para leer; Anton queda solo en el logo. El naranja se reserva para la acción principal y el progreso; el dorado identifica MAX.
+
+## Qué cambió de lugar (no se eliminó)
+
+- **Misión del nivel:** de Inicio pasa a la cabecera del nivel en Mis cursos.
+- **Ecosistema MAX:** de 4 celdas pasa a una lista compacta "Incluido en tu plan MAX" (Fluxi, Marca & Contenido, Equipo IA). "Ver ruta avanzada" ya está en la ruta de Inicio.
+- **"Conocer MAX" (GO):** aparece al abrir un nivel bloqueado (Verde o Dorado).
+- **Menú lateral del celular:** se reemplaza por la barra inferior.
+- **"Ver recursos" (mostrar/ocultar):** se quita el botón; los recursos se ven siempre.
+
+## Segunda revisión: recorrido de un estudiante nuevo
+
+Recorrí la plataforma en el navegador con el avance en cero: entrar, encontrar la primera clase, reproducirla, completarla y pasar a la siguiente.
+
+| Momento de duda | Ajuste |
+|---|---|
+| Al estudiante nuevo se le mostraba "0% del curso" y "En curso · 0%". | Sin barras en cero: ve "Empieza aquí" y "Empezar lección 1". |
+| El avance del nivel salía dos veces en Mis cursos (en la ruta y en la cabecera). | La ruta muestra solo el estado; el porcentaje vive en la cabecera del nivel. |
+| En Mis cursos no había forma directa de seguir; el curso en curso quedaba abajo. | La cabecera del nivel tiene "Continuar: Costos · lección 4". |
+| En el celular, la misión del nivel empujaba ese botón hacia abajo. | La misión pasa al final de la cabecera. |
+| Las portadas hacían las tarjetas de curso muy altas. | Portadas más bajas. |
+| El video repetía "Lección 4", que ya está en el título. | Se quitó la etiqueta del video. |
+| La ruta de ubicación ocupaba dos líneas en el celular. | En el celular es un solo enlace "← volver" al curso. |
+| Al saltar a la lección 5 y marcarla, se marcaban también la 2, la 3 y la 4. | Cada lección se marca por separado. |
+| Error: ningún botón respondía (el clic se leía como "cambiar de plan"). | Corregido y probado con clics reales. |
+| Las ventanas cerradas seguían visibles para lectores de pantalla. | Ahora quedan ocultas hasta abrirse. |
+
+## Qué es de demostración
+
+- Sesiones, comunidad y videos son de demostración (igual que en v6).
+- **Lecciones:** v6 solo tiene la cantidad de lecciones de cada curso, sin nombres. v7 las muestra como "Lección 1, 2, 3…" para no inventar títulos.
+- **Descripciones cortas de cada curso:** son nuevas, redactadas a partir del objetivo de cada nivel. Conviene revisarlas.
+- **Marcar como completada:** el avance se guarda solo mientras la página está abierta (es un prototipo sin servidor).
