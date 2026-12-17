@@ -64,6 +64,13 @@ const P = {
   send:'M4 12 20 4l-6 16-3-7z|M11 13l9-9',
   help2:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M9.5 9.4a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.4v.7|M12 17h.01',
   dots:'M5 12h.01|M12 12h.01|M19 12h.01',
+  search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z|M20 20l-4.2-4.2',
+  camera:'M4 8h3.2l1.8-2.5h6L16.8 8H20v11H4z|M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+  sun:'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M12 2.5v2|M12 19.5v2|M5.3 5.3l1.4 1.4|M17.3 17.3l1.4 1.4|M2.5 12h2|M19.5 12h2|M5.3 18.7l1.4-1.4|M17.3 6.7l1.4-1.4',
+  moon:'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
+  logout:'M9.5 4H5v16h4.5|M15.5 8l4 4-4 4|M19.5 12H9',
+  down:'M6 9.5l6 6 6-6',
+  trash:'M4 7h16|M9 7V4.5h6V7|M6 7l1 13h10l1-13',
   clipboard:'M9 3.5h6v3H9z|M9 5H6.5A1.5 1.5 0 0 0 5 6.5v13A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 17.5 5H15|M9 12h6|M9 16h4'
 };
 const ic = (n,s=18) => P[n] ? `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n].split('|').map(d=>`<path d="${d}"/>`).join('')}</svg>` : '';
@@ -160,6 +167,7 @@ ORDER.forEach(k => LEVELS[k].steps.forEach((s,i) => { s.id = `${k}-${i}`; s.lv =
 const STATE = {
   plan:'go', view:'home', level:null, course:null, lesson:0, filter:'todas', day:15,
   feed:'todo', liked:new Set(), mine:[], extra:{}, postCat:'general',
+  theme:'light', photo:null, chat:[], aiOpen:false,
   done:{
     go:{ 'blanco-0':5, 'blanco-1':9, 'blanco-2':8, 'blanco-3':3 },
     max:{ 'blanco-0':5, 'blanco-1':9, 'blanco-2':8, 'blanco-3':7, 'blanco-4':6,
@@ -313,11 +321,11 @@ const resGroup = name => { const g = RESOURCES.find(r => r.items.includes(name))
    NAVEGACIÓN — rutas con #
    -------------------------------------------------------------------------- */
 const NAV = [
+  { v:'comunidad', h:'comunidad', n:'Comunidad', m:'Comunidad', i:'users' },
   { v:'home', h:'inicio', n:'Inicio', m:'Inicio', i:'home' },
   { v:'cursos', h:'cursos', n:'Mis cursos', m:'Cursos', i:'book' },
   { v:'sesiones', h:'en-vivo', n:'Clases en vivo', m:'En vivo', i:'cal' },
   { v:'recursos', h:'recursos', n:'Recursos', m:'Recursos', i:'grid' },
-  { v:'comunidad', h:'comunidad', n:'Comunidad', m:'Comunidad', i:'users' },
   { v:'soporte', h:'soporte', n:'Soporte', m:'Ayuda', i:'help' }
 ];
 const SECTION = { curso:'cursos', leccion:'cursos' };
@@ -351,7 +359,11 @@ const goTo = h => { if(location.hash === h) { readRoute(); render(true); } else 
 /* Encabezado tipo Skool: marca y usuario arriba, secciones en pestañas debajo */
 const LOGO = 'marca/cdi-logo-claro.png';
 const ICON = 'marca/cdi-icono.png';
-const logoHTML = () => `<img class="logo-img" src="${LOGO}" alt="Círculo de Importadores" width="489" height="108">`;
+const LOGO_DARK = 'marca/cdi-logo.png';
+const logoHTML = () => `<img class="logo-img logo-light" src="${LOGO}" alt="Círculo de Importadores" width="489" height="108"><img class="logo-img logo-dark" src="${LOGO_DARK}" alt="Círculo de Importadores" width="489" height="108">`;
+const meAv = (size=36) => STATE.photo
+  ? `<span class="av me" style="width:${size}px;height:${size}px"><img src="${STATE.photo}" alt=""></span>`
+  : `<span class="av me" style="width:${size}px;height:${size}px;--av:#E8541E;font-size:${Math.round(size * .36)}px">CM</span>`;
 const segHTML = () => `<div class="seg" role="group" aria-label="Cambiar plan del prototipo">
   <button data-plan="go" class="${!isMax() ? 'on' : ''}">GO</button>
   <button data-plan="max" class="${isMax() ? 'on' : ''}">MAX</button></div>`;
@@ -361,10 +373,34 @@ function headerHTML(){
   return `<header class="topbar">
     <div class="tb-in">
       <a class="brand" href="#/inicio" aria-label="Inicio">${logoHTML()}</a>
+      <div class="search" id="search">
+        <span class="s-ic">${ic('search',18)}</span>
+        <input id="q" type="search" placeholder="Buscar cursos, recursos, clases…" autocomplete="off" spellcheck="false"
+          role="combobox" aria-label="Buscar en la plataforma" aria-controls="search-res" aria-expanded="false" aria-autocomplete="list">
+        <kbd>/</kbd>
+        <div class="search-res" id="search-res" role="listbox" aria-label="Resultados" hidden></div>
+      </div>
       <div class="tb-right">
+        <button class="icon-btn search-m" data-search-open aria-label="Buscar">${ic('search',20)}</button>
         <div class="proto" title="Solo para el prototipo: ver la plataforma como GO o MAX"><span class="proto-lb">Prototipo</span>${segHTML()}</div>
         <span class="plan-badge ${isMax() ? 'max' : ''}">CDI ${isMax() ? 'MAX' : 'GO'}</span>
-        <div class="who"><b>Carlos Mejía</b><span class="avatar">CM</span></div>
+        <div class="me">
+          <button class="me-btn" data-menu aria-haspopup="menu" aria-expanded="false" aria-controls="menu" aria-label="Mi cuenta">${meAv(36)}<span class="who-name">Carlos Mejía</span>${ic('down',16)}</button>
+          <div class="menu card" id="menu" role="menu" hidden>
+            <div class="menu-me">${meAv(48)}<div><b>Carlos Mejía</b><span>CDI ${isMax() ? 'MAX' : 'GO'} · ${levelName(currentCourse().lv)}</span></div></div>
+            <button class="menu-it" role="menuitem" data-photo>${ic('camera',18)} ${STATE.photo ? 'Cambiar foto de perfil' : 'Subir foto de perfil'}</button>
+            ${STATE.photo ? `<button class="menu-it" role="menuitem" data-photo-del>${ic('trash',18)} Quitar foto</button>` : ''}
+            <button class="menu-it" role="menuitem" data-password>${ic('lock',18)} Cambiar contraseña</button>
+            <div class="menu-theme"><span>Apariencia</span>
+              <div class="seg" role="group" aria-label="Apariencia">
+                <button data-theme-set="light" class="${STATE.theme === 'light' ? 'on' : ''}" aria-pressed="${STATE.theme === 'light'}">${ic('sun',14)} Claro</button>
+                <button data-theme-set="dark" class="${STATE.theme === 'dark' ? 'on' : ''}" aria-pressed="${STATE.theme === 'dark'}">${ic('moon',14)} Oscuro</button>
+              </div></div>
+            <hr>
+            <a class="menu-it" role="menuitem" href="${navHref('soporte')}">${ic('help',18)} Ayuda y soporte</a>
+            <button class="menu-it" role="menuitem" data-toast="Cerrar sesión — demostración">${ic('logout',18)} Cerrar sesión</button>
+          </div>
+        </div>
       </div>
     </div>
     <nav class="tabs" aria-label="Principal"><div class="tabs-in">
@@ -830,7 +866,7 @@ function viewRecursos(){
    -------------------------------------------------------------------------- */
 function avatar(a, size=40){
   if(a.team) return `<span class="av av-team" style="width:${size}px;height:${size}px"><img src="${ICON}" alt=""></span>`;
-  if(a.me) return `<span class="av" style="width:${size}px;height:${size}px;--av:#E8541E">CM</span>`;
+  if(a.me) return meAv(size);
   return `<span class="av" style="width:${size}px;height:${size}px;--av:${a.coach ? '#1F1712' : avColor(a.n)}">${initials(a.n)}</span>`;
 }
 function authorTag(a){
@@ -1027,6 +1063,215 @@ function agentsHTML(){
 }
 
 /* --------------------------------------------------------------------------
+   BUSCADOR — busca en cursos, recursos, clases, comunidad y secciones
+   -------------------------------------------------------------------------- */
+const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function searchIndex(){
+  const out = [];
+  NAV.forEach(n => out.push({ g:'Secciones', i:n.i, t:n.n, s:'Ir a la sección', h:navHref(n.v), q:n.n + ' ' + n.m }));
+  ORDER.forEach(k => LEVELS[k].steps.forEach(st => {
+    const locked = !unlocked(k);
+    out.push({ g:'Cursos', i:st.i || LEVELS[k].i, t:st.t, s:`${levelName(k)}${locked ? ' · Incluido en MAX' : ''}`, lock:locked,
+      h:locked || st.k === 't' ? href.cursos(k) : href.curso(st.id), q:[st.t, st.n, st.d, st.sub, st.desc, st.act, levelName(k), LEVELS[k].verb].join(' ') });
+  }));
+  RESOURCES.forEach(r => r.items.forEach(x => out.push({ g:'Recursos', i:resIcon(x), t:x, s:`Recursos · ${r.g}`, h:'#/recursos', q:x + ' ' + r.g + ' ' + r.d })));
+  SESSIONS.filter(x => unlocked(x.lv)).forEach(x => out.push({ g:'Clases en vivo', i:'cal', t:x.t, s:`${x.d} sep · ${x.h} · ${levelName(x.lv)}`, h:navHref('sesiones'), day:x.d, q:x.t + ' ' + x.coach + ' clase vivo' }));
+  [...STATE.mine, ...POSTS].forEach(x => out.push({ g:'Comunidad', i:'chat', t:x.x.length > 64 ? x.x.slice(0,64) + '…' : x.x, s:`${x.a.n} · ${CAT_NAME[x.cat]}`, h:'#/comunidad', q:x.x + ' ' + x.a.n }));
+  return out;
+}
+function searchFind(q, perGroup=4){
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  if(!words.length) return [];
+  const groups = {};
+  searchIndex().forEach(r => {
+    const hay = norm(r.t + ' ' + r.q);
+    if(words.every(w => hay.includes(w))){ (groups[r.g] = groups[r.g] || []).push(r); }
+  });
+  return Object.entries(groups).map(([g, items]) => [g, items.slice(0, perGroup)]);
+}
+const hl = (t, q) => {
+  let out = esc(t);
+  norm(q).split(/\s+/).filter(w => w.length > 1).forEach(w => {
+    const i = norm(t).indexOf(w);
+    if(i > -1){ const raw = t.slice(i, i + w.length); out = out.replace(esc(raw), `<mark>${esc(raw)}</mark>`); }
+  });
+  return out;
+};
+function searchRender(q){
+  const box = document.getElementById('search-res'); if(!box) return;
+  const c = currentCourse(), j = nextLesson(c);
+  const row = (r, k) => `<a class="sr" role="option" id="sr-${k}" href="${r.h}" data-sr ${r.day ? `data-sday="${r.day}"` : ''}>
+      <span class="sr-ic ${r.lock ? 'lock' : ''}">${ic(r.lock ? 'lock' : r.i, 16)}</span>
+      <span class="sr-tx"><b>${hl(r.t, q)}</b><small>${esc(r.s)}</small></span>${ic('right',14)}</a>`;
+  let k = 0, html;
+  if(!q.trim()){
+    html = `<div class="sr-g">Sugerencias</div>` + [
+      { i:'play', t:`Continuar: ${c.t}`, s:`${Unit(c)} ${j + 1} · ${levelName(c.lv)}`, h:href.leccion(c.id, j) },
+      { i:'calc', t:'Calculadoras de importación', s:'Recursos · Calcular', h:'#/recursos' },
+      { i:'thermo', t:'Termómetro del Importador', s:'Recursos · Validar', h:'#/recursos' },
+      { i:'cal', t:'Próximas clases en vivo', s:'Clases en vivo', h:navHref('sesiones') }
+    ].map(r => row(r, k++)).join('');
+  } else {
+    const res = searchFind(q);
+    html = res.length ? res.map(([g, items]) => `<div class="sr-g">${g}</div>${items.map(r => row(r, k++)).join('')}`).join('')
+      : `<div class="sr-empty">${ic('search',20)}<b>Sin resultados para “${esc(q)}”</b><span>Prueba con otra palabra, o pregúntale al asistente IA.</span>
+          <button class="btn btn-secondary btn-sm" data-ai-ask="${esc(q)}">${ic('spark',15)} Preguntar a la IA</button></div>`;
+  }
+  box.innerHTML = html; box.hidden = false;
+  document.getElementById('q').setAttribute('aria-expanded', 'true');
+  STATE.srActive = -1;
+}
+function searchClose(){
+  const box = document.getElementById('search-res'); if(box) box.hidden = true;
+  const q = document.getElementById('q'); if(q) q.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('m-search');
+}
+function searchMove(d){
+  const items = [...document.querySelectorAll('#search-res .sr')]; if(!items.length) return;
+  STATE.srActive = (STATE.srActive + d + items.length) % items.length;
+  items.forEach((el, i) => el.classList.toggle('act', i === STATE.srActive));
+  items[STATE.srActive].scrollIntoView({ block:'nearest' });
+  document.getElementById('q').setAttribute('aria-activedescendant', items[STATE.srActive].id);
+}
+
+/* --------------------------------------------------------------------------
+   ASISTENTE IA — prototipo: respuestas de demostración armadas con el
+   contenido real de la plataforma (cursos, recursos y clases)
+   -------------------------------------------------------------------------- */
+const AI_SUGGEST = ['¿Qué hago ahora?', '¿Cómo calculo mis costos?', '¿Dónde encuentro proveedores?', '¿Cuándo es la próxima clase?'];
+function aiReply(q){
+  const n = norm(q);
+  const c = currentCourse(), j = nextLesson(c);
+  const ses = SESSIONS.find(x => x.d >= TODAY && unlocked(x.lv)) || SESSIONS[0];
+  const course = id => ({ t:COURSES[id].t, h:href.curso(id), i:'book' });
+  const has = re => re.test(n);
+  if(has(/^(hola|buenas|hey|que tal)/)) return { x:'¡Hola, Carlos! 👋 Pregúntame lo que necesites sobre tu ruta, tus cursos o tu importación.' };
+  if(has(/(que hago|que sigo|siguiente|continuar|donde quede|por donde|empiezo|empezar)/))
+    return { x:`Vas en <b>${esc(c.t)}</b> (${levelName(c.lv)}). Tu siguiente paso es la ${Unit(c).toLowerCase()} ${j + 1}: termínala y sigue en orden, cada curso prepara el siguiente.`,
+      links:[{ t:`Ir a la ${Unit(c).toLowerCase()} ${j + 1}`, h:href.leccion(c.id, j), i:'play' }, { t:'Ver mi ruta', h:href.cursos(), i:'route' }] };
+  if(has(/(costo|calcul|precio|arancel|impuesto|flete|cuanto (cuesta|me sale))/))
+    return { x:'El costo real incluye el producto, el flete, los impuestos y los gastos de llegada. Lo explicamos paso a paso en el curso de costos, y la calculadora te da el costo por unidad antes de pagar.',
+      links:[course('blanco-3'), { t:'Calculadoras de importación', h:'#/recursos', i:'calc' }] };
+  if(has(/(proveedor|fabric|negoci|1688|alibaba|china)/))
+    return { x:'Para encontrar proveedores confiables y negociar mejores condiciones, sigue el curso de proveedores y apóyate en la lista y las plantillas de mensajes.',
+      links:[course('blanco-2'), { t:'Lista de proveedores', h:'#/recursos', i:'list' }] };
+  if(has(/(producto|validar|termometro|que importar|nicho|idea)/))
+    return { x:'Antes de comprar, valida tu idea: el Termómetro del Importador puntúa cada producto para que no comprometas capital a ciegas.',
+      links:[course('blanco-1'), { t:'Termómetro del Importador', h:'#/recursos', i:'thermo' }] };
+  if(has(/(logist|envio|carga|consolidado|aduana|llega|bodega|maritim|aere)/))
+    return { x:'La ruta logística te explica cómo viaja tu mercancía desde China hasta tu bodega. El GPS del Importador te ayuda a seguir cada etapa.',
+      links:[course('blanco-4'), { t:'GPS del Importador', h:'#/recursos', i:'compass' }] };
+  if(has(/(vend|venta|whatsapp|cliente|marketplace|inventario)/))
+    return { x:'Vender lo que importas es el foco de Dragón Rojo: canales, WhatsApp y cómo convertir inventario en ventas.',
+      links:[{ t:'Ver Dragón Rojo', h:href.cursos('rojo'), i:'cart' }] };
+  if(has(/(clase|vivo|sesion|coach|horario|taller)/))
+    return { x:`La próxima clase en vivo es <b>${esc(ses.t)}</b>, el ${ses.d} de septiembre a las ${ses.h}, con ${esc(ses.coach)}.`,
+      links:[{ t:'Ver calendario', h:navHref('sesiones'), i:'cal' }] };
+  if(has(/(max|verde|dorado|fluxi|marca|agente|escalar)/))
+    return isMax()
+      ? { x:'Con CDI MAX tienes Dragón Verde y Dorado, Fluxi completo, Marca & Contenido y el Equipo IA (oferta, marca y ventas).', links:[{ t:'Abrir Equipo IA', agents:true, i:'bot' }, { t:'Ver Dragón Verde', h:href.cursos('verde'), i:'trend' }] }
+      : { x:'Dragón Verde y Dorado, Fluxi completo y el Equipo IA hacen parte de CDI MAX. Te muestro qué incluye:', links:[{ t:'Conocer CDI MAX', modal:true, i:'crown' }] };
+  if(has(/(contrasena|clave|foto|perfil|tema|oscuro|claro)/))
+    return { x:'Eso lo cambias desde tu foto de perfil, arriba a la derecha: ahí puedes subir tu foto, cambiar la contraseña y elegir tema claro u oscuro.' };
+  const found = searchFind(q, 2).flatMap(([, items]) => items).slice(0, 3);
+  if(found.length) return { x:'Esto es lo que encontré en la plataforma sobre eso:', links:found.map(r => ({ t:r.t, h:r.h, i:r.lock ? 'lock' : r.i })) };
+  return { x:'No encontré eso dentro de la plataforma. Puedes preguntarlo en la comunidad o escribirle a soporte.',
+    links:[{ t:'Preguntar en la comunidad', h:'#/comunidad', i:'users' }, { t:'Ir a soporte', h:navHref('soporte'), i:'headset' }] };
+}
+function aiHTML(){
+  return `<button class="ai-fab" data-ai aria-label="Abrir asistente IA" aria-controls="ai" aria-expanded="false">${ic('spark',20)}<span>Asistente IA</span></button>
+  <aside class="ai-panel" id="ai" role="dialog" aria-modal="false" aria-label="Asistente IA del CDI" hidden>
+    <header class="ai-head">
+      <span class="ai-logo">${ic('spark',20)}</span>
+      <div><b>Asistente CDI</b><span>Te ayuda a avanzar en tu ruta</span></div>
+      <button class="icon-btn" data-ai-close aria-label="Cerrar asistente">${ic('x',18)}</button>
+    </header>
+    <div class="ai-body" id="ai-body" aria-live="polite"></div>
+    <div class="ai-chips" id="ai-chips">${AI_SUGGEST.map(t => `<button data-ai-ask="${t}">${t}</button>`).join('')}</div>
+    <form class="ai-form" data-ai-form>
+      <input name="m" placeholder="Pregunta lo que necesites…" autocomplete="off" aria-label="Escribe tu pregunta">
+      <button class="send" aria-label="Enviar">${ic('send',18)}</button>
+    </form>
+    <div class="ai-note">${ic('info',12)} Prototipo: respuestas de demostración con el contenido de la plataforma.</div>
+  </aside>`;
+}
+function aiRender(){
+  const body = document.getElementById('ai-body'); if(!body) return;
+  body.innerHTML = STATE.chat.map(m => m.typing
+    ? `<div class="msg bot"><span class="ai-logo sm">${ic('spark',14)}</span><div class="bubble typing"><i></i><i></i><i></i></div></div>`
+    : m.me ? `<div class="msg me"><div class="bubble">${esc(m.x)}</div></div>`
+    : `<div class="msg bot"><span class="ai-logo sm">${ic('spark',14)}</span><div><div class="bubble">${m.x}</div>
+        ${m.links ? `<div class="ai-links">${m.links.map(l => l.agents ? `<button class="ai-link" data-agents>${ic(l.i,15)} ${esc(l.t)}</button>`
+          : l.modal ? `<button class="ai-link" data-modal>${ic(l.i,15)} ${esc(l.t)}</button>`
+          : `<a class="ai-link" href="${l.h}" data-ai-go>${ic(l.i,15)} ${esc(l.t)}${ic('right',13)}</a>`).join('')}</div>` : ''}</div></div>`).join('');
+  body.scrollTop = body.scrollHeight;
+  document.getElementById('ai-chips').hidden = STATE.chat.some(m => m.me);
+}
+function aiOpen(){
+  if(!STATE.chat.length) STATE.chat.push({ x:'¡Hola, Carlos! 👋 Soy el asistente del CDI. Te ayudo a encontrar lecciones, recursos y clases, y a resolver dudas de tu importación. ¿En qué te ayudo?' });
+  const p = document.getElementById('ai'); p.hidden = false; requestAnimationFrame(() => p.classList.add('open'));
+  document.querySelector('.ai-fab').setAttribute('aria-expanded', 'true');
+  document.body.classList.add('ai-on');
+  aiRender(); setTimeout(() => p.querySelector('input').focus(), 60);
+}
+function aiClose(){
+  const p = document.getElementById('ai'); p.classList.remove('open'); setTimeout(() => { if(!p.classList.contains('open')) p.hidden = true; }, 220);
+  document.querySelector('.ai-fab').setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('ai-on');
+}
+function aiAsk(q){
+  q = q.trim(); if(!q) return;
+  if(document.getElementById('ai').hidden) aiOpen();
+  STATE.chat.push({ me:true, x:q }, { typing:true }); aiRender();
+  setTimeout(() => { STATE.chat = STATE.chat.filter(m => !m.typing); STATE.chat.push(aiReply(q)); aiRender(); }, 650);
+}
+
+/* --------------------------------------------------------------------------
+   CUENTA — contraseña, foto de perfil y tema
+   -------------------------------------------------------------------------- */
+function passwordHTML(){
+  return `<div class="ovl" id="ovl-pw"><form class="modal" data-pw role="dialog" aria-modal="true" aria-label="Cambiar contraseña" novalidate>
+    <button type="button" class="modal-x" data-close-pw aria-label="Cerrar">${ic('x',16)}</button>
+    <span class="modal-ic">${ic('lock',24)}</span>
+    <h2>Cambiar contraseña</h2>
+    <p>Usa al menos 8 caracteres. Te recomendamos combinar letras, números y un símbolo.</p>
+    <div class="fields">
+      <label>Contraseña actual<input type="password" name="a" autocomplete="current-password"></label>
+      <label>Nueva contraseña<input type="password" name="b" autocomplete="new-password"></label>
+      <label>Confirma la nueva contraseña<input type="password" name="c" autocomplete="new-password"></label>
+    </div>
+    <p class="form-err" role="alert" hidden></p>
+    <div class="modal-foot">
+      <button class="btn btn-primary">Guardar contraseña</button>
+      <button type="button" class="link" data-close-pw>Cancelar</button>
+      <span class="note">Prototipo: no se guarda</span>
+    </div>
+  </form></div>`;
+}
+const store = (k, v) => { try{ v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }catch(e){} };
+const stored = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+function setTheme(t){
+  STATE.theme = t; document.documentElement.dataset.theme = t; store('cdi-theme', t);
+  const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = t === 'dark' ? '#0b0806' : '#ffffff';
+}
+function setPhoto(file){
+  if(!file || !/^image\//.test(file.type)){ toast('Elige una imagen (JPG o PNG)'); return; }
+  const rd = new FileReader();
+  rd.onload = () => { const img = new Image(); img.onload = () => {
+      const S = 192, cv = document.createElement('canvas'); cv.width = cv.height = S;
+      const k = Math.max(S / img.width, S / img.height), w = img.width * k, h = img.height * k;
+      cv.getContext('2d').drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+      STATE.photo = cv.toDataURL('image/jpeg', .86); store('cdi-photo', STATE.photo); render(); toast('Foto de perfil actualizada');
+    }; img.src = rd.result; };
+  rd.readAsDataURL(file);
+}
+const menuToggle = open => {
+  const m = document.getElementById('menu'), b = document.querySelector('[data-menu]'); if(!m) return;
+  m.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  if(open) m.querySelector('.menu-it').focus();
+};
+
+/* --------------------------------------------------------------------------
    Render y eventos
    -------------------------------------------------------------------------- */
 const VIEWS = { home:viewHome, cursos:viewCursos, curso:viewCurso, leccion:viewLeccion,
@@ -1073,6 +1318,24 @@ function toast(m){
 
 document.addEventListener('click', e => {
   const h = s => e.target.closest(s);
+  if(!h('.me')) menuToggle(false);
+  if(!h('.search') && !h('[data-search-open]')) searchClose();
+  const mb = h('[data-menu]');
+  if(mb){ menuToggle(document.getElementById('menu').hidden); return; }
+  if(h('[data-photo]')){ menuToggle(false); document.getElementById('photo-in').click(); return; }
+  if(h('[data-photo-del]')){ STATE.photo = null; store('cdi-photo', null); render(); toast('Foto de perfil eliminada'); return; }
+  if(h('[data-password]')){ menuToggle(false); show('ovl-pw'); return; }
+  if(h('[data-close-pw]') || e.target.id === 'ovl-pw'){ hide('ovl-pw'); return; }
+  const th = h('[data-theme-set]');
+  if(th){ setTheme(th.dataset.themeSet); render(); menuToggle(true); return; }
+  if(h('[data-search-open]')){ document.body.classList.add('m-search'); const q = document.getElementById('q'); q.focus(); searchRender(q.value); return; }
+  const sr = h('[data-sr]');
+  if(sr){ if(sr.dataset.sday) STATE.day = +sr.dataset.sday; searchClose(); const q = document.getElementById('q'); if(q) q.value = ''; if(location.hash === sr.getAttribute('href')){ e.preventDefault(); readRoute(); render(true); } return; }
+  const ask = h('[data-ai-ask]');
+  if(ask){ searchClose(); aiAsk(ask.dataset.aiAsk); return; }
+  if(h('[data-ai]')){ document.getElementById('ai').hidden ? aiOpen() : aiClose(); return; }
+  if(h('[data-ai-close]')){ aiClose(); return; }
+  if(h('[data-ai-go]')){ if(window.innerWidth < 760) aiClose(); return; }
   const plan = h('.seg [data-plan]');
   if(plan){ setPlan(plan.dataset.plan); return; }
   const demo = h('[data-demo]');
@@ -1105,6 +1368,15 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
+  if(f.matches('[data-ai-form]')){ const m = f.m.value; f.m.value = ''; aiAsk(m); return; }
+  if(f.matches('[data-pw]')){
+    const err = f.querySelector('.form-err'), a = f.a.value, b = f.b.value, c = f.c.value;
+    const msg = !a ? 'Escribe tu contraseña actual.' : b.length < 8 ? 'La nueva contraseña debe tener al menos 8 caracteres.'
+      : b === a ? 'La nueva contraseña debe ser distinta a la actual.' : b !== c ? 'Las contraseñas nuevas no coinciden.' : '';
+    if(msg){ err.textContent = msg; err.hidden = false; return; }
+    err.hidden = true; f.reset(); hide('ovl-pw'); toast('Contraseña actualizada (demostración)');
+    return;
+  }
   if(f.matches('[data-compose]')){
     const t = f.t.value.trim();
     if(!t){ f.t.focus(); toast('Escribe algo para publicar'); return; }
@@ -1121,16 +1393,32 @@ document.addEventListener('submit', e => {
   }
 });
 document.addEventListener('input', e => {
+  if(e.target.id === 'q') searchRender(e.target.value);
   if(e.target.matches('[data-compose] textarea')){ e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; }
 });
 document.addEventListener('keydown', e => {
-  if(e.key === 'Escape'){ hide('ovl'); hide('ovl-ia'); }
+  if(e.target.id === 'q'){
+    if(e.key === 'ArrowDown'){ e.preventDefault(); searchMove(1); return; }
+    if(e.key === 'ArrowUp'){ e.preventDefault(); searchMove(-1); return; }
+    if(e.key === 'Enter'){ e.preventDefault(); const items = document.querySelectorAll('#search-res .sr'); const t = items[Math.max(STATE.srActive, 0)]; if(t) t.click(); return; }
+    if(e.key === 'Escape'){ searchClose(); e.target.blur(); return; }
+  }
+  if(e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); const q = document.getElementById('q');
+    if(getComputedStyle(q.closest('.search')).display === 'none') document.body.classList.add('m-search'); q.focus(); searchRender(q.value); return; }
+  if(e.key === 'Escape'){ hide('ovl'); hide('ovl-ia'); hide('ovl-pw'); menuToggle(false); searchClose(); if(!document.getElementById('ai').hidden) aiClose(); }
   if(e.key === 'g' && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) setPlan(isMax() ? 'go' : 'max');
 });
 window.addEventListener('hashchange', () => { readRoute(); render(true); });
 
 document.body.insertAdjacentHTML('beforeend', modalHTML());
 document.body.insertAdjacentHTML('beforeend', agentsHTML());
+document.body.insertAdjacentHTML('beforeend', passwordHTML());
+document.body.insertAdjacentHTML('beforeend', aiHTML());
+document.body.insertAdjacentHTML('beforeend', '<input type="file" id="photo-in" accept="image/*" hidden>');
 document.body.insertAdjacentHTML('beforeend', '<div class="toast" id="toast" role="status" aria-live="polite"></div>');
+document.getElementById('photo-in').addEventListener('change', e => { setPhoto(e.target.files[0]); e.target.value = ''; });
+document.addEventListener('focusin', e => { if(e.target.id === 'q') searchRender(e.target.value); });
+setTheme(stored('cdi-theme') || 'light');
+STATE.photo = stored('cdi-photo');
 readRoute();
 render();

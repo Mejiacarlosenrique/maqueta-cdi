@@ -119,6 +119,17 @@ Comentario recibido: la comunidad debe verse como el muro de Facebook.
 - **Columna lateral:** tarjeta de la comunidad, próxima clase en vivo, logros de la semana y novedades del ecosistema (el contenido que antes tenía la página).
 - En el prototipo, publicar, comentar y dar Me gusta funcionan solo en el navegador y se borran al recargar. Las personas y publicaciones son ficticias.
 
+## v8.2 — Asistente IA, buscador y menú de perfil
+
+Comentarios recibidos: falta un botón de IA dentro de la plataforma, falta un buscador, el menú de la foto debe permitir cambiar la foto, la contraseña y elegir tema claro u oscuro, y Comunidad debe ir de primera.
+
+- **Comunidad de primera** en las pestañas y en la barra del celular.
+- **Buscador** en el encabezado (atajo `/`): busca en secciones, cursos (los de MAX aparecen con candado), recursos, clases en vivo y publicaciones de la comunidad. Se usa con el teclado (flechas y Enter). En celular se abre con la lupa.
+- **Asistente IA:** botón flotante en todas las pantallas que abre un chat con preguntas sugeridas. Responde con enlaces a la lección, el curso, el recurso o la clase que corresponda. Si no encuentra algo, lleva a la comunidad o a soporte. El Equipo IA de MAX se abre desde ahí.
+- **Menú de perfil** (al tocar la foto): subir o quitar la foto de perfil (se ve en el encabezado, en el muro y en los comentarios), cambiar contraseña (con validación), tema claro u oscuro, ayuda y cerrar sesión.
+- **Tema oscuro** con la paleta de la plataforma CDI. El naranja se sigue usando con la misma medida que en el tema claro.
+- En el prototipo: las respuestas de la IA son de demostración (armadas con el contenido de la plataforma), la contraseña no se guarda y la foto y el tema se guardan solo en este navegador.
+
 ## Qué es de demostración
 
 - Sesiones, comunidad y videos son de demostración (igual que en v6).
