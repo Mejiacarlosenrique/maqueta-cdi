@@ -78,6 +78,25 @@ Recorrí la plataforma en el navegador con el avance en cero: entrar, encontrar 
 | Error: ningún botón respondía (el clic se leía como "cambiar de plan"). | Corregido y probado con clics reales. |
 | Las ventanas cerradas seguían visibles para lectores de pantalla. | Ahora quedan ocultas hasta abrirse. |
 
+## v7.1 — Marca real e iconografía
+
+Tomado de la página de ingreso de la plataforma (`app.circulodeimportadores.com/ingresar/`):
+
+- **Logo real** (símbolo del dragón + "CÍRCULO DE IMPORTADORES") en la barra lateral y en el celular, y el símbolo como ícono de pestaña. Archivos en `marca/`.
+- **Paleta y superficies** de la plataforma: fondo `#0B0806` con brillos naranja y dorado suaves, tarjetas `#17110C` / `#1E150E`.
+- **Botón principal** con el degradado naranja (`#E8541E → #F58634`) y texto en mayúsculas (Anton), igual que "Ingresar".
+- **Etiquetas naranjas sobre fondo oscuro** en las portadas ("Paso 4") y **check verde en círculo** para lo completado, como en la tarjeta "Lección completada".
+
+Iconografía agregada (cada cosa se reconoce antes de leer):
+
+- **Encabezados:** ícono en cada página y en cada sección.
+- **Niveles:** cada uno tiene su ícono (Blanco: caja · Rojo: carrito · Verde: crecimiento · Dorado: corona), visible en la ruta, en filtros y etiquetas.
+- **Cursos y portadas:** el ícono del curso en la portada; lecciones y recursos con ícono en cada tarjeta.
+- **Avance en Inicio:** tres datos con ícono (nivel, % de la ruta, lecciones completadas).
+- **Recursos:** cada uno de los 10 recursos tiene su ícono (termómetro, calculadora, GPS, plantillas, glosario, etc.).
+- **Clases en vivo:** hora y coach con íconos; botones con ícono de agendar y repetición.
+- **Comunidad, soporte y ventanas de MAX:** logros, canales, temas y beneficios con ícono.
+
 ## Qué es de demostración
 
 - Sesiones, comunidad y videos son de demostración (igual que en v6).

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CDI · Plataforma v7 — rediseño UX/UI
+   CDI · Plataforma v7.1 — rediseño UX/UI con la marca e iconografía de la plataforma CDI
    Navegación: Inicio · Mis cursos · Clases en vivo · Recursos · Comunidad · Soporte
    Recorrido principal: Inicio → Continuar → Lección (video, completar, siguiente).
    Cada pantalla tiene su dirección (#/...), así el botón Atrás del navegador funciona.
@@ -42,7 +42,23 @@ const P = {
   file:'M7 3h7l5 5v13H7z|M14 3v5h5|M10 13h6|M10 17h4',
   globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M3 12h18|M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z',
   chart:'M4 20h16|M6 16l4-4.5 3 3L19 8',
-  building:'M4 21V8l8-5 8 5v13|M9.5 21v-5h5v5|M9 10.5h.01|M15 10.5h.01|M12 10.5h.01'
+  building:'M4 21V8l8-5 8 5v13|M9.5 21v-5h5v5|M9 10.5h.01|M15 10.5h.01|M12 10.5h.01',
+  clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M12 7.5V12l3 2',
+  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4.5 20.5a7.5 7.5 0 0 1 15 0',
+  pin:'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z|M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  thermo:'M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z|M12 9v6.5',
+  list:'M9 6h11|M9 12h11|M9 18h11|M4.5 6h.01|M4.5 12h.01|M4.5 18h.01',
+  dollar:'M12 3v18|M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3',
+  calplus:'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z|M8 2v4|M16 2v4|M4 10h16|M12 13v5|M9.5 15.5h5',
+  trophy:'M7 4h10v5a5 5 0 0 1-10 0z|M7 6H4.5a2.5 2.5 0 0 0 3 3.2|M17 6h2.5a2.5 2.5 0 0 1-3 3.2|M12 14v3.5|M8.5 21h7|M9.5 17.5h5',
+  headset:'M4 14v-2a8 8 0 0 1 16 0v2|M4 14h3v5H5a1 1 0 0 1-1-1z|M20 14h-3v5h2a1 1 0 0 0 1-1z',
+  video:'M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z|M16 10l5-3v10l-5-3z',
+  compass:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M15.5 8.5l-2 5-5 2 2-5z',
+  cart:'M3 4h2l2.4 11h10.2L20 7H6|M9.5 20.2a1 1 0 1 0 0-2 1 1 0 0 0 0 2z|M17 20.2a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+  crown:'M4 19h16|M4.5 16 3 7l5 4 4-6 4 6 5-4-1.5 9z',
+  trend:'M3 17l6-6 4 4 8-8|M15 7h6v6',
+  flag:'M5 21V4|M5 4h11l-2 4 2 4H5',
+  clipboard:'M9 3.5h6v3H9z|M9 5H6.5A1.5 1.5 0 0 0 5 6.5v13A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 17.5 5H15|M9 12h6|M9 16h4'
 };
 const ic = (n,s=18) => P[n] ? `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n].split('|').map(d=>`<path d="${d}"/>`).join('')}</svg>` : '';
 
@@ -52,7 +68,7 @@ const ic = (n,s=18) => P[n] ? `<svg width="${s}" height="${s}" viewBox="0 0 24 2
      k:'c' curso de contenido (lecciones) · k:'p' formación premium (módulos) · k:'t' herramienta IA
    -------------------------------------------------------------------------- */
 const LEVELS = {
-  blanco:{ num:1, n:'Blanco', verb:'Importa', color:'var(--dg-blanco)', plan:'go',
+  blanco:{ num:1, i:'box', n:'Blanco', verb:'Importa', color:'var(--dg-blanco)', plan:'go',
     short:'Producto, proveedor, costos y primera importación',
     obj:'Elegir un producto con criterio, encontrar proveedor, entender los costos reales y ejecutar tu primera importación.',
     mision:'Valida dos productos con el Termómetro del Importador.',
@@ -69,7 +85,7 @@ const LEVELS = {
       { k:'c', i:'truck', n:'Logística', t:'Ruta logística y llegada de la mercancía', l:6,
         d:'Cómo viaja tu mercancía desde China hasta tu bodega.', res:['Calculadora aérea y marítima','Glosario'] }
     ] },
-  rojo:{ num:2, n:'Rojo', verb:'Vende', color:'var(--dg-rojo)', plan:'go',
+  rojo:{ num:2, i:'cart', n:'Rojo', verb:'Vende', color:'var(--dg-rojo)', plan:'go',
     short:'Activos digitales, campañas, WhatsApp y entregas',
     obj:'Convertir la mercancía en ventas: activos digitales, campañas, WhatsApp, pedidos y entregas.',
     mision:'Publica tu primer activo digital de venta.',
@@ -86,7 +102,7 @@ const LEVELS = {
       { k:'c', i:'truck', n:'Entregas', t:'Entregas y devoluciones', l:5,
         d:'Despacha a tiempo y maneja devoluciones sin pérdidas.' }
     ] },
-  verde:{ num:3, n:'Verde', verb:'Escala', color:'var(--dg-verde)', plan:'max',
+  verde:{ num:3, i:'trend', n:'Verde', verb:'Escala', color:'var(--dg-verde)', plan:'max',
     short:'Automatización, IA aplicada, Fluxi y control operativo',
     etapa:'Aquí empieza la segunda etapa del negocio',
     etapaSub:'Pasas de ejecutar manualmente a construir sistemas para crecer.',
@@ -106,7 +122,7 @@ const LEVELS = {
       { k:'c', i:'chart', n:'Control operativo', t:'Control operativo de la operación', l:5,
         d:'Mide tu operación para crecer con orden.', res:['Flujo de caja'] }
     ] },
-  dorado:{ num:4, n:'Dorado', verb:'Construye empresa', color:'var(--dg-dorado)', plan:'max',
+  dorado:{ num:4, i:'crown', n:'Dorado', verb:'Construye empresa', color:'var(--dg-dorado)', plan:'max',
     short:'Oferta, marca, contenido y estructura de empresa',
     etapa:'Aquí construyes empresa',
     etapaSub:'Oferta, marca, contenido y estructura para dejar de operar solo como importador.',
@@ -210,10 +226,10 @@ const WEEK = [
   { d:8,  i:'wrench',t:'Nuevo recurso', x:'Actualizamos la calculadora de costos de importación.' }
 ];
 const WINS = [
-  { lv:'blanco', t:'Primera importación completada', w:'Miembro CDI' },
-  { lv:'rojo',   t:'Dragón Rojo desbloqueado', w:'Miembro CDI' },
-  { lv:'rojo',   t:'Primeras 10 entregas realizadas', w:'Miembro CDI' },
-  { lv:'dorado', t:'Nueva marca creada', w:'Miembro CDI' }
+  { lv:'blanco', i:'box',    t:'Primera importación completada', w:'Miembro CDI' },
+  { lv:'rojo',   i:'trophy', t:'Dragón Rojo desbloqueado', w:'Miembro CDI' },
+  { lv:'rojo',   i:'truck',  t:'Primeras 10 entregas realizadas', w:'Miembro CDI' },
+  { lv:'dorado', i:'crown',  t:'Nueva marca creada', w:'Miembro CDI' }
 ];
 const NEWS = [
   { i:'box',   t:'Nuevo recurso disponible en la caja de herramientas', k:'Recurso' },
@@ -234,7 +250,13 @@ const RESOURCES = [
   { g:'Calcular', i:'calc',   d:'Antes de pagar',   items:['Calculadoras de importación','Calculadora aérea y marítima','Flujo de caja'] },
   { g:'Ejecutar', i:'file',   d:'Durante la operación', items:['GPS del Importador','Guía de primeros pasos','Plantillas de proveedores','Glosario'] }
 ];
-const resIcon = name => (RESOURCES.find(r => r.items.includes(name)) || RESOURCES[2]).i;
+const RES_IC = {
+  'Termómetro del Importador':'thermo', 'Lista de proveedores':'list', 'Catálogo y tendencias':'trend',
+  'Calculadoras de importación':'calc', 'Calculadora aérea y marítima':'globe', 'Flujo de caja':'dollar',
+  'GPS del Importador':'pin', 'Guía de primeros pasos':'compass', 'Plantillas de proveedores':'clipboard', 'Glosario':'book'
+};
+const resIcon = name => RES_IC[name] || 'file';
+const resGroup = name => { const g = RESOURCES.find(r => r.items.includes(name)); return g ? `${g.g} · ${g.d.toLowerCase()}` : 'Recurso'; };
 
 /* --------------------------------------------------------------------------
    NAVEGACIÓN — rutas con #
@@ -288,7 +310,8 @@ function sidebarHTML(){
     </div>
   </aside>`;
 }
-const logoHTML = () => `<span class="logo-mark"><i></i></span><span class="logo-tx"><b>CÍRCULO</b><s>DE IMPORTADORES</s></span>`;
+const LOGO = 'marca/cdi-logo.png';
+const logoHTML = () => `<img class="logo-img" src="${LOGO}" alt="Círculo de Importadores" width="489" height="108">`;
 const segHTML = () => `<div class="seg" role="group" aria-label="Cambiar plan del prototipo">
   <button data-plan="go" class="${!isMax() ? 'on' : ''}">GO</button>
   <button data-plan="max" class="${isMax() ? 'on' : ''}">MAX</button></div>`;
@@ -317,7 +340,16 @@ const bar = (v, c) => `<div class="bar" role="progressbar" aria-valuenow="${v}" 
 const demoTag = txt => `<div class="demo-tag">${ic('info',13)} ${txt}</div>`;
 const levelName = k => `Dragón ${LEVELS[k].n}`;
 const levelLabel = k => `Nivel ${LEVELS[k].num} · ${LEVELS[k].verb}`;
-const chip = st => `<span class="chip chip-${st}">${st === 'done' ? ic('check',12) : ''}${STATE_LABEL[st]}</span>`;
+const chip = st => `<span class="chip chip-${st}">${ic(st === 'done' ? 'check' : (st === 'now' ? 'playc' : 'circle'),12)}${STATE_LABEL[st]}</span>`;
+const lvIc = (k, s=16) => `<span class="lv-ic" style="--c:${LEVELS[k].color}">${ic(LEVELS[k].i, s)}</span>`;
+/* Encabezado de sección con ícono */
+const bh = (icon, title, right='') => `<div class="block-head"><span class="bh-ic">${ic(icon,16)}</span><h3>${title}</h3>${right}</div>`;
+/* Encabezado de página con ícono */
+const ph = (icon, title, desc, extra='') => `<div class="page-head">
+  <span class="ph-ic">${ic(icon,24)}</span>
+  <div><h1>${title}</h1><p>${desc}</p>${extra}</div></div>`;
+/* Dato corto con ícono: "7 lecciones", "7:00 p.m." */
+const fact = (icon, txt, cls='') => `<span class="fact ${cls}">${ic(icon,15)}<span>${txt}</span></span>`;
 
 /* Portada de curso: premium usa su propia portada; contenido usa el color del nivel */
 function coverHTML(s, size){
@@ -328,13 +360,13 @@ function coverHTML(s, size){
       <span class="cv-s">${s.coverS || s.by || ''}</span></span>`;
   }
   return `<span class="cover ${size || ''}" style="--c:${LEVELS[s.lv].color}">
-    <span class="cv-ic">${ic(s.i,20)}</span>
-    <span class="cv-n">${String(s.ix + 1).padStart(2,'0')}</span></span>`;
+    <span class="cv-tag">${ic(LEVELS[s.lv].i,12)} Paso ${s.ix + 1}</span>
+    <span class="cv-ic">${ic(s.i, size === 'lg' ? 34 : 26)}</span></span>`;
 }
 /* Ruta de ubicación; en el celular se reduce a un solo enlace para volver un nivel */
 const crumbs = items => `<nav class="crumbs" aria-label="Ubicación">${items.map((x,i) =>
   i < items.length - 1
-    ? `<a href="${x[1]}" class="${i === items.length - 2 ? 'up' : ''}"><span class="back-ic">${ic('left',15)}</span>${x[0]}</a>${ic('right',13)}`
+    ? `<a href="${x[1]}" class="${i === items.length - 2 ? 'up' : ''}"><span class="back-ic">${ic('left',15)}</span>${i === 0 ? ic('book',14) : ''}${x[0]}</a>${ic('right',13)}`
     : `<span aria-current="page">${x[0]}</span>`).join('')}</nav>`;
 
 /* --------------------------------------------------------------------------
@@ -343,13 +375,18 @@ const crumbs = items => `<nav class="crumbs" aria-label="Ubicación">${items.map
 function viewHome(){
   const c = currentCourse(), L = LEVELS[c.lv], j = nextLesson(c), T = total(c);
   const all = overallPct(), fresh = all === 0, finished = all >= 100;
+  const lessonsDone = available().map(k => levelSum(k)[0]).reduce((a,b) => a + b, 0);
   const up = visibleSessions().filter(x => !x.past);
   const ses = up.find(x => x.lv === c.lv) || up[0];
 
   const hello = `<header class="hello">
     <h1>Hola, Carlos</h1>
-    <p>${fresh ? 'Bienvenido al Círculo. Tu primera lección te está esperando.'
-      : `Vas en el <b>Nivel ${L.num} · ${levelName(c.lv)}</b> y llevas el <b>${all}%</b> de tu ruta.`}</p>
+    ${fresh ? `<p>Bienvenido al Círculo. Tu primera lección te está esperando.</p>`
+      : `<div class="stats">
+          <span class="stat">${lvIc(c.lv,17)}<span><b>Nivel ${L.num}</b>${levelName(c.lv)}</span></span>
+          <span class="stat"><span class="st-ic">${ic('trend',17)}</span><span><b>${all}%</b>de tu ruta</span></span>
+          <span class="stat"><span class="st-ic green">${ic('checkc',17)}</span><span><b>${lessonsDone}</b>lecciones completadas</span></span>
+        </div>`}
   </header>`;
 
   const resume = `<section class="resume" aria-label="Continuar aprendiendo">
@@ -357,21 +394,21 @@ function viewHome(){
       ${coverHTML(c, 'lg')}<span class="play-btn">${ic('play',24)}</span>
     </a>
     <div class="resume-body">
-      <div class="kicker">${finished ? 'Completaste tu ruta' : (fresh ? 'Empieza aquí' : 'Continúa donde quedaste')}</div>
+      <div class="kicker">${ic(finished ? 'award' : (fresh ? 'flag' : 'playc'),15)} ${finished ? 'Completaste tu ruta' : (fresh ? 'Empieza aquí' : 'Continúa donde quedaste')}</div>
       <h2>${c.t}</h2>
-      <div class="meta">${Unit(c)} ${j + 1} de ${T} <span class="dot-sep"></span> ${levelName(c.lv)}</div>
+      <div class="facts">${fact('video', `${Unit(c)} ${j + 1} de ${T}`)}${fact(L.i, levelName(c.lv))}</div>
       ${fresh ? '' : `<div class="progress">${bar(coursePct(c))}<span>${coursePct(c)}% del curso</span></div>`}
       <a class="btn btn-primary btn-lg" href="${href.leccion(c.id, j)}">${ic('play',18)} ${finished ? 'Repasar' : (fresh ? 'Empezar' : 'Continuar')} ${Unit(c).toLowerCase()} ${j + 1}</a>
     </div>
   </section>`;
 
   const route = `<section class="block">
-    <div class="block-head"><h3>Tu ruta de aprendizaje</h3><a class="link" href="${href.cursos()}">Ver todos los cursos ${ic('right',14)}</a></div>
+    ${bh('route', 'Tu ruta de aprendizaje', `<a class="link" href="${href.cursos()}">Ver todos los cursos ${ic('right',14)}</a>`)}
     ${routeHTML()}
   </section>`;
 
   const max = isMax() ? `<section class="block">
-    <div class="block-head"><h3>Incluido en tu plan MAX</h3></div>
+    ${bh('spark', 'Incluido en tu plan MAX')}
     <div class="list-card">
       <a class="li" href="${href.curso('verde-2')}"><span class="li-ic gold">${ic('layers',18)}</span>
         <span class="li-tx"><b>Fluxi completo</b><span>Infraestructura e-commerce · ${coursePct(COURSES['verde-2'])}%</span></span>${ic('right',16)}</a>
@@ -383,26 +420,26 @@ function viewHome(){
   </section>` : '';
 
   const live = ses ? `<div class="col">
-      <div class="block-head"><h3>Próxima clase en vivo</h3><a class="link" href="${navHref('sesiones')}">Ver calendario ${ic('right',14)}</a></div>
+      ${bh('cal', 'Próxima clase en vivo', `<a class="link" href="${navHref('sesiones')}">Ver calendario ${ic('right',14)}</a>`)}
       <div class="card live">
         <div class="date-box"><b>${ses.d}</b><span>sep</span></div>
         <div class="live-tx">
-          <span class="lv-tag" style="--c:${LEVELS[ses.lv].color}"><i></i>${levelName(ses.lv)}</span>
+          <span class="lv-tag" style="--c:${LEVELS[ses.lv].color}">${ic(LEVELS[ses.lv].i,13)}${levelName(ses.lv)}</span>
           <h4>${ses.t}</h4>
-          <div class="meta">${ses.h} · ${ses.coach}</div>
+          <div class="facts sm">${fact('clock', ses.h)}${fact('user', ses.coach)}</div>
         </div>
-        <button class="btn btn-secondary" data-toast="Clase agendada — demostración">Agendar</button>
+        <button class="btn btn-secondary" data-toast="Clase agendada — demostración">${ic('calplus',16)} Agendar</button>
       </div>
     </div>` : '';
 
   const quick = `<div class="col">
-      <div class="block-head"><h3>Herramientas a la mano</h3><a class="link" href="${navHref('recursos')}">Ver recursos ${ic('right',14)}</a></div>
+      ${bh('tools', 'Herramientas a la mano', `<a class="link" href="${navHref('recursos')}">Ver recursos ${ic('right',14)}</a>`)}
       <div class="list-card">
         <button class="li" data-toast="ImportTools — demostración"><span class="li-ic">${ic('zap',18)}</span>
           <span class="li-tx"><b>ImportTools</b><span>Valida, calcula y sigue tu importación</span></span>${ic('arrowur',16)}</button>
         <button class="li" data-toast="Calculadoras de importación — recurso de demostración"><span class="li-ic">${ic('calc',18)}</span>
           <span class="li-tx"><b>Calculadoras de importación</b><span>Costo real antes de pagar</span></span>${ic('arrowur',16)}</button>
-        <button class="li" data-toast="Termómetro del Importador — recurso de demostración"><span class="li-ic">${ic('target',18)}</span>
+        <button class="li" data-toast="Termómetro del Importador — recurso de demostración"><span class="li-ic">${ic('thermo',18)}</span>
           <span class="li-tx"><b>Termómetro del Importador</b><span>Puntúa tu idea de producto</span></span>${ic('arrowur',16)}</button>
       </div>
     </div>`;
@@ -416,10 +453,11 @@ function routeHTML(selected){
     const L = LEVELS[k], st = levelState(k), p = levelPct(k);
     const mark = st === 'done' ? ic('check',14) : (st === 'locked' ? ic('lock',13) : L.num);
     const status = st === 'now' ? (p ? `En curso · ${p}%` : 'Empieza aquí') : STATE_LABEL[st];
+    const stIc = { done:'checkc', now:'playc', next:'circle', locked:'lock' }[st];
     return `<li><a class="rstep is-${st} ${selected === k ? 'sel' : ''}" style="--c:${L.color}" href="${href.cursos(k)}" ${selected === k ? 'aria-current="true"' : ''}>
-      <span class="rs-mark">${mark}</span>
-      <span class="rs-tx"><b>${levelName(k)}</b><span class="rs-verb">${L.verb}</span>
-        <span class="rs-st">${status}</span></span>
+      <span class="rs-top"><span class="rs-mark">${mark}</span><span class="rs-ic">${ic(L.i,20)}</span></span>
+      <span class="rs-tx"><b>${levelName(k)}</b><span class="rs-verb">${L.verb}</span></span>
+      <span class="rs-st">${ic(stIc,13)}${status}</span>
     </a></li>`;
   }).join('')}</ol>`;
 }
@@ -434,33 +472,33 @@ function viewCursos(){
   const c = currentCourse(), j = nextLesson(c);
   const cta = !locked && c.lv === k && st !== 'done'
     ? `<a class="btn btn-primary" href="${href.leccion(c.id, j)}">${ic('play',17)} Continuar: ${c.n} · ${Unit(c).toLowerCase()} ${j + 1}</a>` : '';
+  const courses = L.steps.filter(s => s.k !== 't').length, tools = L.steps.length - courses;
 
   const head = `<section class="level-head" style="--c:${L.color}">
     <div class="lh-main">
-      <div class="kicker">${levelLabel(k)}</div>
-      <h2>${levelName(k)}</h2>
+      <div class="lh-title">${lvIc(k,24)}<div>
+        <div class="kicker">${levelLabel(k)}</div>
+        <h2>${levelName(k)}</h2></div></div>
       <p>${L.obj}</p>
-      ${L.etapa ? `<p class="stage"><b>${L.etapa}.</b> ${L.etapaSub}</p>` : ''}
+      ${L.etapa ? `<p class="stage">${ic('flag',15)}<span><b>${L.etapa}.</b> ${L.etapaSub}</span></p>` : ''}
+      <div class="facts">${fact('book', `${courses} cursos`)}${tools ? fact('bot', `${tools} herramienta${tools === 1 ? '' : 's'} IA`, 'gold') : ''}${fact('video', `${t} ${L.steps.some(x => x.k === 'p') ? 'lecciones y módulos' : 'lecciones'}`)}</div>
     </div>
     ${locked ? `<div class="lh-side locked">
-        <span class="lock-ic">${ic('lock',18)}</span>
+        <span class="lock-ic">${ic('lock',20)}</span>
         <b>Este nivel está incluido en CDI MAX</b>
         <span>Cuando completes Blanco y Rojo, el camino continúa aquí.</span>
-        <button class="btn btn-gold" data-modal>Conocer CDI MAX</button>
+        <button class="btn btn-gold" data-modal>${ic('spark',15)} Conocer CDI MAX</button>
       </div>`
       : `<div class="lh-side">
-        <div class="lh-pct"><b>${pct(d,t)}%</b><span>${d} de ${t} lecciones</span></div>
+        <div class="lh-pct"><b>${pct(d,t)}%</b><span>${d} de ${t} completadas</span></div>
         ${bar(pct(d,t), L.color)}
         ${cta}
       </div>`}
-    ${locked ? '' : `<div class="mission"><span>Misión del nivel</span><b>${L.mision}</b><small>${L.misionNota}</small></div>`}
+    ${locked ? '' : `<div class="mission"><span class="ms-ic">${ic('target',18)}</span><div><span>Misión del nivel</span><b>${L.mision}</b><small>${L.misionNota}</small></div></div>`}
   </section>`;
 
   return `<div class="view">
-    <div class="page-head">
-      <h1>Mis cursos</h1>
-      <p>Tu ruta tiene 4 niveles. Avanza en orden: cada nivel te prepara para el siguiente.</p>
-    </div>
+    ${ph('book', 'Mis cursos', 'Tu ruta tiene 4 niveles. Avanza en orden: cada nivel te prepara para el siguiente.')}
     ${routeHTML(k)}
     ${head}
     <div class="course-grid ${locked ? 'is-locked' : ''}">${L.steps.map(s => courseCard(s, locked)).join('')}</div>
@@ -473,7 +511,7 @@ function courseCard(s, locked){
     return `<div class="ccard ccard-tool">
       <span class="tool-ic">${ic('bot',22)}</span>
       <div class="cc-body">
-        <div class="cc-kick">Paso ${n} · Herramienta IA</div>
+        <div class="cc-kick">${ic('spark',12)} Paso ${n} · Herramienta IA</div>
         <h4>${s.t}</h4>
         <p>${s.desc}</p>
         ${locked ? '' : `<button class="link gold" data-toast="${s.n} — asistente de demostración">${s.act} ${ic('right',14)}</button>`}
@@ -486,12 +524,12 @@ function courseCard(s, locked){
   return `<button class="ccard ${'is-' + st}" ${attrs}>
     ${coverHTML(s)}
     <div class="cc-body">
-      <div class="cc-kick">Paso ${n}${s.k === 'p' ? ' · <span class="gold">Formación premium</span>' : ''}</div>
+      ${s.k === 'p' ? `<div class="cc-kick gold">${ic('spark',12)} Paso ${n} · Formación premium</div>` : ''}
       <h4>${s.t}</h4>
-      ${s.by ? `<div class="by">${s.by}</div>` : ''}
+      ${s.by ? `<div class="by">${ic('user',13)} ${s.by}</div>` : ''}
       <p>${s.d || s.desc}</p>
       <div class="cc-foot">
-        <span class="cc-meta">${T} ${units(s,T)}</span>${tag}
+        ${fact(s.k === 'p' ? 'layers' : 'video', `${T} ${units(s,T)}`)}${s.res ? fact('file', `${s.res.length} recursos`) : ''}${tag}
       </div>
       ${!locked && st !== 'todo' ? `<div class="cc-bar">${bar(p, st === 'done' ? 'var(--green)' : '')}</div>` : ''}
     </div>
@@ -511,17 +549,18 @@ function viewCurso(){
     <section class="course-head">
       ${coverHTML(s, 'lg')}
       <div class="ch-body">
-        <div class="kicker">${levelLabel(s.lv)} · Paso ${s.ix + 1}</div>
+        <div class="kicker">${ic(L.i,15)} ${levelLabel(s.lv)} · Paso ${s.ix + 1}</div>
         <h1>${s.t}</h1>
-        ${s.by ? `<div class="by">${s.by}</div>` : ''}
+        ${s.by ? `<div class="by">${ic('user',14)} ${s.by}</div>` : ''}
         <p>${s.d || s.desc}</p>
-        <div class="progress">${bar(pct(d,T), st === 'done' ? 'var(--green)' : '')}<span>${d} de ${T} ${units(s,T)} completad${s.k === 'p' ? 'os' : 'as'}</span></div>
+        <div class="facts">${fact(s.k === 'p' ? 'layers' : 'video', `${T} ${units(s,T)}`)}${fact('checkc', `${d} completad${s.k === 'p' ? 'os' : 'as'}`, d ? 'green' : '')}${s.res ? fact('file', `${s.res.length} materiales`) : ''}</div>
+        <div class="progress">${bar(pct(d,T), st === 'done' ? 'var(--green)' : '')}<span>${pct(d,T)}%</span></div>
         <a class="btn btn-primary btn-lg" href="${href.leccion(s.id, target)}">${ic('play',18)} ${cta}</a>
       </div>
     </section>
 
     <section class="block">
-      <div class="block-head"><h3>Contenido del curso</h3><span class="muted">${T} ${units(s,T)}</span></div>
+      ${bh('list', 'Contenido del curso', `<span class="muted">${T} ${units(s,T)}</span>`)}
       <ol class="lessons card">${lessonsHTML(s, -1)}</ol>
     </section>
     ${materialsHTML(s)}
@@ -531,10 +570,10 @@ function viewCurso(){
 function lessonsHTML(s, current){
   return Array.from({ length: total(s) }, (_, j) => {
     const st = lessonState(s, j), on = j === current;
-    const icon = st === 'done' ? 'checkc' : (st === 'now' ? 'playc' : 'circle');
+    const icon = st === 'done' ? 'check' : (st === 'now' || on ? 'play' : 'video');
     const note = on ? 'Viendo ahora' : (st === 'done' ? 'Completada' : (st === 'now' ? 'Siguiente' : ''));
     return `<li><a class="lesson is-${st} ${on ? 'on' : ''}" href="${href.leccion(s.id, j)}" ${on ? 'aria-current="true"' : ''}>
-      <span class="ls-ic">${ic(icon,20)}</span>
+      <span class="ls-ic">${ic(icon,14)}</span>
       <span class="ls-nm">${Unit(s)} ${j + 1}</span>
       <span class="ls-st">${note}</span>
     </a></li>`;
@@ -544,10 +583,10 @@ function lessonsHTML(s, current){
 function materialsHTML(s){
   if(!s.res || !s.res.length) return '';
   return `<section class="block">
-    <div class="block-head"><h3>Material complementario</h3></div>
+    ${bh('file', 'Material complementario')}
     <div class="list-card">
       ${s.res.map(r => `<button class="li" data-toast="${r} — recurso de demostración"><span class="li-ic">${ic(resIcon(r),18)}</span>
-        <span class="li-tx"><b>${r}</b><span>Recurso del curso</span></span>${ic('arrowur',16)}</button>`).join('')}
+        <span class="li-tx"><b>${r}</b><span>${resGroup(r)}</span></span>${ic('arrowur',16)}</button>`).join('')}
     </div>
   </section>`;
 }
@@ -563,9 +602,9 @@ function viewLeccion(){
   const nextHref = nx ? href.leccion(nx.s.id, nx.j) : href.cursos();
 
   const actions = isDone
-    ? `<button class="btn btn-done" data-complete="${j}" aria-pressed="true" title="Toca para desmarcar">${ic('check',17)} Completada</button>
+    ? `<button class="btn btn-done" data-complete="${j}" aria-pressed="true" title="Toca para desmarcar">${ic('checkc',17)} Completada</button>
        <a class="btn btn-primary" href="${nextHref}">${nextLabel} ${ic('right',17)}</a>`
-    : `<button class="btn btn-primary" data-complete="${j}" aria-pressed="false">${ic('check',17)} Marcar como completada</button>
+    : `<button class="btn btn-primary" data-complete="${j}" aria-pressed="false">${ic('checkc',17)} Marcar como completada</button>
        <a class="btn btn-secondary" href="${nextHref}">${nextLabel} ${ic('right',17)}</a>`;
 
   return `<div class="view view-lesson">
@@ -573,12 +612,12 @@ function viewLeccion(){
     <div class="lesson-layout">
       <div class="lesson-main">
         <div class="player" style="${s.k === 'p' ? `background:${s.cover}` : `--c:${LEVELS[s.lv].color}`}">
-          <span class="player-tag">${ic('info',12)} Video de demostración</span>
+          <span class="player-tag">${ic('video',13)} Video de demostración</span>
           <button class="play-big" data-toast="Aquí se reproduce el video de la ${U.toLowerCase()}" aria-label="Reproducir video">${ic('play',30)}</button>
         </div>
 
         <div class="lesson-head">
-          <div class="kicker">${U} ${j + 1} de ${T} · ${levelName(s.lv)}</div>
+          <div class="facts">${fact('video', `${U} ${j + 1} de ${T}`)}${fact(LEVELS[s.lv].i, levelName(s.lv))}${isDone ? fact('checkc', 'Completada', 'green') : ''}</div>
           <h1>${s.t}</h1>
         </div>
         <div class="lesson-actions">
@@ -587,7 +626,7 @@ function viewLeccion(){
         </div>
 
         <section class="lesson-about">
-          <h3>Sobre este curso</h3>
+          ${bh('info', 'Sobre este curso')}
           <p>${s.d || s.desc}</p>
         </section>
         ${materialsHTML(s)}
@@ -595,7 +634,7 @@ function viewLeccion(){
 
       <aside class="lesson-side card">
         <div class="side-head">
-          <b>Contenido del curso</b>
+          <b>${ic('list',16)} Contenido del curso</b>
           <div class="progress sm">${bar(coursePct(s), coursePct(s) >= 100 ? 'var(--green)' : '')}<span>${done(s)}/${T}</span></div>
         </div>
         <ol class="lessons">${lessonsHTML(s, j)}</ol>
@@ -611,12 +650,12 @@ function viewSesiones(){
   const list = visibleSessions();
   const levels = available();
   const filters = `<div class="filters" role="group" aria-label="Filtrar por nivel">
-    <button class="filter ${STATE.filter === 'todas' ? 'on' : ''}" data-filter="todas">Todas</button>
-    ${levels.map(k => `<button class="filter ${STATE.filter === k ? 'on' : ''}" data-filter="${k}" style="--c:${LEVELS[k].color}"><i></i>${LEVELS[k].n}</button>`).join('')}
+    <button class="filter ${STATE.filter === 'todas' ? 'on' : ''}" data-filter="todas">${ic('grid',14)} Todas</button>
+    ${levels.map(k => `<button class="filter ${STATE.filter === k ? 'on' : ''}" data-filter="${k}" style="--c:${LEVELS[k].color}">${ic(LEVELS[k].i,14)}${LEVELS[k].n}</button>`).join('')}
   </div>`;
 
   const cal = `<div class="calendar card">
-    <div class="cal-head"><h3>Septiembre 2026</h3>
+    <div class="cal-head"><h3>${ic('cal',16)} Septiembre 2026</h3>
       <div class="cal-nav"><button data-toast="Mes anterior — demostración" aria-label="Mes anterior">${ic('left',15)}</button>
         <button data-toast="Mes siguiente — demostración" aria-label="Mes siguiente">${ic('right',15)}</button></div></div>
     <div class="cal-grid">
@@ -631,27 +670,24 @@ function viewSesiones(){
       }).join('')}
     </div>
     <div class="day-panel">
-      <div class="day-title">${STATE.day} de septiembre</div>
+      <div class="day-title">${ic('clock',14)} ${STATE.day} de septiembre</div>
       ${(() => { const dl = list.filter(s => s.d === STATE.day);
-        return dl.length ? dl.map(s => sessRow(s, true)).join('') : '<p class="empty-day">No hay clases este día.</p>'; })()}
+        return dl.length ? dl.map(s => sessRow(s, true)).join('') : `<p class="empty-day">${ic('cal',16)} No hay clases este día.</p>`; })()}
     </div>
   </div>`;
 
   const next = list.filter(s => !s.past);
   return `<div class="view">
-    <div class="page-head">
-      <h1>Clases en vivo</h1>
-      <p>Sesiones de acompañamiento con los coaches. Cada clase pertenece a un nivel de tu ruta.</p>
-      ${demoTag('Calendario de demostración · no es la programación real de CDI')}
-    </div>
+    ${ph('cal', 'Clases en vivo', 'Sesiones de acompañamiento con los coaches. Cada clase pertenece a un nivel de tu ruta.',
+      demoTag('Calendario de demostración · no es la programación real de CDI'))}
     ${filters}
     <div class="live-layout">
       <section>
-        <div class="block-head"><h3>Próximas clases</h3><span class="muted">${next.length}</span></div>
-        <div class="card sess-list">${next.length ? next.map((s,i) => sessRow(s, false, i === 0)).join('') : '<p class="empty-day">No hay clases próximas para este nivel.</p>'}</div>
+        ${bh('mega', 'Próximas clases', `<span class="muted">${next.length}</span>`)}
+        <div class="card sess-list">${next.length ? next.map((s,i) => sessRow(s, false, i === 0)).join('') : `<p class="empty-day">${ic('cal',16)} No hay clases próximas para este nivel.</p>`}</div>
       </section>
       <section>
-        <div class="block-head"><h3>Calendario</h3></div>
+        ${bh('grid', 'Calendario')}
         ${cal}
       </section>
     </div>
@@ -662,13 +698,13 @@ function sessRow(s, compact, primary){
   return `<div class="sess-row ${s.past ? 'past' : ''} ${compact ? 'compact' : ''}">
     ${compact ? '' : `<div class="date-box"><b>${s.d}</b><span>sep</span></div>`}
     <div class="tx">
-      <span class="lv-tag" style="--c:${L.color}"><i></i>${levelName(s.lv)}</span>
+      <span class="lv-tag" style="--c:${L.color}">${ic(L.i,13)}${levelName(s.lv)}</span>
       <h4>${s.t}</h4>
-      <div class="meta">${s.h} · ${s.coach}</div>
+      <div class="facts sm">${fact('clock', s.h)}${fact('user', s.coach)}</div>
     </div>
     ${s.past
-      ? `<button class="btn btn-secondary btn-sm" data-toast="Repetición de la clase — demostración">Ver repetición</button>`
-      : `<button class="btn ${primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-toast="Clase agendada — demostración">Agendar</button>`}
+      ? `<button class="btn btn-secondary btn-sm" data-toast="Repetición de la clase — demostración">${ic('video',15)} Ver repetición</button>`
+      : `<button class="btn ${primary ? 'btn-primary' : 'btn-secondary'} btn-sm" data-toast="Clase agendada — demostración">${ic('calplus',15)} Agendar</button>`}
   </div>`;
 }
 
@@ -677,48 +713,48 @@ function sessRow(s, compact, primary){
    -------------------------------------------------------------------------- */
 function viewRecursos(){
   const max = isMax(), fx = COURSES['verde-2'];
+  const feat = items => `<div class="feat">${items.map(x => `<span>${ic('check',12)}${x}</span>`).join('')}</div>`;
   return `<div class="view">
-    <div class="page-head">
-      <h1>Recursos y herramientas</h1>
-      <p>Todo lo que necesitas para ejecutar cada paso de tu importación.</p>
-    </div>
+    ${ph('grid', 'Recursos y herramientas', 'Todo lo que necesitas para ejecutar cada paso de tu importación.')}
 
     <section class="block first">
-      <div class="block-head"><h3>Plataformas</h3></div>
+      ${bh('zap', 'Plataformas')}
       <div class="platforms">
         <div class="card platform">
           <span class="pf-ic">${ic('zap',24)}</span>
-          <div class="pf-kick">Importación</div>
+          <div class="pf-kick">${ic('box',13)} Importación</div>
           <h3>ImportTools</h3>
           <p>Tecnología para validar, calcular y acompañar tu importación.</p>
-          <div class="feat"><span>Validación</span><span>Costos</span><span>Trazabilidad</span></div>
+          ${feat(['Validación','Costos','Trazabilidad','Información de la operación'])}
           <div class="pf-foot">
-            <button class="btn btn-primary" data-toast="ImportTools — demostración">Abrir ImportTools</button>
-            <span class="note">Incluido en tu plan · ${max ? '9' : '6'} meses</span>
+            <button class="btn btn-primary" data-toast="ImportTools — demostración">${ic('arrowur',16)} Abrir ImportTools</button>
+            <span class="note">${ic('clock',13)} Incluido en tu plan · ${max ? '9' : '6'} meses</span>
           </div>
         </div>
         <div class="card platform ${max ? 'is-max' : ''}">
           <span class="pf-ic ${max ? 'gold' : 'blue'}">${ic('layers',24)}</span>
-          <div class="pf-kick">Ventas <span class="badge ${max ? 'badge-max' : 'badge-go'}">${max ? 'Exclusivo MAX' : 'Beneficio CDI'}</span></div>
+          <div class="pf-kick">${ic('cart',13)} Ventas <span class="badge ${max ? 'badge-max' : 'badge-go'}">${ic(max ? 'spark' : 'award',11)} ${max ? 'Exclusivo MAX' : 'Beneficio CDI'}</span></div>
           <h3>${max ? 'Fluxi completo' : 'Fluxi'}</h3>
           ${max
             ? `<p>Infraestructura para poner el producto a vender, con la formación práctica completa dentro de CDI.</p>
+               ${feat(['Curso completo','Páginas y embudos','Automatización comercial'])}
                <div class="progress sm">${bar(coursePct(fx), 'var(--gold)')}<span>${coursePct(fx)}% · ${fx.mods} módulos</span></div>
-               <div class="pf-foot"><a class="btn btn-gold" href="${href.curso(fx.id)}">Continuar Fluxi</a>
-                 <span class="note">Curso completo incluido en CDI MAX</span></div>`
-            : `<p>Infraestructura para poner el producto a vender. Introducción incluida y condición especial para miembros.</p>
-               <div class="pf-foot"><button class="btn btn-secondary" data-toast="Beneficio Fluxi — demostración">Ver beneficio Fluxi</button>
-                 <span class="note">Se integra a tu etapa de ventas</span></div>`}
+               <div class="pf-foot"><a class="btn btn-gold" href="${href.curso(fx.id)}">${ic('play',15)} Continuar Fluxi</a>
+                 <span class="note">${ic('spark',13)} Curso completo incluido en CDI MAX</span></div>`
+            : `<p>Infraestructura para poner el producto a vender.</p>
+               ${feat(['Beneficio CDI','Introducción incluida','Condición especial para miembros'])}
+               <div class="pf-foot"><button class="btn btn-secondary" data-toast="Beneficio Fluxi — demostración">${ic('award',15)} Ver beneficio Fluxi</button>
+                 <span class="note">${ic('cart',13)} Se integra a tu etapa de ventas</span></div>`}
         </div>
       </div>
     </section>
 
     <section class="block">
-      <div class="block-head"><h3>Recursos</h3><span class="muted">10 recursos · incluidos en GO y en MAX</span></div>
+      ${bh('file', 'Recursos', `<span class="muted">10 recursos · incluidos en GO y en MAX</span>`)}
       <div class="res-groups">
         ${RESOURCES.map(r => `<div class="card res-group">
           <div class="rg-head"><span class="li-ic">${ic(r.i,18)}</span><div><b>${r.g}</b><span>${r.d}</span></div></div>
-          <ul>${r.items.map(x => `<li><button data-toast="${x} — recurso de demostración"><span>${x}</span>${ic('arrowur',15)}</button></li>`).join('')}</ul>
+          <ul>${r.items.map(x => `<li><button data-toast="${x} — recurso de demostración"><span class="ri-ic">${ic(resIcon(x),16)}</span><span>${x}</span>${ic('arrowur',15)}</button></li>`).join('')}</ul>
         </div>`).join('')}
       </div>
     </section>
@@ -730,35 +766,31 @@ function viewRecursos(){
    -------------------------------------------------------------------------- */
 function viewComunidad(){
   return `<div class="view">
-    <div class="page-head">
-      <h1>Comunidad CDI</h1>
-      <p>Lo que está pasando dentro del Círculo.</p>
-      ${demoTag('Contenido de demostración')}
-    </div>
+    ${ph('users', 'Comunidad CDI', 'Lo que está pasando dentro del Círculo.', demoTag('Contenido de demostración'))}
 
     <section class="block first">
-      <div class="block-head"><h3>Esta semana en CDI</h3></div>
+      ${bh('flame', 'Esta semana en CDI')}
       <div class="card feed">
         ${WEEK.map(w => `<article class="feed-item">
           <span class="li-ic">${ic(w.i,18)}</span>
           <div class="feed-tx"><h4>${w.t}</h4><p>${w.x}</p></div>
-          <span class="feed-date">${w.d} sep</span>
+          <span class="feed-date">${ic('cal',13)} ${w.d} sep</span>
         </article>`).join('')}
       </div>
     </section>
 
     <section class="block">
-      <div class="block-head"><h3>Logros de la comunidad</h3></div>
+      ${bh('trophy', 'Logros de la comunidad')}
       <div class="wins">
         ${WINS.map(w => `<div class="card win" style="--c:${LEVELS[w.lv].color}">
-          <span class="win-mark"></span>
-          <div><b>${w.t}</b><span>${w.w} · ${levelName(w.lv)}</span></div>
+          <span class="win-ic">${ic(w.i || 'trophy',19)}</span>
+          <div><b>${w.t}</b><span>${ic('user',12)} ${w.w} · ${levelName(w.lv)}</span></div>
         </div>`).join('')}
       </div>
     </section>
 
     <section class="block">
-      <div class="block-head"><h3>Novedades del ecosistema</h3></div>
+      ${bh('spark', 'Novedades del ecosistema')}
       <div class="list-card">
         ${NEWS.map(n => `<button class="li" data-toast="Novedad de demostración"><span class="li-ic">${ic(n.i,17)}</span>
           <span class="li-tx"><b>${n.t}</b><span>${n.k}</span></span>${ic('right',16)}</button>`).join('')}
@@ -771,27 +803,24 @@ function viewComunidad(){
    SOPORTE — cuatro canales, sin formularios
    -------------------------------------------------------------------------- */
 const SUPPORT = [
-  { i:'help', n:'Soporte CDI', for:'Escríbenos por',
+  { i:'headset', n:'Soporte CDI', for:'Para temas de',
     items:['Acceso al programa','Contenido','Sesiones','Comunidad','Experiencia CDI'],
     cta:'Contactar Soporte CDI', primary:true },
-  { i:'zap', n:'Soporte ImportTools', for:'Escríbenos por', blue:true,
+  { i:'zap', n:'Soporte ImportTools', for:'Para temas de', blue:true,
     items:['Acceso a ImportTools','Plataforma','Herramientas','Operación','Incidencias técnicas'],
     cta:'Contactar Soporte ImportTools' },
-  { i:'users', n:'ImportTools Colombia', desc:'Canal operativo para usuarios en Colombia.', cta:'Abrir canal Colombia' },
-  { i:'users', n:'ImportTools México', desc:'Canal operativo para usuarios en México.', cta:'Abrir canal México' }
+  { i:'pin', n:'ImportTools Colombia', desc:'Canal operativo para usuarios en Colombia.', cta:'Abrir canal Colombia' },
+  { i:'pin', n:'ImportTools México', desc:'Canal operativo para usuarios en México.', cta:'Abrir canal México' }
 ];
 function viewSoporte(){
   return `<div class="view">
-    <div class="page-head">
-      <h1>Soporte</h1>
-      <p>¿Dónde necesitas ayuda? Elige el canal según tu tema.</p>
-    </div>
+    ${ph('help', 'Soporte', '¿Dónde necesitas ayuda? Elige el canal según tu tema.')}
     <div class="sup">
       ${SUPPORT.map(s => `<div class="card sup-cell">
         <span class="li-ic ${s.blue ? 'blue' : ''}">${ic(s.i,19)}</span>
         <h3>${s.n}</h3>
-        ${s.items ? `<div class="for">${s.for}</div><ul>${s.items.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${s.desc}</p>`}
-        <div class="foot"><button class="btn ${s.primary ? 'btn-primary' : 'btn-secondary'}" data-toast="${s.n} — canal de demostración">${s.cta}</button></div>
+        ${s.items ? `<div class="for">${s.for}</div><ul>${s.items.map(x => `<li>${ic('check',12)}${x}</li>`).join('')}</ul>` : `<p>${s.desc}</p>`}
+        <div class="foot"><button class="btn ${s.primary ? 'btn-primary' : 'btn-secondary'}" data-toast="${s.n} — canal de demostración">${ic('chat',16)} ${s.cta}</button></div>
       </div>`).join('')}
     </div>
   </div>`;
@@ -801,20 +830,17 @@ function viewSoporte(){
    Modales
    -------------------------------------------------------------------------- */
 function modalHTML(){
+  const items = [['trend','Dragón Verde — escala'],['crown','Dragón Dorado — construye empresa'],['layers','Fluxi completo'],
+    ['mega','Marca &amp; Contenido con Julián Otálora'],['bot','Equipo IA: oferta, marca y ventas']];
   return `<div class="ovl" id="ovl"><div class="modal" role="dialog" aria-modal="true" aria-label="Conocer CDI MAX">
     <button class="modal-x" data-close aria-label="Cerrar">${ic('x',16)}</button>
+    <span class="modal-ic">${ic('spark',24)}</span>
     <div class="kicker gold">Tu siguiente evolución</div>
     <h2>CDI MAX</h2>
     <p>La misma plataforma, dos niveles más de camino. Verde y Dorado agregan escalamiento, marca y los activos que trabajan sobre tu operación.</p>
-    <ul class="m-list">
-      <li>${ic('check',15)}<span>Dragón Verde — escala</span></li>
-      <li>${ic('check',15)}<span>Dragón Dorado — construye empresa</span></li>
-      <li>${ic('check',15)}<span>Fluxi completo</span></li>
-      <li>${ic('check',15)}<span>Marca &amp; Contenido con Julián Otálora</span></li>
-      <li>${ic('check',15)}<span>Equipo IA: oferta, marca y ventas</span></li>
-    </ul>
+    <ul class="m-list">${items.map(x => `<li><span class="m-ic">${ic(x[0],16)}</span><span>${x[1]}</span></li>`).join('')}</ul>
     <div class="modal-foot">
-      <button class="btn btn-gold" data-toast="Abre la conversación con tu asesor">Hablar con mi asesor</button>
+      <button class="btn btn-gold" data-toast="Abre la conversación con tu asesor">${ic('chat',15)} Hablar con mi asesor</button>
       <button class="link" data-demo="max">Ver como MAX ${ic('right',14)}</button>
       <span class="note">Prototipo</span>
     </div>
@@ -823,6 +849,7 @@ function modalHTML(){
 function agentsHTML(){
   return `<div class="ovl" id="ovl-ia"><div class="modal" role="dialog" aria-modal="true" aria-label="Equipo IA CDI">
     <button class="modal-x" data-close-ia aria-label="Cerrar">${ic('x',16)}</button>
+    <span class="modal-ic">${ic('bot',24)}</span>
     <div class="kicker gold">Incluido en CDI MAX</div>
     <h2>Equipo IA CDI</h2>
     <p>Tres asistentes que trabajan sobre tu negocio real. Viven dentro de Dragón Verde y Dragón Dorado, y se abren desde aquí cuando los necesitas.</p>
@@ -830,11 +857,11 @@ function agentsHTML(){
       ${AGENTS.map(a => `<div class="agent">
         <span class="li-ic gold">${ic(a.i,18)}</span>
         <div class="tx"><b>${a.n}</b><span>${a.d}</span></div>
-        <button class="btn btn-secondary btn-sm" data-toast="${a.n} — asistente de demostración">Abrir</button>
+        <button class="btn btn-secondary btn-sm" data-toast="${a.n} — asistente de demostración">${ic('arrowur',14)} Abrir</button>
       </div>`).join('')}
     </div>
     <div class="modal-foot">
-      <button class="link" data-close-ia data-href="${href.cursos('verde')}">Ver dentro de mi ruta ${ic('right',14)}</button>
+      <button class="link" data-close-ia data-href="${href.cursos('verde')}">${ic('route',14)} Ver dentro de mi ruta ${ic('right',14)}</button>
       <span class="note">Prototipo</span>
     </div>
   </div></div>`;
