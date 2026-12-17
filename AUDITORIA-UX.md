@@ -97,6 +97,17 @@ Iconografía agregada (cada cosa se reconoce antes de leer):
 - **Clases en vivo:** hora y coach con íconos; botones con ícono de agendar y repetición.
 - **Comunidad, soporte y ventanas de MAX:** logros, canales, temas y beneficios con ícono.
 
+## v8 — Tema claro y estructura tipo comunidad
+
+Comentario recibido: "el negro con naranja es muy pesado, se ve muy cargado". Referencia: Skool.
+
+- **Tema claro:** fondo gris cálido muy suave, tarjetas blancas, bordes finos. El negro con naranja desaparece; solo el reproductor de video queda oscuro.
+- **Menos color:** el naranja queda solo para la acción principal y lo activo; el dorado solo para MAX; el verde solo para lo completado.
+- **Navegación arriba:** las 6 secciones pasan de la barra lateral a pestañas bajo el logo (como Skool). En celular sigue la barra inferior.
+- **Inicio en dos columnas:** contenido al centro y una tarjeta lateral con el Círculo, el plan, el nivel, el % de la ruta, las lecciones y la próxima clase en vivo.
+- **Logo para fondo claro** (`marca/cdi-logo-claro.png`).
+- Sin cambios de funciones: cursos, lecciones, recursos, clases, modales y el cambio GO/MAX siguen igual.
+
 ## Qué es de demostración
 
 - Sesiones, comunidad y videos son de demostración (igual que en v6).

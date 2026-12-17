@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CDI · Plataforma v7.1 — rediseño UX/UI con la marca e iconografía de la plataforma CDI
+   CDI · Plataforma v8 — tema claro, estructura tipo comunidad (pestañas arriba), marca CDI
    Navegación: Inicio · Mis cursos · Clases en vivo · Recursos · Comunidad · Soporte
    Recorrido principal: Inicio → Continuar → Lección (video, completar, siguiente).
    Cada pantalla tiene su dirección (#/...), así el botón Atrás del navegador funciona.
@@ -297,33 +297,28 @@ function readRoute(){
 }
 const goTo = h => { if(location.hash === h) { readRoute(); render(true); } else location.hash = h; };
 
-function sidebarHTML(){
-  const sec = SECTION[STATE.view] || STATE.view;
-  return `<aside class="sidebar">
-    <a class="brand" href="#/inicio" aria-label="Inicio">${logoHTML()}</a>
-    <nav class="nav" aria-label="Principal">
-      ${NAV.map(it => `<a class="nav-item ${sec === it.v ? 'on' : ''}" href="${navHref(it.v)}" ${sec === it.v ? 'aria-current="page"' : ''}>${ic(it.i,19)}<span>${it.n}</span></a>`).join('')}
-    </nav>
-    <div class="proto">
-      <div class="proto-lb">Vista de prototipo</div>
-      ${segHTML()}
-    </div>
-  </aside>`;
-}
-const LOGO = 'marca/cdi-logo.png';
+/* Encabezado tipo Skool: marca y usuario arriba, secciones en pestañas debajo */
+const LOGO = 'marca/cdi-logo-claro.png';
+const ICON = 'marca/cdi-icono.png';
 const logoHTML = () => `<img class="logo-img" src="${LOGO}" alt="Círculo de Importadores" width="489" height="108">`;
 const segHTML = () => `<div class="seg" role="group" aria-label="Cambiar plan del prototipo">
   <button data-plan="go" class="${!isMax() ? 'on' : ''}">GO</button>
   <button data-plan="max" class="${isMax() ? 'on' : ''}">MAX</button></div>`;
 
-function topbarHTML(){
+function headerHTML(){
+  const sec = SECTION[STATE.view] || STATE.view;
   return `<header class="topbar">
-    <a class="brand brand-m" href="#/inicio" aria-label="Inicio">${logoHTML()}</a>
-    <div class="tb-right">
-      <div class="proto-m">${segHTML()}</div>
-      <span class="plan-badge ${isMax() ? 'max' : ''}">CDI ${isMax() ? 'MAX' : 'GO'}</span>
-      <div class="who"><b>Carlos Mejía</b><span class="avatar">CM</span></div>
+    <div class="tb-in">
+      <a class="brand" href="#/inicio" aria-label="Inicio">${logoHTML()}</a>
+      <div class="tb-right">
+        <div class="proto" title="Solo para el prototipo: ver la plataforma como GO o MAX"><span class="proto-lb">Prototipo</span>${segHTML()}</div>
+        <span class="plan-badge ${isMax() ? 'max' : ''}">CDI ${isMax() ? 'MAX' : 'GO'}</span>
+        <div class="who"><b>Carlos Mejía</b><span class="avatar">CM</span></div>
+      </div>
     </div>
+    <nav class="tabs" aria-label="Principal"><div class="tabs-in">
+      ${NAV.map(it => `<a class="tab-link ${sec === it.v ? 'on' : ''}" href="${navHref(it.v)}" ${sec === it.v ? 'aria-current="page"' : ''}>${ic(it.i,16)}<span>${it.n}</span></a>`).join('')}
+    </div></nav>
   </header>`;
 }
 function tabbarHTML(){
@@ -381,13 +376,10 @@ function viewHome(){
 
   const hello = `<header class="hello">
     <h1>Hola, Carlos</h1>
-    ${fresh ? `<p>Bienvenido al Círculo. Tu primera lección te está esperando.</p>`
-      : `<div class="stats">
-          <span class="stat">${lvIc(c.lv,17)}<span><b>Nivel ${L.num}</b>${levelName(c.lv)}</span></span>
-          <span class="stat"><span class="st-ic">${ic('trend',17)}</span><span><b>${all}%</b>de tu ruta</span></span>
-          <span class="stat"><span class="st-ic green">${ic('checkc',17)}</span><span><b>${lessonsDone}</b>lecciones completadas</span></span>
-        </div>`}
+    <p>${fresh ? 'Bienvenido al Círculo. Tu primera lección te está esperando.' : `Vas en el Nivel ${L.num} · ${levelName(c.lv)}. Sigue donde quedaste.`}</p>
   </header>`;
+
+
 
   const resume = `<section class="resume" aria-label="Continuar aprendiendo">
     <a class="resume-media" href="${href.leccion(c.id, j)}" aria-label="Reproducir ${Unit(c).toLowerCase()} ${j + 1}">
@@ -419,8 +411,8 @@ function viewHome(){
     </div>
   </section>` : '';
 
-  const live = ses ? `<div class="col">
-      ${bh('cal', 'Próxima clase en vivo', `<a class="link" href="${navHref('sesiones')}">Ver calendario ${ic('right',14)}</a>`)}
+  const live = ses ? `<div class="side-live">
+      ${bh('cal', 'Próxima clase en vivo', `<a class="link" href="${navHref('sesiones')}">Ver todas ${ic('right',14)}</a>`)}
       <div class="card live">
         <div class="date-box"><b>${ses.d}</b><span>sep</span></div>
         <div class="live-tx">
@@ -428,11 +420,11 @@ function viewHome(){
           <h4>${ses.t}</h4>
           <div class="facts sm">${fact('clock', ses.h)}${fact('user', ses.coach)}</div>
         </div>
-        <button class="btn btn-secondary" data-toast="Clase agendada — demostración">${ic('calplus',16)} Agendar</button>
+        <button class="btn btn-secondary btn-block" data-toast="Clase agendada — demostración">${ic('calplus',16)} Agendar</button>
       </div>
     </div>` : '';
 
-  const quick = `<div class="col">
+  const quick = `<section class="block">
       ${bh('tools', 'Herramientas a la mano', `<a class="link" href="${navHref('recursos')}">Ver recursos ${ic('right',14)}</a>`)}
       <div class="list-card">
         <button class="li" data-toast="ImportTools — demostración"><span class="li-ic">${ic('zap',18)}</span>
@@ -442,9 +434,30 @@ function viewHome(){
         <button class="li" data-toast="Termómetro del Importador — recurso de demostración"><span class="li-ic">${ic('thermo',18)}</span>
           <span class="li-tx"><b>Termómetro del Importador</b><span>Puntúa tu idea de producto</span></span>${ic('arrowur',16)}</button>
       </div>
-    </div>`;
+    </section>`;
 
-  return `<div class="view">${hello}${resume}${route}${max}<section class="block two">${live}${quick}</section></div>`;
+  const side = `<aside class="home-side">
+    <div class="card side-card">
+      <div class="sc-cover"><img src="${ICON}" alt="" width="56" height="56"><span class="plan-badge ${isMax() ? 'max' : ''}">CDI ${isMax() ? 'MAX' : 'GO'}</span></div>
+      <div class="sc-body">
+        <b>Círculo de Importadores</b>
+        <span class="sc-sub">${isMax() ? 'Ecosistema completo' : 'Importar + vender'}</span>
+        <div class="sc-stats">
+          <div><b>${L.num}</b><span>Nivel</span></div>
+          <div><b>${all}%</b><span>Tu ruta</span></div>
+          <div><b>${lessonsDone}</b><span>Lecciones</span></div>
+        </div>
+        <div class="sc-level">${lvIc(c.lv,16)}<span><b>${levelName(c.lv)}</b>${L.short}</span></div>
+        <a class="btn btn-secondary btn-block" href="${href.cursos()}">${ic('book',16)} Ver mi ruta</a>
+      </div>
+    </div>
+    ${live}
+  </aside>`;
+
+  return `<div class="view home">
+    <div class="home-main">${hello}${resume}${route}${max}${quick}</div>
+    ${side}
+  </div>`;
 }
 
 /* Los 4 niveles en orden: se usa en Inicio y en Mis cursos */
@@ -879,7 +892,7 @@ function render(newPage){
   document.body.dataset.plan = STATE.plan;
   const fn = VIEWS[STATE.view] || viewHome;
   document.getElementById('app').innerHTML =
-    `<div class="app">${sidebarHTML()}<div class="main">${topbarHTML()}<main id="main">${fn()}</main></div></div>${tabbarHTML()}`;
+    `<div class="app">${headerHTML()}<main id="main">${fn()}</main></div>${tabbarHTML()}`;
   const name = STATE.view === 'curso' || STATE.view === 'leccion' ? COURSES[STATE.course].t : TITLES[STATE.view];
   document.title = `${name} · Círculo de Importadores`;
   if(newPage){

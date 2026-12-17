@@ -1,8 +1,8 @@
-# Maqueta CDI — Plataforma v7
+# Maqueta CDI — Plataforma v8
 
 Prototipo navegable de la plataforma del Círculo de Importadores (vistas CDI GO y CDI MAX).
 
-v7 es un rediseño UX/UI centrado en que el estudiante sepa qué hacer: Inicio → Continuar → clase con video. La auditoría y las decisiones están en `AUDITORIA-UX.md`.
+v8 usa tema claro con pestañas arriba (estilo comunidad) y la marca CDI. Es un rediseño centrado en que el estudiante sepa qué hacer: Inicio → Continuar → clase con video. La auditoría y las decisiones están en `AUDITORIA-UX.md`.
 
 ## Archivos
 
